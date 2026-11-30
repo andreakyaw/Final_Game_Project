@@ -20,10 +20,16 @@ config/icon="res://icon.svg"
 
 PhotoAlbum="*uid://jvrtbb1qadhe"
 
+DialogueManager="*uid://c3rodes2l3gxb"
+
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 
 [input]
 

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://hnxs4x2bl4sp"]
 
 [ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/Gaby.tscn" id="1_g6kna"]
-[ext_resource type="Script" uid="uid://du7t6corf4osw" path="res://Scripts/gameCam.gd" id="2_xbxit"]
 [ext_resource type="Texture2D" uid="uid://cd7037bggqrcr" path="res://Assets/camerafocus.png" id="3_tq2o1"]
 [ext_resource type="PackedScene" uid="uid://blm011smjh8l2" path="res://Scenes/album.tscn" id="4_xbxit"]
 
@@ -24,6 +23,7 @@ debug_color = Color(0.12924469, 0.5960877, 0.69408184, 0.41960785)
 color = Color(0.3435969, 0.23399383, 0.07795549, 1)
 
 [node name="Control" type="Control" parent="." unique_id=1641263717]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -43,10 +43,6 @@ offset_left = 9.554993
 offset_top = 10.0
 offset_right = 192.555
 offset_bottom = 193.0
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=593143028]
-position = Vector2(580, 250)
-script = ExtResource("2_xbxit")
 
 [node name="PhotoAlbum" parent="." unique_id=982612607 instance=ExtResource("4_xbxit")]
 visible = false

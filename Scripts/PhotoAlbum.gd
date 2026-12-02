@@ -3,6 +3,9 @@ extends Node
 
 var photos: Array[Image] = []
 
+signal photoUpdated
+
+
 #the folder
 const PHOTO_DIR = "user://screenshots/"
 
@@ -24,4 +27,6 @@ func _ready():
 		if error == OK:
 			photos.append(img)
 			
-		
+func addPhoto(img: Image):
+	photos.append(img)
+	photoUpdated.emit()

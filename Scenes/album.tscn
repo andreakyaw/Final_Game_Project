@@ -23,13 +23,13 @@ texture = ExtResource("2_wt2or")
 [node name="AlbumDisplay" parent="CenterContainer" unique_id=172415959 instance=ExtResource("1_dorxg")]
 layout_mode = 2
 
-[node name="rightArrow" type="Sprite2D" parent="CenterContainer" unique_id=519296541]
-position = Vector2(724, 599)
+[node name="rightArrow" type="Sprite2D" parent="." unique_id=519296541]
+position = Vector2(914, 332)
 scale = Vector2(0.37500003, 0.54450023)
 texture = ExtResource("3_2aajg")
 
-[node name="leftArrow" type="Sprite2D" parent="CenterContainer" unique_id=371288054]
-position = Vector2(424, 602.00006)
-rotation = 3.1415927
+[node name="leftArrow" type="Sprite2D" parent="." unique_id=371288054]
+position = Vector2(231, 334.00003)
+rotation = -3.1415925
 scale = Vector2(0.3269338, 0.54356873)
 texture = ExtResource("3_2aajg")

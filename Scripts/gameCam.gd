@@ -35,23 +35,19 @@ func screenshot():
 	var viewport = get_viewport()
 	var img = viewport.get_texture().get_image()
 	
-	#bruh
 	var globalPos = photo.get_global_transform_with_canvas().origin
-	
-	
-	#based on global position...
-	var focusRect = Rect2i(Vector2i(globalPos),Vector2i(photo.size))
+	var focusRect = Rect2i(Vector2i(globalPos), Vector2i(photo.size))
 
 	var viewportRect = Rect2i(Vector2i.ZERO, img.get_size())
 	var cropRect = viewportRect.intersection(focusRect)
 
 	var croppedImg = img.get_region(cropRect)
-	PhotoAlbum.photos.append(croppedImg)
-	print(PhotoAlbum.photos.size())
-
 	
-	croppedImg.save_png("user://screenshots/ss"+str(ssCount)+".png")
-	ssCount +=1
+	croppedImg.save_png("user://screenshots/ss" + str(ssCount) + ".png")
+	ssCount += 1
+	
+	PhotoAlbum.addPhoto(croppedImg)
+
 	
 
 	

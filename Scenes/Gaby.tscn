@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://63cr5ex48yt"]
 
 [ext_resource type="Script" uid="uid://doag68cc2ovwe" path="res://Scripts/gaby.gd" id="1_crp1h"]
-[ext_resource type="Texture2D" uid="uid://by8x83l63j5a6" path="res://Sprites/gaby idle.png" id="2_crp1h"]
+[ext_resource type="Texture2D" uid="uid://by8x83l63j5a6" path="res://Sprites/walking animation frames/gaby idle.png" id="2_crp1h"]
+[ext_resource type="SpriteFrames" uid="uid://brh83xwp6cs6y" path="res://Sprites/walking animation frames/Gabymove.tres" id="2_vdgkn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ostoq"]
 radius = 150.0
@@ -10,10 +11,18 @@ height = 518.0
 [node name="Gaby" type="CharacterBody2D" unique_id=1464351694]
 script = ExtResource("1_crp1h")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2147401630]
+position = Vector2(255, -311)
+sprite_frames = ExtResource("2_vdgkn")
+animation = &"walk"
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=343411949]
+visible = false
 position = Vector2(242, -328)
 texture = ExtResource("2_crp1h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1535202180]
 position = Vector2(240, -328)
 shape = SubResource("CapsuleShape2D_ostoq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1414766364]

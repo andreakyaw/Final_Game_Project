@@ -72,11 +72,12 @@ tile_map_data = PackedByteArray("AAADAP7/AAAFAAAAAAAEAP3/AAAFAAAAAAAHAP3/AAADAAQ
 tile_set = SubResource("TileSet_ajtct")
 
 [node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("2_7covl")]
-position = Vector2(-6.999999, -1)
-scale = Vector2(0.04, 0.04)
+position = Vector2(-66.00001, 3.9999995)
+scale = Vector2(0.06, 0.06)
 
 [node name="Camera2D" type="Camera2D" parent="Gaby" unique_id=1374210824]
-zoom = Vector2(5, 5)
+position = Vector2(49.999977, -500)
+zoom = Vector2(10.885, 10.885)
 position_smoothing_speed = 3.5
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=884896838]

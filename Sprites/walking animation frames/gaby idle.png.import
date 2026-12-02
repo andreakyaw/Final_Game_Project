@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://by8x83l63j5a6"
-path="res://.godot/imported/gaby idle.png-a0f135e78dbd50d8a8b8af561fe721c3.ctex"
+path="res://.godot/imported/gaby idle.png-c01d17ffac91cbc282250154d0e60881.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/gaby idle.png"
-dest_files=["res://.godot/imported/gaby idle.png-a0f135e78dbd50d8a8b8af561fe721c3.ctex"]
+source_file="res://Sprites/walking animation frames/gaby idle.png"
+dest_files=["res://.godot/imported/gaby idle.png-c01d17ffac91cbc282250154d0e60881.ctex"]
 
 [params]
 

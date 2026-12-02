@@ -11,7 +11,7 @@ size = Vector2(2826, 189)
 [node name="Campus" type="Node2D" unique_id=1542255716]
 
 [node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("1_g6kna")]
-position = Vector2(232, 511)
+position = Vector2(232, 642)
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1704023635]
 
@@ -45,7 +45,7 @@ offset_right = 192.555
 offset_bottom = 193.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=593143028]
-position = Vector2(577, 141)
+position = Vector2(580, 250)
 script = ExtResource("2_xbxit")
 
 [node name="PhotoAlbum" parent="." unique_id=982612607 instance=ExtResource("4_xbxit")]

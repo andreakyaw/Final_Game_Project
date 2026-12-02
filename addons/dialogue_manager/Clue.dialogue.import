@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cu6r5886tuqef"
+path="res://.godot/imported/Clue.dialogue-e4fd48d9407ef418f327cb8ee2c3b05c.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/Clue.dialogue"
+dest_files=["res://.godot/imported/Clue.dialogue-e4fd48d9407ef418f327cb8ee2c3b05c.tres"]
+
+[params]
+
+defaults=true

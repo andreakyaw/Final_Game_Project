@@ -1,0 +1,43 @@
+extends Area2D
+
+var nearby = false
+#place the dialogue file for the clue
+@export var dialogue_resource: DialogueResource
+#elect which dialogue to display
+@export var dialogue_title: String
+var inspecting = false
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	$Label.hide()
+	body_entered.connect(on_body_entered)
+	body_exited.connect(on_body_exited)
+		
+func on_body_entered(body):
+	if body.name == "Gaby":
+		nearby = true
+		$Label.show()
+func on_body_exited(body):
+	if body.name == "Gaby":
+		nearby = false
+		$Label.hide()
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if nearby and Input.is_action_just_pressed("inspect") and not inspecting:
+		if dialogue_resource == null:
+			return
+		inspecting = true
+		$Label.hide()
+		#dialogue using our custom balloon
+		DialogueManager.show_dialogue_balloon_scene(
+			"res://balloon.tscn",
+			dialogue_resource,
+			dialogue_title
+		)
+		#wait for dialogue to ffinih
+		await DialogueManager.dialogue_ended
+		inspecting = false
+		#diplay again if Gaby is near
+		if nearby:
+			$Label.show()

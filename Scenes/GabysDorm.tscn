@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://dxqpsyq26xbrj" path="res://Assets/Areas/Living Room.png" id="1_qsdfj"]
 [ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/Gaby.tscn" id="2_7covl"]
 [ext_resource type="Resource" uid="uid://gx1ung4vc0ar" path="res://addons/dialogue_manager/Gaby.dialogue" id="2_caukd"]
+[ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/bulletin_board_clue.gd" id="5_u81lm"]
+[ext_resource type="Resource" uid="uid://cu6r5886tuqef" path="res://addons/dialogue_manager/Clue.dialogue" id="6_665mu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7covl"]
 texture = ExtResource("1_qsdfj")
@@ -63,6 +65,12 @@ sources/0 = SubResource("TileSetAtlasSource_7covl")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
 size = Vector2(494.5, 22)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_loq3h"]
+size = Vector2(20, 124)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ajtct"]
+size = Vector2(30, 28.5)
+
 [node name="Dorm" type="Node2D" unique_id=1144374691]
 script = ExtResource("1_717ix")
 dialogue = ExtResource("2_caukd")
@@ -73,8 +81,41 @@ tile_set = SubResource("TileSet_ajtct")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=884896838]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=786778208]
+[node name="Floor" type="CollisionShape2D" parent="StaticBody2D" unique_id=786778208]
 position = Vector2(55.75, 11)
 shape = SubResource("RectangleShape2D_ostoq")
 
+[node name="Right Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1000051925]
+position = Vector2(296, -63)
+shape = SubResource("RectangleShape2D_loq3h")
+
+[node name="Left Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=318670919]
+position = Vector2(-181, -62)
+shape = SubResource("RectangleShape2D_loq3h")
+
 [node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("2_7covl")]
+position = Vector2(3, 3)
+
+[node name="BulletinBoardClue" type="Area2D" parent="." unique_id=760895781]
+position = Vector2(-75, -16)
+script = ExtResource("5_u81lm")
+dialogue_resource = ExtResource("6_665mu")
+dialogue_title = "bulletin_board"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletinBoardClue" unique_id=1089264745]
+position = Vector2(11, -1)
+shape = SubResource("RectangleShape2D_ajtct")
+
+[node name="Label" type="Label" parent="BulletinBoardClue" unique_id=2090781634]
+z_index = 5
+offset_left = 5.0
+offset_top = -20.0
+offset_right = 85.0
+offset_bottom = 3.0
+scale = Vector2(0.15, 0.15)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = "[E] Inspect"

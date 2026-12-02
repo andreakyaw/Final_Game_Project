@@ -1,9 +1,8 @@
-
 extends Control
 
 @onready var albumDisplay: GridContainer = $CenterContainer/AlbumDisplay
-@onready var rightArrow = $CenterContainer/rightArrow
-@onready var leftArrow = $CenterContainer/leftArrow
+@onready var rightArrow = $rightArrow
+@onready var leftArrow = $leftArrow
 
 var currentPage = 0
 var slots = 9
@@ -12,6 +11,8 @@ var pages: Array[GridContainer] = []
 func _ready():
 	pages.append(albumDisplay)
 	loadAlbum()
+	# Actively reload the album whenever a new photo is added!
+	PhotoAlbum.photoUpdated.connect(loadAlbum)
 
 func loadAlbum():
 	var photos = PhotoAlbum.photos
@@ -20,15 +21,22 @@ func loadAlbum():
 		print("No photos found")
 		return
 
-	#gets pages basaed on how many photos taken
+	# Remove old extra pages
+	for i in range(1, pages.size()):
+		pages[i].queue_free()
+	pages = [albumDisplay]
+	currentPage = 0
+	albumDisplay.show()
+
+	# Clear all 9 slots on the template page so duplicates start empty
+	for slot in albumDisplay.get_children():
+		slot.get_node("Photo").texture = null
+
 	var pageCount = ceili(float(photos.size()) / slots)
 
-
-	#creates enough album displays based on pages
 	for i in range(1, pageCount):
 		var newPage = albumDisplay.duplicate()
 		albumDisplay.get_parent().add_child(newPage)
-		#hide other pages as they are made. only want page we are on
 		newPage.hide()
 		pages.append(newPage)
 
@@ -43,18 +51,17 @@ func loadAlbum():
 		var texture = ImageTexture.create_from_image(photos[i])
 		photo.texture = texture
 
-
-
+		
 func _input(event):
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 
-			if rightArrow.get_rect().has_point(rightArrow.to_local(event.position)):
+			if rightArrow.get_rect().has_point(rightArrow.to_local(get_global_mouse_position())):
 				nextPage()
 
-			elif leftArrow.get_rect().has_point(leftArrow.to_local(event.position)):
+			elif leftArrow.get_rect().has_point(leftArrow.to_local(get_global_mouse_position())):
 				previousPage()
-	if Input.is_action_pressed("Album"):
+	if event.is_action_pressed("Album"):
 		visible = !visible
 				
 func nextPage():

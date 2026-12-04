@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://liwjo17cmnrs"]
+
+[ext_resource type="Texture2D" uid="uid://dovlqr0qnjtjt" path="res://Assets/book.png" id="1_iy2kk"]
+[ext_resource type="Texture2D" uid="uid://di0gxc2f3jdt" path="res://Sprites/arrow.png" id="2_6lgve"]
+
+[node name="Diary" type="Node2D" unique_id=907220658]
+
+[node name="Book" type="Sprite2D" parent="." unique_id=427623122]
+position = Vector2(571, 352)
+scale = Vector2(1.8144531, 1.9600002)
+texture = ExtResource("1_iy2kk")
+
+[node name="leftPage" type="TextEdit" parent="." unique_id=842840221]
+offset_right = 566.0
+offset_bottom = 648.0
+
+[node name="rightPage" type="TextEdit" parent="." unique_id=818706454]
+offset_left = 576.0
+offset_right = 1142.0
+offset_bottom = 648.0
+
+[node name="rightArrow" type="Sprite2D" parent="." unique_id=188318116]
+position = Vector2(1105.9999, 698)
+scale = Vector2(0.38875026, 0.38875026)
+texture = ExtResource("2_6lgve")
+
+[node name="leftArrow" type="Sprite2D" parent="." unique_id=1285575859]
+position = Vector2(32, 700)
+rotation = 3.1415927
+scale = Vector2(0.37500012, 0.37500012)
+texture = ExtResource("2_6lgve")

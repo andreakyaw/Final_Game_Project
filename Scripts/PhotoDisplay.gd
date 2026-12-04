@@ -11,7 +11,6 @@ var pages: Array[GridContainer] = []
 func _ready():
 	pages.append(albumDisplay)
 	loadAlbum()
-	# Actively reload the album whenever a new photo is added!
 	PhotoAlbum.photoUpdated.connect(loadAlbum)
 
 func loadAlbum():

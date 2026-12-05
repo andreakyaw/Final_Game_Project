@@ -1,31 +1,46 @@
 [gd_scene format=3 uid="uid://liwjo17cmnrs"]
 
+[ext_resource type="Script" uid="uid://cuht2vp2kd10u" path="res://Scripts/diary.gd" id="1_6lgve"]
 [ext_resource type="Texture2D" uid="uid://dovlqr0qnjtjt" path="res://Assets/book.png" id="1_iy2kk"]
+[ext_resource type="Resource" uid="uid://b6w27mfiyskmh" path="res://resources/entries.tres" id="2_4xjit"]
 [ext_resource type="Texture2D" uid="uid://di0gxc2f3jdt" path="res://Sprites/arrow.png" id="2_6lgve"]
 
-[node name="Diary" type="Node2D" unique_id=907220658]
+[node name="Diary" type="Control" unique_id=1418285003]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 25.0
+offset_top = -132.0
+offset_right = 1183.0
+offset_bottom = 614.0
+script = ExtResource("1_6lgve")
+diaryData = ExtResource("2_4xjit")
 
-[node name="Book" type="Sprite2D" parent="." unique_id=427623122]
-position = Vector2(571, 352)
-scale = Vector2(1.8144531, 1.9600002)
+[node name="Book" type="Sprite2D" parent="." unique_id=294245911]
+position = Vector2(550.90625, 431.50003)
+scale = Vector2(1.315332, 1.2475002)
 texture = ExtResource("1_iy2kk")
 
-[node name="leftPage" type="TextEdit" parent="." unique_id=842840221]
-offset_right = 566.0
-offset_bottom = 648.0
+[node name="leftPage" type="TextEdit" parent="." unique_id=208593189]
+layout_mode = 0
+offset_left = 167.906
+offset_top = 208.0
+offset_right = 489.906
+offset_bottom = 658.0
 
-[node name="rightPage" type="TextEdit" parent="." unique_id=818706454]
-offset_left = 576.0
-offset_right = 1142.0
-offset_bottom = 648.0
+[node name="rightPage" type="TextEdit" parent="." unique_id=1836637696]
+layout_mode = 0
+offset_left = 609.0
+offset_top = 208.0
+offset_right = 931.0
+offset_bottom = 658.0
 
-[node name="rightArrow" type="Sprite2D" parent="." unique_id=188318116]
-position = Vector2(1105.9999, 698)
+[node name="rightArrow" type="Sprite2D" parent="." unique_id=1420436430]
+position = Vector2(1049, 600)
 scale = Vector2(0.38875026, 0.38875026)
 texture = ExtResource("2_6lgve")
 
-[node name="leftArrow" type="Sprite2D" parent="." unique_id=1285575859]
-position = Vector2(32, 700)
-rotation = 3.1415927
+[node name="leftArrow" type="Sprite2D" parent="." unique_id=1548821307]
+position = Vector2(32, 600)
+rotation = -3.1415925
 scale = Vector2(0.37500012, 0.37500012)
 texture = ExtResource("2_6lgve")

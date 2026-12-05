@@ -7,6 +7,15 @@ var size
 var cropZone:Rect2i
 var cameraMode:bool
 
+
+#these vars are to check when other UI is on screen
+var dialogueActive: bool = false
+@onready var diaryUI = $"../Diary"
+@onready var albumUI = $"../PhotoAlbum"
+
+#IF YOU NEED TO DISABLE CAMERA FOR DIFFERENT REASON THAN UI. SET THIS TO TRUE IN THAT SCRIPT
+var disableCameraManually = false;
+
 func _ready():
 	focus.visible = false
 	cameraMode = false
@@ -17,6 +26,11 @@ func _ready():
 	for n in dir.get_files():
 		ssCount += 1
 	cropZone = Rect2i(focus.position, focus.size)
+	
+	DialogueManager.dialogue_started.connect(_on_dialogue_started)
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
+	
+
 
 func screenshot():
 	var wasVisible = focus.visible
@@ -44,7 +58,7 @@ func screenshot():
 
 func _input(event):
 	#if press c, activate picture mode
-	if event.is_action_pressed("Camera"):
+	if event.is_action_pressed("Camera") and !uiInWay():
 		cameraModeToggle()
 	
 	if event is InputEventMouseMotion:
@@ -71,3 +85,16 @@ func cameraModeToggle():
 	else:
 		focus.visible = true
 		cameraMode = true
+		
+			
+func _on_dialogue_started(_resource: DialogueResource) -> void:
+	dialogueActive = true
+
+func _on_dialogue_ended(_resource: DialogueResource) -> void:
+	dialogueActive = false
+	
+func uiInWay()->bool:
+	if(diaryUI.visible or albumUI.visible or dialogueActive or disableCameraManually):
+		return true
+	else:
+		return false

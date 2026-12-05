@@ -16,10 +16,20 @@ extends Control
 
 var currentPage = 0
 
+#these vars are to check when other UI is on screen
+var dialogueActive: bool = false
+@onready var camUI = $"../Control/Focus"
+@onready var albumUI = $"../PhotoAlbum"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
+	DialogueManager.dialogue_started.connect(_on_dialogue_started)
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
+	
 	entryToText()
+	
+	
 	
 
 
@@ -57,7 +67,7 @@ func entryToText():
 
 
 func _input(event):
-	if event.is_action_pressed("Diary"):
+	if event.is_action_pressed("Diary") and !uiInWay():
 		visible = !visible
 		return
 		
@@ -85,3 +95,15 @@ func previousPage():
 	if currentPage >= 2:
 		currentPage -= 2
 		entryToText()
+		
+func _on_dialogue_started(_resource: DialogueResource) -> void:
+	dialogueActive = true
+
+func _on_dialogue_ended(_resource: DialogueResource) -> void:
+	dialogueActive = false
+	
+func uiInWay()->bool:
+	if(camUI.visible or albumUI.visible or dialogueActive):
+		return true
+	else:
+		return false

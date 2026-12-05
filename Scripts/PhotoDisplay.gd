@@ -4,14 +4,25 @@ extends Control
 @onready var rightArrow = $rightArrow
 @onready var leftArrow = $leftArrow
 
+#these vars are to check when other UI is on screen
+var dialogueActive: bool = false
+@onready var camUI = $"../Control/Focus"
+@onready var diaryUI = $"../Diary"
+
 var currentPage = 0
 var slots = 9
 var pages: Array[GridContainer] = []
 
 func _ready():
+	
+	DialogueManager.dialogue_started.connect(_on_dialogue_started)
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
+	
 	pages.append(albumDisplay)
 	loadAlbum()
 	PhotoAlbum.photoUpdated.connect(loadAlbum)
+	
+	
 
 func loadAlbum():
 	var photos = PhotoAlbum.photos
@@ -60,7 +71,7 @@ func _input(event):
 
 			elif leftArrow.get_rect().has_point(leftArrow.to_local(get_global_mouse_position())):
 				previousPage()
-	if event.is_action_pressed("Album"):
+	if event.is_action_pressed("Album") and !uiInWay():
 		visible = !visible
 				
 func nextPage():
@@ -75,3 +86,15 @@ func previousPage():
 		pages[currentPage].hide()
 		currentPage -= 1
 		pages[currentPage].show()
+		
+func _on_dialogue_started(_resource: DialogueResource) -> void:
+	dialogueActive = true
+
+func _on_dialogue_ended(_resource: DialogueResource) -> void:
+	dialogueActive = false
+	
+func uiInWay()->bool:
+	if(camUI.visible or diaryUI.visible or dialogueActive):
+		return true
+	else:
+		return false

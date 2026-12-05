@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b8hblqyyy0mwg"]
 
-[ext_resource type="Script" uid="uid://dtkaic4adm81w" path="res://Scenes/onPagePickup.gd" id="1_a7eap"]
+[ext_resource type="Script" uid="uid://dtkaic4adm81w" path="res://Scripts/onPagePickup.gd" id="1_a7eap"]
 [ext_resource type="Texture2D" uid="uid://dovlqr0qnjtjt" path="res://Assets/book.png" id="2_wy4hb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qutfh"]

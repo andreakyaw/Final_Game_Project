@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://gx1ung4vc0ar" path="res://addons/dialogue_manager/Gaby.dialogue" id="2_caukd"]
 [ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/bulletin_board_clue.gd" id="5_u81lm"]
 [ext_resource type="Resource" uid="uid://cu6r5886tuqef" path="res://addons/dialogue_manager/Clue.dialogue" id="6_665mu"]
+[ext_resource type="PackedScene" uid="uid://b8hblqyyy0mwg" path="res://Scenes/collectablePage.tscn" id="7_lj1r6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7covl"]
 texture = ExtResource("1_qsdfj")
@@ -93,6 +94,11 @@ shape = SubResource("RectangleShape2D_loq3h")
 position = Vector2(-181, -62)
 shape = SubResource("RectangleShape2D_loq3h")
 
+[node name="CollectablePage" parent="." unique_id=2026138383 instance=ExtResource("7_lj1r6")]
+position = Vector2(80.000015, -16)
+scale = Vector2(0.03, 0.03)
+metadata/entryNum = 4
+
 [node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("2_7covl")]
 position = Vector2(3, 3)
 
@@ -119,3 +125,13 @@ theme_override_constants/paragraph_spacing = 0
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 16
 text = "[E] Inspect"
+
+[node name="CollectablePage2" parent="." unique_id=1932775317 instance=ExtResource("7_lj1r6")]
+position = Vector2(190, -15)
+scale = Vector2(0.03, 0.03)
+metadata/entryNum = 2
+
+[node name="CollectablePage3" parent="." unique_id=1628707521 instance=ExtResource("7_lj1r6")]
+position = Vector2(231, -16)
+scale = Vector2(0.03, 0.03)
+metadata/entryNum = 3

@@ -10,16 +10,17 @@ extends Control
 #ok so for the diary, we have a static amount of entries. change it here
 #each page is going to be assigned to the entry. so entry 0 could be a buffer that says property of Taylor
 #entry 1 corresponds to page 1, 2 to 2, etc
-var entryAmount = 7
+
 
 @export var diaryData: entries
 
 var currentPage = 0
-var pages: Array[GridContainer] = []
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	entryToText()
+	
 
 
 #need script that writes text into page based 
@@ -27,19 +28,41 @@ func _ready() -> void:
 #if odd, write to right
 #only write if found
 func entryToText():
-	if(currentPage%2==0):
-		if(diaryData.getEntry(currentPage).found):
-			leftPage.text = diaryData.getEntry(currentPage).getText()
-	else:
-		if(diaryData.getEntry(currentPage).found):
-			rightPage.text = diaryData.getEntry(currentPage).getText()
-
-
 	
-#need script that determines page
-#currentpage has 2
+	if diaryData == null :
+		leftPage.text = "Hasn't been discovered"
+		rightPage.text = "Hasn't been discovered"
+		return
+	
+	var totalEntries: int = diaryData.data.size()
+	#to find the right page since left is even, right is odd
+	var rightIndex: int = currentPage + 1
+	
+	var leftPageinfo = diaryData.getEntry(currentPage)
+	var rightPageinfo = diaryData.getEntry(rightIndex)
+	
+	if leftPageinfo.found and currentPage < totalEntries and leftPageinfo != null:
+		leftPage.text = leftPageinfo.getText()
+	else:
+		leftPage.text = "Hasn't been discovered"
+		
+	
+	
+	if rightPageinfo.found and rightIndex < totalEntries and rightPageinfo != null:
+		rightPage.text = rightPageinfo.getText()
+	else:
+		rightPage.text = "Hasn't been discovered"
+		
+
 
 func _input(event):
+	if event.is_action_pressed("Diary"):
+		visible = !visible
+		return
+		
+	if not visible:
+		return
+		
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 
@@ -48,19 +71,16 @@ func _input(event):
 
 			elif leftArrow.get_rect().has_point(leftArrow.to_local(get_global_mouse_position())):
 				previousPage()
-	if event.is_action_pressed("Diary"):
-		visible = !visible
+	
 
 
 func nextPage():
-	if currentPage < pages.size() - 1:
-		pages[currentPage].hide()
+	if diaryData != null and (currentPage + 2) < diaryData.data.size():
 		currentPage += 2
-		pages[currentPage].show()
+		entryToText()
 
 
 func previousPage():
-	if currentPage > 0:
-		pages[currentPage].hide()
+	if currentPage >= 2:
 		currentPage -= 2
-		pages[currentPage].show()
+		entryToText()

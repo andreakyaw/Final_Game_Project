@@ -7,4 +7,6 @@ class_name entries
 
 
 func getEntry(number:int)-> diaryEntry:
-	return data[number] 
+	if number >= 0 and number < data.size():
+		return data[number]
+	return null

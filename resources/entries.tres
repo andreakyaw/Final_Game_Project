@@ -3,24 +3,47 @@
 [ext_resource type="Script" uid="uid://bgtk4uvle7m1m" path="res://Scripts/diaryEntry.gd" id="1_4xfib"]
 [ext_resource type="Script" uid="uid://clorypd7kekj6" path="res://Scripts/entries.gd" id="2_s14s0"]
 
-[sub_resource type="Resource" id="Resource_iy2kk"]
-script = ExtResource("1_4xfib")
-content = "Diary of Taylor"
-metadata/_custom_type_script = "uid://bgtk4uvle7m1m"
-
-[sub_resource type="Resource" id="Resource_6lgve"]
-script = ExtResource("1_4xfib")
-entryNumber = 1
-content = "September 6th, 2024 My first day of my senior year I don't know why I still write in here like anyones going to read it. My therapist said it was good to journal but maybe I should've this diary in middleschool where it belongs. I can't wait to get out of this stupid town and get my parents off my back. College can't come any sooner."
-metadata/_custom_type_script = "uid://bgtk4uvle7m1m"
-
 [sub_resource type="Resource" id="Resource_4xjit"]
 script = ExtResource("1_4xfib")
+content = "Diary belongs to Taylor"
+found = true
+metadata/_custom_type_script = "uid://bgtk4uvle7m1m"
+
+[sub_resource type="Resource" id="Resource_jh1eh"]
+script = ExtResource("1_4xfib")
+entryNumber = 1
+content = "Entry 1 yadayada yada"
+found = true
+metadata/_custom_type_script = "uid://bgtk4uvle7m1m"
+
+[sub_resource type="Resource" id="Resource_vdabd"]
+script = ExtResource("1_4xfib")
 entryNumber = 2
-content = "October 30th, 2025 I got invited to a halloween party tommorow I cannot wait to go and all the other soriorty girls are going I can't believe they accepted my bid. I want to tell gaby but I think I'll keep it a suprise till after the weekend. Right now I just need to get through classes and catchup on some sleep. All these mixers have been killing me. I can't forget to get my calc homework done that's the one thing holding up that grade from a C instead of a D. I'll have time Sunday to get it done hopefully that's enough time."
+content = "mystery symstery"
+found = true
+metadata/_custom_type_script = "uid://bgtk4uvle7m1m"
+
+[sub_resource type="Resource" id="Resource_2a8qr"]
+script = ExtResource("1_4xfib")
+entryNumber = 3
+content = "Entry 3 overwatch"
+found = true
+metadata/_custom_type_script = "uid://bgtk4uvle7m1m"
+
+[sub_resource type="Resource" id="Resource_4xfib"]
+script = ExtResource("1_4xfib")
+entryNumber = 4
+content = "entry 4: test"
+metadata/_custom_type_script = "uid://bgtk4uvle7m1m"
+
+[sub_resource type="Resource" id="Resource_s14s0"]
+script = ExtResource("1_4xfib")
+entryNumber = 5
+content = "Entry 5: entry 4 should not be found"
+found = true
 metadata/_custom_type_script = "uid://bgtk4uvle7m1m"
 
 [resource]
 script = ExtResource("2_s14s0")
-entries = Array[ExtResource("1_4xfib")]([SubResource("Resource_iy2kk"), SubResource("Resource_6lgve"), SubResource("Resource_4xjit")])
+data = Array[ExtResource("1_4xfib")]([SubResource("Resource_4xjit"), SubResource("Resource_jh1eh"), SubResource("Resource_vdabd"), SubResource("Resource_2a8qr"), SubResource("Resource_4xfib"), SubResource("Resource_s14s0")])
 metadata/_custom_type_script = "uid://clorypd7kekj6"

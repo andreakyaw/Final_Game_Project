@@ -43,6 +43,7 @@ func entryToText():
 	
 	if leftPageinfo.found and currentPage < totalEntries and leftPageinfo != null:
 		leftPage.text = leftPageinfo.getText()
+		print(leftPageinfo.content)
 	else:
 		leftPage.text = "Hasn't been discovered"
 		

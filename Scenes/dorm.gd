@@ -9,7 +9,8 @@ func _ready():
 		dialogue,
 		"start"
 	)
-
+	await DialogueManager.dialogue_ended
+	$Start.hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

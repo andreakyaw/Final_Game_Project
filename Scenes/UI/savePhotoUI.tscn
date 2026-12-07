@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://kauxyv6o3c4s"]
+
+[ext_resource type="Script" uid="uid://3f7w2fhrqi3b" path="res://Scripts/savePhoto.gd" id="1_y3mjg"]
+
+[node name="SavePhotoUi" type="ColorRect" unique_id=1779436197]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1152.0
+offset_bottom = -648.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.335, 1.335)
+script = ExtResource("1_y3mjg")
+
+[node name="UI" type="ColorRect" parent="." unique_id=1537664428]
+layout_mode = 0
+offset_left = 100.37453
+offset_top = 5.2434464
+offset_right = 722.3745
+offset_bottom = 464.24344
+
+[node name="title" type="Label" parent="." unique_id=1949235595]
+layout_mode = 0
+offset_left = 112.374535
+offset_top = 5.2434464
+offset_right = 262.37454
+offset_bottom = 143.24344
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 46
+text = "Photo
+"
+
+[node name="photo" type="TextureRect" parent="." unique_id=2103136408]
+layout_mode = 0
+offset_left = 107.374535
+offset_top = 100.243454
+offset_right = 361.37454
+offset_bottom = 359.24347
+
+[node name="id" type="Label" parent="." unique_id=2146781435]
+layout_mode = 0
+offset_left = 373.78278
+offset_top = 121.24345
+offset_right = 718.35205
+offset_bottom = 277.90262
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Person
+"
+autowrap_mode = 3
+
+[node name="situation" type="Label" parent="." unique_id=1913069473]
+layout_mode = 0
+offset_left = 373.03372
+offset_top = 276.40448
+offset_right = 722.84644
+offset_bottom = 384.26965
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Situation
+"
+autowrap_mode = 3
+
+[node name="save" type="Button" parent="." unique_id=1350180437]
+layout_mode = 0
+offset_left = 273.37454
+offset_top = 387.24347
+offset_right = 400.37454
+offset_bottom = 438.24347
+text = "Save Photo"
+
+[node name="cancel" type="Button" parent="." unique_id=1323895716]
+layout_mode = 0
+offset_left = 430.37457
+offset_top = 387.24347
+offset_right = 557.3746
+offset_bottom = 438.24347
+text = "Cancel
+"

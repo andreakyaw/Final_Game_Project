@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bjjevygvuag6"
+path="res://.godot/imported/Start.dialogue-bf7c7168b2b765e690819994806eb903.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/Start.dialogue"
+dest_files=["res://.godot/imported/Start.dialogue-bf7c7168b2b765e690819994806eb903.tres"]
+
+[params]
+
+defaults=true

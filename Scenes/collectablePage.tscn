@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b8hblqyyy0mwg"]
+
+[ext_resource type="Script" uid="uid://dtkaic4adm81w" path="res://Scripts/onPagePickup.gd" id="1_a7eap"]
+[ext_resource type="Texture2D" uid="uid://dovlqr0qnjtjt" path="res://Assets/book.png" id="2_wy4hb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qutfh"]
+size = Vector2(268, 414)
+
+[node name="CollectablePage" type="Node2D" unique_id=2026138383]
+metadata/entryNum = 0
+
+[node name="Page" type="Sprite2D" parent="." unique_id=327362609]
+position = Vector2(245, 241.00002)
+rotation = 1.5707964
+scale = Vector2(0.6453125, 0.67249995)
+texture = ExtResource("2_wy4hb")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=33389963]
+position = Vector2(237.99998, 225)
+script = ExtResource("1_a7eap")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1051207713]
+position = Vector2(7.0000153, 16)
+shape = SubResource("RectangleShape2D_qutfh")
+
+[node name="Label" type="Label" parent="Area2D" unique_id=1029705252]
+z_index = 5
+offset_left = -163.0
+offset_top = -298.0
+offset_right = 2185.0
+offset_bottom = 384.0
+scale = Vector2(0.15, 0.15)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 500
+text = "[E] Pickup"
+max_lines_visible = 1
+visible_characters = 90
+visible_ratio = 9.0

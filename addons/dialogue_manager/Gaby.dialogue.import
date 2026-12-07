@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://gx1ung4vc0ar"
+path="res://.godot/imported/Gaby.dialogue-173cb17a04dc575c1b2d8ffc6597e8f9.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/Gaby.dialogue"
+dest_files=["res://.godot/imported/Gaby.dialogue-173cb17a04dc575c1b2d8ffc6597e8f9.tres"]
+
+[params]
+
+defaults=true

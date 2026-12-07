@@ -1,0 +1,11 @@
+~ start
+Gaby: Something doesn't feel right.
+Gaby: She hasn't answered any of my messages.
+
+- Check my phone.
+	Gaby: Still nothing. Where could she be?
+- Go look for her.
+	Gaby: I should start asking people questions.
+
+Gaby: I need to figure out what happened.
+=> END

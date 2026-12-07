@@ -1,0 +1,188 @@
+[gd_scene format=4 uid="uid://dnqk7rtfc40ie"]
+
+[ext_resource type="Script" uid="uid://bwe7uc3ia1vs8" path="res://Scenes/dorm.gd" id="1_8r4xk"]
+[ext_resource type="Resource" uid="uid://gx1ung4vc0ar" path="res://addons/dialogue_manager/Gaby.dialogue" id="2_kl3mk"]
+[ext_resource type="Texture2D" uid="uid://dxqpsyq26xbrj" path="res://Assets/Areas/Living Room.png" id="3_kggm8"]
+[ext_resource type="PackedScene" uid="uid://b8hblqyyy0mwg" path="res://Scenes/collectablePage.tscn" id="4_gy0lq"]
+[ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/Gaby.tscn" id="5_cy1xx"]
+[ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/bulletin_board_clue.gd" id="6_obqfp"]
+[ext_resource type="Resource" uid="uid://cu6r5886tuqef" path="res://addons/dialogue_manager/Clue.dialogue" id="7_0801b"]
+[ext_resource type="SpriteFrames" uid="uid://brh83xwp6cs6y" path="res://Sprites/walking animation frames/Gabymove.tres" id="8_kl3mk"]
+[ext_resource type="Script" uid="uid://ch41o4udjc3it" path="res://Scripts/npc.gd" id="9_kggm8"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7covl"]
+texture = ExtResource("3_kggm8")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ajtct"]
+sources/0 = SubResource("TileSetAtlasSource_7covl")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
+size = Vector2(494.5, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_loq3h"]
+size = Vector2(20, 124)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kggm8"]
+radius = 150.0
+height = 518.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ajtct"]
+size = Vector2(30, 28.5)
+
+[node name="Dorm" type="Node2D" unique_id=1144374691]
+script = ExtResource("1_8r4xk")
+dialogue = ExtResource("2_kl3mk")
+
+[node name="Background" type="TileMapLayer" parent="." unique_id=1479614620]
+tile_map_data = PackedByteArray("AAADAP7/AAAFAAAAAAAEAP3/AAAFAAAAAAAHAP3/AAADAAQAAAAHAP7/AAADAAQAAAAAAP//AAABAAIAAAABAP//AAABAAIAAAACAP//AAABAAIAAAADAP//AAACAAIAAAAEAP//AAABAAIAAAAAAAAAAAABAAMAAAABAAAAAAABAAMAAAACAAAAAAABAAMAAAADAAAAAAABAAMAAAAEAAAAAAABAAMAAAAFAAAAAAABAAMAAAAGAAAAAAABAAMAAAAHAAAAAAABAAMAAAAIAAAAAAABAAMAAAAJAAAAAAABAAMAAAAKAAAAAAABAAMAAAALAAAAAAABAAMAAAD//wAAAAABAAMAAAD+/wAAAAABAAMAAAD9/wAAAAABAAMAAAD8/wAAAAABAAMAAAD7/wAAAAABAAMAAAD6/wAAAAABAAMAAAD5/wAAAAABAAMAAAD4/wAAAAABAAMAAAD3/wAAAAABAAMAAAD2/wAAAAABAAMAAAD/////AAACAAIAAAD+////AAACAAIAAAD9////AAACAAIAAAD8////AAACAAIAAAD7////AAACAAIAAAD6////AAACAAIAAAD5////AAACAAIAAAD3////AAACAAIAAAD2////AAACAAIAAAD7//7/AAAFAAEAAAD8//7/AAAGAAEAAAD2//3/AAACAAEAAAD3//3/AAACAAEAAAD6//3/AAACAAEAAAAJAP7/AAABAAQAAAAKAP7/AAACAAQAAAD7//z/AAACAAEAAAD1////AAABAAIAAAAFAP//AAACAAIAAAAGAP//AAACAAIAAAAHAP//AAADAAQAAAAIAP//AAACAAIAAAAJAP//AAABAAUAAAAKAP//AAACAAUAAAALAP//AAACAAIAAAAMAP//AAACAAIAAAANAP//AAABAAIAAAAOAP//AAACAAIAAAAPAP//AAACAAIAAAAQAP//AAACAAIAAAARAP//AAACAAIAAAD1/wAAAAABAAMAAAAMAAAAAAABAAMAAAANAAAAAAABAAMAAAAOAAAAAAABAAMAAAAPAAAAAAABAAMAAAAQAAAAAAABAAMAAAARAAAAAAABAAMAAAD4////AAAEAAEAAAD4//7/AAAEAAAAAAARAPn/AAACAAEAAAASAP//AAADAAIAAAASAP7/AAADAAIAAAASAP3/AAADAAIAAAASAPz/AAADAAIAAAASAPr/AAADAAIAAAASAPv/AAADAAIAAAASAPn/AAADAAEAAAASAPj/AAADAAAAAAARAPj/AAACAAAAAAAQAPj/AAACAAAAAAAPAPj/AAACAAAAAAAOAPj/AAACAAAAAAANAPj/AAACAAAAAAAMAPj/AAACAAAAAAALAPj/AAACAAAAAAAKAPj/AAACAAAAAAAJAPj/AAACAAAAAAAIAPj/AAACAAAAAAAHAPj/AAACAAAAAAAGAPj/AAACAAAAAAAFAPj/AAACAAAAAAAEAPj/AAACAAAAAAADAPj/AAACAAAAAAACAPj/AAACAAAAAAABAPj/AAACAAAAAAAAAPj/AAACAAAAAAD///j/AAACAAAAAAD+//j/AAACAAAAAAD9//j/AAACAAAAAAD8//j/AAACAAAAAAD7//j/AAACAAAAAAD6//j/AAACAAAAAAD5//j/AAACAAAAAAD4//j/AAACAAAAAAD3//j/AAACAAAAAAD2//j/AAACAAAAAAD1//j/AAACAAAAAAD0//j/AAAAAAAAAAD0//n/AAAAAAEAAAD0//r/AAAAAAEAAAD0//v/AAAAAAEAAAD0//z/AAAAAAEAAAD0//3/AAAAAAEAAAD0//7/AAAAAAEAAAD0////AAAAAAIAAAD0/wAAAAAAAAMAAAASAAAAAAADAAMAAAD+//z/AAACAAEAAAD+//v/AAACAAEAAAD+//r/AAACAAEAAAD+//n/AAACAAEAAAD9//n/AAACAAEAAAD8//n/AAACAAEAAAD7//n/AAACAAEAAAD6//n/AAACAAEAAAD5//n/AAACAAEAAAD4//n/AAACAAEAAAD3//n/AAACAAEAAAD2//n/AAACAAEAAAD1//n/AAACAAEAAAD1//r/AAACAAEAAAD1//v/AAACAAEAAAD1//z/AAACAAEAAAD1//3/AAACAAEAAAD1//7/AAACAAEAAAD2//7/AAACAAEAAAD3//7/AAACAAEAAAD2//z/AAACAAEAAAD2//v/AAACAAEAAAD2//r/AAACAAEAAAD3//r/AAACAAEAAAD3//v/AAACAAEAAAD3//z/AAACAAEAAAD4//z/AAACAAEAAAD4//v/AAACAAEAAAD4//r/AAACAAEAAAD5//r/AAACAAEAAAD5//v/AAACAAEAAAD5//z/AAACAAEAAAD5//3/AAACAAEAAAD4//3/AAACAAEAAAD5//7/AAACAAEAAAD6//7/AAACAAEAAAD6//z/AAACAAEAAAD6//v/AAACAAEAAAD6//r/AAACAAEAAAD7//r/AAACAAEAAAD7//v/AAACAAEAAAD8//v/AAACAAEAAAD8//r/AAACAAEAAAD9//r/AAACAAEAAAD9//v/AAACAAEAAAD9//z/AAACAAEAAAD8//z/AAACAAEAAAD8//3/AAACAAEAAAD7//3/AAACAAEAAAD9//3/AAACAAEAAAD9//7/AAACAAEAAAD+//7/AAACAAEAAAD+//3/AAACAAEAAAD///3/AAACAAEAAAD///z/AAACAAEAAAD///v/AAACAAEAAAD///r/AAACAAEAAAD///n/AAACAAEAAAAAAPn/AAACAAEAAAAAAPr/AAACAAEAAAAAAPv/AAACAAEAAAAAAPz/AAACAAEAAAAAAP3/AAACAAEAAAAAAP7/AAACAAEAAAD///7/AAACAAEAAAABAP7/AAACAAEAAAABAP3/AAACAAEAAAABAPz/AAACAAEAAAABAPv/AAACAAEAAAABAPr/AAACAAEAAAABAPn/AAACAAEAAAACAPn/AAACAAEAAAACAPr/AAACAAEAAAACAPv/AAACAAEAAAACAPz/AAACAAEAAAACAP3/AAACAAEAAAACAP7/AAACAAEAAAADAP3/AAACAAEAAAADAPz/AAACAAEAAAADAPv/AAACAAEAAAADAPr/AAACAAEAAAADAPn/AAACAAEAAAAEAPn/AAACAAEAAAAEAPr/AAACAAEAAAAEAPv/AAACAAEAAAAEAPz/AAACAAEAAAAFAPz/AAACAAEAAAAFAPv/AAACAAEAAAAFAPr/AAACAAEAAAAFAPn/AAACAAEAAAAGAPn/AAACAAEAAAAGAPr/AAACAAEAAAAGAPv/AAACAAEAAAAGAPz/AAACAAEAAAAGAP3/AAACAAEAAAAFAP3/AAACAAEAAAAFAP7/AAACAAEAAAAEAP7/AAACAAEAAAAGAP7/AAACAAEAAAAHAPz/AAACAAEAAAAHAPv/AAACAAEAAAAHAPr/AAACAAEAAAAHAPn/AAACAAEAAAAIAPn/AAACAAEAAAAIAPr/AAACAAEAAAAIAPv/AAACAAEAAAAIAPz/AAACAAEAAAAIAP3/AAACAAEAAAAIAP7/AAACAAEAAAAJAP3/AAACAAEAAAAJAPz/AAACAAEAAAAJAPv/AAACAAEAAAAJAPr/AAACAAEAAAAJAPn/AAACAAEAAAAKAPn/AAACAAEAAAAKAPr/AAACAAEAAAAKAPv/AAACAAEAAAAKAPz/AAACAAEAAAAKAP3/AAACAAEAAAALAP3/AAACAAEAAAALAPz/AAACAAEAAAALAPv/AAACAAEAAAALAPr/AAACAAEAAAALAPn/AAACAAEAAAAMAPn/AAACAAEAAAAMAPr/AAACAAEAAAAMAPv/AAACAAEAAAAMAPz/AAACAAEAAAAMAP3/AAACAAEAAAAMAP7/AAACAAEAAAALAP7/AAACAAEAAAANAP7/AAACAAEAAAANAP3/AAACAAEAAAANAPz/AAACAAEAAAANAPv/AAACAAEAAAANAPr/AAACAAEAAAANAPn/AAACAAEAAAAOAPn/AAACAAEAAAAOAPr/AAACAAEAAAAOAPv/AAACAAEAAAAOAPz/AAACAAEAAAAOAP3/AAACAAEAAAAOAP7/AAACAAEAAAAPAP7/AAACAAEAAAAPAP3/AAACAAEAAAAPAPz/AAACAAEAAAAPAPv/AAACAAEAAAAPAPr/AAACAAEAAAAPAPn/AAACAAEAAAAQAPn/AAACAAEAAAAQAPr/AAACAAEAAAAQAPv/AAACAAEAAAAQAPz/AAACAAEAAAAQAP3/AAACAAEAAAAQAP7/AAACAAEAAAARAP7/AAACAAEAAAARAP3/AAACAAEAAAARAPz/AAACAAEAAAARAPv/AAACAAEAAAARAPr/AAACAAEAAAA=")
+tile_set = SubResource("TileSet_ajtct")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=884896838]
+
+[node name="Floor" type="CollisionShape2D" parent="StaticBody2D" unique_id=786778208]
+position = Vector2(55.75, 11)
+shape = SubResource("RectangleShape2D_ostoq")
+
+[node name="Right Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1000051925]
+position = Vector2(296, -63)
+shape = SubResource("RectangleShape2D_loq3h")
+
+[node name="Left Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=318670919]
+position = Vector2(-181, -62)
+shape = SubResource("RectangleShape2D_loq3h")
+
+[node name="Pages" type="Node2D" parent="." unique_id=113172089]
+position = Vector2(80.000015, -16)
+scale = Vector2(0.03, 0.03)
+
+[node name="CollectablePage" parent="Pages" unique_id=2026138383 instance=ExtResource("4_gy0lq")]
+scale = Vector2(0.99999994, 0.99999994)
+metadata/entryNum = 4
+
+[node name="CollectablePage2" parent="Pages" unique_id=1932775317 instance=ExtResource("4_gy0lq")]
+position = Vector2(3666.666, 33.333344)
+scale = Vector2(0.99999994, 0.99999994)
+metadata/entryNum = 2
+
+[node name="CollectablePage3" parent="Pages" unique_id=1628707521 instance=ExtResource("4_gy0lq")]
+position = Vector2(5033.3325, 0)
+scale = Vector2(0.99999994, 0.99999994)
+metadata/entryNum = 3
+
+[node name="NPCS" type="Node2D" parent="." unique_id=1667189240]
+position = Vector2(224, -10)
+
+[node name="NPCTEST2" type="CharacterBody2D" parent="NPCS" unique_id=1454424713]
+script = ExtResource("9_kggm8")
+photographabl = true
+id = "evilgaby"
+headline = "evilgaby  escaped"
+photoTriggeredDialogue = "Is that evil gaby?"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPCS/NPCTEST2" unique_id=970918894]
+position = Vector2(-4.1708374, -10.169868)
+scale = Vector2(0.07, 0.07)
+sprite_frames = ExtResource("8_kl3mk")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCS/NPCTEST2" unique_id=775795236]
+position = Vector2(-5.1708374, -10.169868)
+scale = Vector2(0.07, 0.07)
+shape = SubResource("CapsuleShape2D_kggm8")
+one_way_collision = true
+
+[node name="NPCTEST" type="CharacterBody2D" parent="NPCS" unique_id=1958676914]
+position = Vector2(50.170837, 0.16986847)
+script = ExtResource("9_kggm8")
+photographabl = true
+id = "twin"
+headline = "twin escaped"
+photoTriggeredDialogue = "Is that my twin?"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPCS/NPCTEST" unique_id=801338646]
+position = Vector2(-4.1708374, -10.169868)
+scale = Vector2(0.07, 0.07)
+sprite_frames = ExtResource("8_kl3mk")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCS/NPCTEST" unique_id=1696897042]
+position = Vector2(-5.1708374, -10.169868)
+scale = Vector2(0.07, 0.07)
+shape = SubResource("CapsuleShape2D_kggm8")
+disabled = true
+
+[node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("5_cy1xx")]
+position = Vector2(3, 3)
+
+[node name="BulletinBoardClue" type="Area2D" parent="." unique_id=760895781]
+position = Vector2(-75, -16)
+script = ExtResource("6_obqfp")
+dialogue_resource = ExtResource("7_0801b")
+dialogue_title = "bulletin_board"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletinBoardClue" unique_id=1089264745]
+position = Vector2(11, -1)
+shape = SubResource("RectangleShape2D_ajtct")
+
+[node name="Label" type="Label" parent="BulletinBoardClue" unique_id=2090781634]
+z_index = 5
+offset_left = 5.0
+offset_top = -20.0
+offset_right = 85.0
+offset_bottom = 3.0
+scale = Vector2(0.15, 0.15)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = "[E] Inspect"

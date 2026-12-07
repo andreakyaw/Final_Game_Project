@@ -40,6 +40,8 @@ func screenshot():
 	var viewport = get_viewport()
 	var img = viewport.get_texture().get_image()
 	
+	
+	#cut out world - focus lens = result. whatever is between the lens 
 	var xform = photo.get_global_transform_with_canvas()
 	var globalPos = xform.origin
 	var scaledSize = photo.size * xform.get_scale()
@@ -49,6 +51,12 @@ func screenshot():
 	var cropRect = viewportRect.intersection(focusRect)
 
 	var croppedImg = img.get_region(cropRect)
+	
+	
+	#get texture of cropped image to start looking at what is in it
+	var photoTexture: ImageTexture = ImageTexture.create_from_image(croppedImg)	
+	cameraDetails(photoTexture, focusRect)
+	
 	
 	croppedImg.save_png("user://screenshots/ss" + str(ssCount) + ".png")
 	ssCount += 1
@@ -98,3 +106,26 @@ func uiInWay()->bool:
 		return true
 	else:
 		return false
+		
+		
+#takes photos of anything in photographable group
+#npcs are in there
+func cameraDetails(photoTexture: ImageTexture, photoRect: Rect2i):
+	for object in get_tree().get_nodes_in_group("photographable"):
+		
+		#get collision of object because without it, if you take a photo and object origin is not in the photo, won't register as object
+		var collision = object.get_node_or_null("CollisionShape2D")
+
+		if collision == null:
+			continue
+	
+		#get collision shape
+		var shapeRect = collision.shape.get_rect()
+		var transform = collision.get_global_transform_with_canvas()
+
+		var globalShapeRect = transform * shapeRect
+
+		#if the photo we take covers any part of character, print name or do whatever
+		if globalShapeRect.intersects(Rect2(photoRect)):
+			print("Photographed: ", object.id)
+			

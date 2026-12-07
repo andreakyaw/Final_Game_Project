@@ -4,16 +4,15 @@ extends Control
 @onready var rightArrow = $rightArrow
 @onready var leftArrow = $leftArrow
 
-#these vars are to check when other UI is on screen
-var dialogueActive: bool = false
-@onready var camUI = $"../Control/Focus"
-@onready var diaryUI = $"../Diary"
 
 var currentPage = 0
 var slots = 9
 var pages: Array[GridContainer] = []
+var dialogueActive: bool = false
 
 func _ready():
+	
+	add_to_group("ui")
 	
 	DialogueManager.dialogue_started.connect(_on_dialogue_started)
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
@@ -93,8 +92,9 @@ func _on_dialogue_started(_resource: DialogueResource) -> void:
 func _on_dialogue_ended(_resource: DialogueResource) -> void:
 	dialogueActive = false
 	
-func uiInWay()->bool:
-	if(camUI.visible or diaryUI.visible or dialogueActive):
-		return true
-	else:
-		return false
+func uiInWay() -> bool:
+	for ui in get_tree().get_nodes_in_group("ui"):
+		if ui != self and ui.visible:
+			return true
+
+	return dialogueActive

@@ -10,13 +10,14 @@ var cameraMode:bool
 
 #these vars are to check when other UI is on screen
 var dialogueActive: bool = false
-@onready var diaryUI = $"../Diary"
-@onready var albumUI = $"../PhotoAlbum"
+
+@onready var savePhotoUI = $"../SavePhotoUi"
 
 #IF YOU NEED TO DISABLE CAMERA FOR DIFFERENT REASON THAN UI. SET THIS TO TRUE IN THAT SCRIPT
 var disableCameraManually = false;
 
 func _ready():
+	focus.add_to_group("ui")
 	focus.visible = false
 	cameraMode = false
 	
@@ -33,7 +34,6 @@ func _ready():
 
 
 func screenshot():
-	var wasVisible = focus.visible
 	focus.visible = false
 	await RenderingServer.frame_post_draw
 	
@@ -55,19 +55,20 @@ func screenshot():
 	
 	#get texture of cropped image to start looking at what is in it
 	var photoTexture: ImageTexture = ImageTexture.create_from_image(croppedImg)	
-	cameraDetails(photoTexture, focusRect)
+	var cameraDeets = cameraDetails(photoTexture, focusRect)
 	
+	displayPhotoUI(croppedImg,cameraDeets)
+
 	
-	croppedImg.save_png("user://screenshots/ss" + str(ssCount) + ".png")
-	ssCount += 1
-	
-	PhotoAlbum.addPhoto(croppedImg)
-	focus.visible = wasVisible
 
 func _input(event):
 	#if press c, activate picture mode
-	if event.is_action_pressed("Camera") and !uiInWay():
-		cameraModeToggle()
+	
+	if event.is_action_pressed("Camera"):
+		if cameraMode:
+			cameraModeToggle()
+		elif !uiInWay():
+			cameraModeToggle()
 	
 	if event is InputEventMouseMotion:
 		# Update our TextureRect's position to the event position.
@@ -101,16 +102,18 @@ func _on_dialogue_started(_resource: DialogueResource) -> void:
 func _on_dialogue_ended(_resource: DialogueResource) -> void:
 	dialogueActive = false
 	
-func uiInWay()->bool:
-	if(diaryUI.visible or albumUI.visible or dialogueActive or disableCameraManually):
-		return true
-	else:
-		return false
+func uiInWay() -> bool:
+	for ui in get_tree().get_nodes_in_group("ui"):
+		if ui != self and ui.visible:
+			return true
+
+	return dialogueActive
+
 		
 		
 #takes photos of anything in photographable group
 #npcs are in there
-func cameraDetails(photoTexture: ImageTexture, photoRect: Rect2i):
+func cameraDetails(photoTexture: ImageTexture, photoRect: Rect2i)->Node:
 	for object in get_tree().get_nodes_in_group("photographable"):
 		
 		#get collision of object because without it, if you take a photo and object origin is not in the photo, won't register as object
@@ -127,5 +130,13 @@ func cameraDetails(photoTexture: ImageTexture, photoRect: Rect2i):
 
 		#if the photo we take covers any part of character, print name or do whatever
 		if globalShapeRect.intersects(Rect2(photoRect)):
-			print("Photographed: ", object.id)
+			return object
+	return null
 			
+func displayPhotoUI(croppedImg,cameraDeets):
+	focus.visible = false
+	cameraMode = false
+	savePhotoUI.showPhoto(croppedImg,ssCount,cameraDeets)
+	
+	#display the photo in a mini pop UI to confirm if you want to save it
+	

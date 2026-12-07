@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bvo2n7s2pi8fq"]
+
+[ext_resource type="SpriteFrames" uid="uid://brh83xwp6cs6y" path="res://Sprites/walking animation frames/Gabymove.tres" id="1_gt3fo"]
+[ext_resource type="Script" uid="uid://ch41o4udjc3it" path="res://Scripts/npc.gd" id="1_uaxa3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gt3fo"]
+animations = []
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fck8w"]
+radius = 150.0
+height = 518.0
+
+[node name="Npc" type="CharacterBody2D" unique_id=2110611397]
+script = ExtResource("1_uaxa3")
+spriteFrames = ExtResource("1_gt3fo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1432560895]
+position = Vector2(-4.1708374, -10.169868)
+scale = Vector2(0.07, 0.07)
+sprite_frames = SubResource("SpriteFrames_gt3fo")
+animation = &""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1178228062]
+position = Vector2(-5.1708374, -10.169868)
+scale = Vector2(0.07, 0.07)
+shape = SubResource("CapsuleShape2D_fck8w")
+one_way_collision = true

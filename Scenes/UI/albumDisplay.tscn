@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cgsf3g4imdax1"]
 
-[ext_resource type="PackedScene" uid="uid://d0yxloviia8xl" path="res://Scenes/albumSlot.tscn" id="1_i6iek"]
+[ext_resource type="PackedScene" uid="uid://d0yxloviia8xl" path="res://Scenes/UI/albumSlot.tscn" id="1_i6iek"]
 
 [node name="GridContainer" type="GridContainer" unique_id=1276441168]
 offset_right = 1148.0

@@ -24,7 +24,7 @@ position = Vector2(7.0000153, 16)
 shape = SubResource("RectangleShape2D_qutfh")
 
 [node name="Label" type="Label" parent="Area2D" unique_id=1029705252]
-z_index = 5
+z_index = 3
 offset_left = -163.0
 offset_top = -298.0
 offset_right = 2185.0

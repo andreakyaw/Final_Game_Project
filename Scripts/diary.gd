@@ -18,12 +18,12 @@ var currentPage = 0
 
 #these vars are to check when other UI is on screen
 var dialogueActive: bool = false
-@onready var camUI = $"../Control/Focus"
-@onready var albumUI = $"../PhotoAlbum"
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
+	add_to_group("ui")
 	DialogueManager.dialogue_started.connect(_on_dialogue_started)
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	
@@ -102,8 +102,9 @@ func _on_dialogue_started(_resource: DialogueResource) -> void:
 func _on_dialogue_ended(_resource: DialogueResource) -> void:
 	dialogueActive = false
 	
-func uiInWay()->bool:
-	if(camUI.visible or albumUI.visible or dialogueActive):
-		return true
-	else:
-		return false
+func uiInWay() -> bool:
+	for ui in get_tree().get_nodes_in_group("ui"):
+		if ui != self and ui.visible:
+			return true
+
+	return dialogueActive

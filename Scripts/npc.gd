@@ -8,11 +8,21 @@ extends Node
 @export var headline: String
 @export var photoTriggeredDialogue: String
 @export var objectType: String = "npc"
+@export var spriteFrames: SpriteFrames
 
-# Called when the node enters the scene tree for the first time.
+
+@onready var animatedSprite2D: AnimatedSprite2D = $AnimatedSprite2D
+
+
+
 func _ready() -> void:
 	add_to_group("photographable")
 
+	if spriteFrames:
+		animatedSprite2D.sprite_frames = spriteFrames
+
+		if spriteFrames.has_animation("idle"):
+			animatedSprite2D.play("idle")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

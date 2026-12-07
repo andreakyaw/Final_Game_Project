@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://bwe7uc3ia1vs8" path="res://Scenes/dorm.gd" id="1_8r4xk"]
 [ext_resource type="Resource" uid="uid://gx1ung4vc0ar" path="res://addons/dialogue_manager/Gaby.dialogue" id="2_kl3mk"]
 [ext_resource type="Texture2D" uid="uid://dxqpsyq26xbrj" path="res://Assets/Areas/Living Room.png" id="3_kggm8"]
-[ext_resource type="PackedScene" uid="uid://b8hblqyyy0mwg" path="res://Scenes/collectablePage.tscn" id="4_gy0lq"]
-[ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/Gaby.tscn" id="5_cy1xx"]
-[ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/bulletin_board_clue.gd" id="6_obqfp"]
+[ext_resource type="PackedScene" uid="uid://b8hblqyyy0mwg" path="res://Scenes/Objects/collectablePage.tscn" id="4_gy0lq"]
+[ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/People/Gaby.tscn" id="5_cy1xx"]
+[ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/Objects/bulletin_board_clue.gd" id="6_obqfp"]
 [ext_resource type="Resource" uid="uid://cu6r5886tuqef" path="res://addons/dialogue_manager/Clue.dialogue" id="7_0801b"]
+[ext_resource type="PackedScene" uid="uid://bvo2n7s2pi8fq" path="res://Scenes/People/NPC.tscn" id="7_gy0lq"]
 [ext_resource type="SpriteFrames" uid="uid://brh83xwp6cs6y" path="res://Sprites/walking animation frames/Gabymove.tres" id="8_kl3mk"]
 [ext_resource type="Script" uid="uid://ch41o4udjc3it" path="res://Scripts/npc.gd" id="9_kggm8"]
 
@@ -160,6 +161,13 @@ scale = Vector2(0.07, 0.07)
 shape = SubResource("CapsuleShape2D_kggm8")
 disabled = true
 
+[node name="Npc" parent="NPCS" unique_id=2110611397 instance=ExtResource("7_gy0lq")]
+position = Vector2(-80, 3)
+photographabl = true
+id = "test"
+headline = "testing"
+photoTriggeredDialogue = "testtttt"
+
 [node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("5_cy1xx")]
 position = Vector2(3, 3)
 
@@ -174,7 +182,7 @@ position = Vector2(11, -1)
 shape = SubResource("RectangleShape2D_ajtct")
 
 [node name="Label" type="Label" parent="BulletinBoardClue" unique_id=2090781634]
-z_index = 5
+z_index = 3
 offset_left = 5.0
 offset_top = -20.0
 offset_right = 85.0
@@ -186,3 +194,13 @@ theme_override_constants/paragraph_spacing = 0
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 16
 text = "[E] Inspect"
+
+[node name="Start" type="CanvasLayer" parent="." unique_id=1857290620]
+
+[node name="ColorRect" type="ColorRect" parent="Start" unique_id=2037805102]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

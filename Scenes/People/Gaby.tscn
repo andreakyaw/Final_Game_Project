@@ -4,8 +4,9 @@
 [ext_resource type="SpriteFrames" uid="uid://brh83xwp6cs6y" path="res://Sprites/walking animation frames/Gabymove.tres" id="2_vdgkn"]
 [ext_resource type="Texture2D" uid="uid://cd7037bggqrcr" path="res://Assets/camerafocus.png" id="3_vdgkn"]
 [ext_resource type="Script" uid="uid://du7t6corf4osw" path="res://Scripts/gameCam.gd" id="4_rxl2i"]
-[ext_resource type="PackedScene" uid="uid://blm011smjh8l2" path="res://Scenes/album.tscn" id="5_bmmgh"]
-[ext_resource type="PackedScene" uid="uid://liwjo17cmnrs" path="res://Scenes/Diary.tscn" id="6_m2g86"]
+[ext_resource type="PackedScene" uid="uid://blm011smjh8l2" path="res://Scenes/UI/album.tscn" id="5_bmmgh"]
+[ext_resource type="PackedScene" uid="uid://liwjo17cmnrs" path="res://Scenes/UI/Diary.tscn" id="6_m2g86"]
+[ext_resource type="PackedScene" uid="uid://kauxyv6o3c4s" path="res://Scenes/UI/savePhotoUI.tscn" id="7_trnlm"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ostoq"]
 radius = 150.0
@@ -36,6 +37,7 @@ scale = Vector2(0.07, 0.07)
 metadata/_edit_use_anchors_ = true
 
 [node name="Focus" type="TextureRect" parent="Control" unique_id=1350115773]
+z_index = 5
 layout_mode = 0
 offset_left = 392.0
 offset_top = 9.0
@@ -53,12 +55,14 @@ offset_bottom = 193.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1940246728]
+z_index = 5
 position = Vector2(22, -32)
 zoom = Vector2(10.58, 10.58)
 script = ExtResource("4_rxl2i")
 
 [node name="PhotoAlbum" parent="." unique_id=982612607 instance=ExtResource("5_bmmgh")]
 visible = false
+z_index = 5
 offset_left = -31.999998
 offset_top = -61.0
 offset_right = 1113.0
@@ -67,8 +71,18 @@ scale = Vector2(0.095, 0.09)
 
 [node name="Diary" parent="." unique_id=1418285003 instance=ExtResource("6_m2g86")]
 visible = false
+z_index = 5
 offset_left = -28.0
 offset_top = -67.0
 offset_right = 1116.0
 offset_bottom = 841.0
 scale = Vector2(0.09, 0.09)
+
+[node name="SavePhotoUi" parent="." unique_id=698011653 instance=ExtResource("7_trnlm")]
+visible = false
+z_index = 5
+offset_left = -20.0
+offset_top = -56.0
+offset_right = -20.0
+offset_bottom = -56.0
+scale = Vector2(0.105, 0.105)

@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bwe7uc3ia1vs8" path="res://Scenes/dorm.gd" id="1_717ix"]
 [ext_resource type="Texture2D" uid="uid://dxqpsyq26xbrj" path="res://Assets/Areas/Living Room.png" id="1_qsdfj"]
-[ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/Gaby.tscn" id="2_7covl"]
+[ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/People/Gaby.tscn" id="2_7covl"]
 [ext_resource type="Resource" uid="uid://bjjevygvuag6" path="res://addons/dialogue_manager/Start.dialogue" id="2_lj1r6"]
-[ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/bulletin_board_clue.gd" id="5_u81lm"]
+[ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/Objects/bulletin_board_clue.gd" id="5_u81lm"]
 [ext_resource type="Resource" uid="uid://cu6r5886tuqef" path="res://addons/dialogue_manager/Clue.dialogue" id="6_665mu"]
-[ext_resource type="PackedScene" uid="uid://b8hblqyyy0mwg" path="res://Scenes/collectablePage.tscn" id="7_lj1r6"]
+[ext_resource type="PackedScene" uid="uid://b8hblqyyy0mwg" path="res://Scenes/Objects/collectablePage.tscn" id="7_lj1r6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7covl"]
 texture = ExtResource("1_qsdfj")

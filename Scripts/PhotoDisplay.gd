@@ -56,8 +56,10 @@ func loadAlbum():
 		var page = pages[pageIndex]
 		var slot = page.get_child(slotIndex)
 		var photo = slot.get_node("Photo")
+		
+		slot.photoIndex = i
 
-		var texture = ImageTexture.create_from_image(photos[i])
+		var texture = ImageTexture.create_from_image(photos[i]["image"])
 		photo.texture = texture
 
 		

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dt2wvyrb42f6r" path="res://Scripts/photoFrame.gd" id="1_2bd8y"]
 [ext_resource type="Texture2D" uid="uid://cd7037bggqrcr" path="res://Assets/camerafocus.png" id="1_7njmf"]
+[ext_resource type="PackedScene" uid="uid://dkqf83jm7hhbv" path="res://Scenes/UI/checkPhoto.tscn" id="3_6sn7s"]
 
 [node name="albumSlot" type="CenterContainer" unique_id=659732922]
 offset_right = 1152.0
@@ -12,4 +13,14 @@ script = ExtResource("1_2bd8y")
 
 [node name="Photo" type="TextureRect" parent="." unique_id=288569170]
 layout_mode = 2
+mouse_filter = 0
 texture = ExtResource("1_7njmf")
+
+[node name="checkPhoto" parent="Photo" unique_id=1779436197 instance=ExtResource("3_6sn7s")]
+visible = false
+layout_mode = 1
+offset_left = -110.0
+offset_top = -68.99999
+offset_right = -259.0
+offset_bottom = -218.0
+scale = Vector2(0.915, 0.915)

@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dkqf83jm7hhbv"]
+
+[ext_resource type="Script" uid="uid://cu7im1ffwwse8" path="res://Scripts/showPhotoInAlbum.gd" id="1_kefmp"]
+
+[node name="checkPhoto" type="ColorRect" unique_id=1779436197]
+z_index = 10
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1152.0
+offset_bottom = -648.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.335, 1.335)
+script = ExtResource("1_kefmp")
+
+[node name="UI" type="ColorRect" parent="." unique_id=1537664428]
+layout_mode = 0
+offset_left = 100.37453
+offset_top = 48.68914
+offset_right = 722.3745
+offset_bottom = 341.90594
+scale = Vector2(0.72, 0.72)
+
+[node name="photo" type="TextureRect" parent="." unique_id=2103136408]
+layout_mode = 0
+offset_left = 113.85768
+offset_top = 68.164795
+offset_right = 295.6217
+offset_bottom = 246.57301
+
+[node name="id" type="Label" parent="." unique_id=2146781435]
+layout_mode = 0
+offset_left = 304.8689
+offset_top = 58.426964
+offset_right = 545.31836
+offset_bottom = 145.42697
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Person
+"
+autowrap_mode = 3
+
+[node name="situation" type="Label" parent="." unique_id=1913069473]
+layout_mode = 0
+offset_left = 304.11984
+offset_top = 152.05992
+offset_right = 547.56555
+offset_bottom = 259.92505
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Situation
+"
+autowrap_mode = 3

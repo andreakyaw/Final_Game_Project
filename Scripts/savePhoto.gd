@@ -14,8 +14,9 @@ var dialogueActive: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
 	add_to_group("ui")
+	
+	pendingCount = getNextPhotoCount()
 	
 	DialogueManager.dialogue_started.connect(_on_dialogue_started)
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
@@ -25,25 +26,39 @@ func _ready() -> void:
 	cancel.pressed.connect(cancelPhoto)
 
 
-func showPhoto(croppedImg: Image,ssCount, cameraDeets: Node) -> void:
+func showPhoto(croppedImg: Image, cameraDeets: Node) -> void:
 	self.visible = true
 	pendingPhoto = croppedImg
-	pendingCount = ssCount
+	
 	
 	if(cameraDeets != null):
 		id.text= str(cameraDeets.id)
 		situation.text = str(cameraDeets.headline)
 	else:
-		id.text = "Nothing interesting"
-		situation.text = "Nothing"
+		id.text = ""
+		situation.text = ""
 		
 	photo.texture = ImageTexture.create_from_image(croppedImg)
 	
 
 
 func savePhto():
-	pendingPhoto.save_png("user://screenshots/ss" + str(pendingCount) + ".png")
-	PhotoAlbum.addPhoto(pendingPhoto)
+	
+	#oopsie forgot to make it add the folder
+	var dir = DirAccess.open("user://")
+	if not DirAccess.dir_exists_absolute("user://screenshots"):
+		DirAccess.make_dir_absolute("user://screenshots")
+		
+	var filename = "user://screenshots/ss" + str(pendingCount) + ".png"
+	
+	var error = pendingPhoto.save_png(filename)
+
+	if error != OK:
+		print("Failed to save photo: ", error)
+		return
+		
+	
+	PhotoAlbum.addPhoto(pendingPhoto, id.text, situation.text,filename.get_file())
 	pendingCount += 1
 	self.visible = false
 
@@ -62,3 +77,15 @@ func uiInWay() -> bool:
 			return false
 
 	return dialogueActive
+	
+#gets the grid number when saving
+func getNextPhotoCount() -> int:
+	var count = 1
+
+	while FileAccess.file_exists("user://screenshots/ss" + str(count) + ".png"):
+		count += 1
+
+	return count
+	
+	
+	

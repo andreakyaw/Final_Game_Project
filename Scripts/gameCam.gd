@@ -136,7 +136,7 @@ func cameraDetails(photoTexture: ImageTexture, photoRect: Rect2i)->Node:
 func displayPhotoUI(croppedImg,cameraDeets):
 	focus.visible = false
 	cameraMode = false
-	savePhotoUI.showPhoto(croppedImg,ssCount,cameraDeets)
+	savePhotoUI.showPhoto(croppedImg,cameraDeets)
 	
 	#display the photo in a mini pop UI to confirm if you want to save it
 	

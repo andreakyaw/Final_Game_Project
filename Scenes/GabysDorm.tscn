@@ -8,6 +8,9 @@
 [ext_resource type="Resource" uid="uid://cu6r5886tuqef" path="res://addons/dialogue_manager/Clue.dialogue" id="6_665mu"]
 [ext_resource type="PackedScene" uid="uid://b8hblqyyy0mwg" path="res://Scenes/Objects/collectablePage.tscn" id="7_lj1r6"]
 [ext_resource type="Texture2D" uid="uid://bmao6wc5mvxyb" path="res://Assets/Areas/GABY'S DORM/dorm room textures/blank_dorm_no_filter.png" id="8_tl71a"]
+[ext_resource type="Texture2D" uid="uid://vsvsrpur5uen" path="res://Assets/Areas/GABY'S DORM/dorm room textures/dorm_daytime.png" id="9_e7pa0"]
+[ext_resource type="Texture2D" uid="uid://c3qkpovtx2dik" path="res://Assets/Areas/GABY'S DORM/dorm room textures/dorm_dark.png" id="9_oduek"]
+[ext_resource type="Script" uid="uid://cyt58qxjabad7" path="res://Scenes/Bedtime.gd" id="9_vb83h"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7covl"]
 texture = ExtResource("1_qsdfj")
@@ -76,6 +79,9 @@ size = Vector2(7.5999985, 40.13671)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ajtct"]
 size = Vector2(30, 28.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ketxm"]
+size = Vector2(20, 39)
+
 [node name="Dorm" type="Node2D" unique_id=1144374691]
 script = ExtResource("1_717ix")
 dialogue = ExtResource("2_lj1r6")
@@ -88,7 +94,7 @@ tile_set = SubResource("TileSet_ajtct")
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=884896838]
 
 [node name="Floor" type="CollisionShape2D" parent="StaticBody2D" unique_id=786778208]
-position = Vector2(54, -27)
+position = Vector2(54, -24)
 shape = SubResource("RectangleShape2D_ostoq")
 
 [node name="Right Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1000051925]
@@ -107,7 +113,7 @@ scale = Vector2(0.03, 0.03)
 metadata/entryNum = 4
 
 [node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("2_7covl")]
-position = Vector2(-33, -36)
+position = Vector2(-33, -29)
 scale = Vector2(1.5, 1.5)
 
 [node name="BulletinBoardClue" type="Area2D" parent="." unique_id=760895781]
@@ -154,9 +160,17 @@ texture = ExtResource("8_tl71a")
 
 [node name="BackgroundDay" type="Sprite2D" parent="." unique_id=833811970]
 visible = false
+z_index = -1
+position = Vector2(59, -88)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("9_e7pa0")
 
 [node name="BackgroundNight" type="Sprite2D" parent="." unique_id=1496496677]
 visible = false
+z_index = -1
+position = Vector2(59, -88)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("9_oduek")
 
 [node name="CollectablePage2" parent="." unique_id=1932775317 instance=ExtResource("7_lj1r6")]
 position = Vector2(85.00001, -50.999996)
@@ -167,3 +181,23 @@ metadata/entryNum = 2
 position = Vector2(118.00001, -48.999996)
 scale = Vector2(0.03, 0.03)
 metadata/entryNum = 3
+
+[node name="Sleep" type="Area2D" parent="." unique_id=1073517783]
+position = Vector2(2, -77)
+script = ExtResource("9_vb83h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sleep" unique_id=1373448863]
+position = Vector2(11, 14)
+shape = SubResource("RectangleShape2D_ketxm")
+
+[node name="Label" type="Label" parent="Sleep" unique_id=1818542377]
+z_index = 5
+offset_left = 10.999999
+offset_top = 5.9999995
+offset_right = 140.0
+offset_bottom = 51.0
+scale = Vector2(0.1, 0.1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "[E] sleep"

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://d1vmo5sj38mkd"
+path="res://.godot/imported/bedtime.dialogue-41c861ffa229f5189a3689c47045b103.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/bedtime.dialogue"
+dest_files=["res://.godot/imported/bedtime.dialogue-41c861ffa229f5189a3689c47045b103.tres"]
+
+[params]
+
+defaults=true

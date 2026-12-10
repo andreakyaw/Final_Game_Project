@@ -15,8 +15,17 @@ extends Node
 
 
 
+var dialogueResource: DialogueResource
+
+
+
 func _ready() -> void:
 	add_to_group("photographable")
+
+	#we input what text we want to see and put it into the dialogueResource
+	dialogueResource = DialogueManager.create_resource_from_text(
+	"~ " + id + "\n" + photoTriggeredDialogue
+)
 
 	if spriteFrames:
 		animatedSprite2D.sprite_frames = spriteFrames
@@ -24,9 +33,15 @@ func _ready() -> void:
 		if spriteFrames.has_animation("idle"):
 			animatedSprite2D.play("idle")
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
+	
+func photoReaction():
+	DialogueManager.show_dialogue_balloon_scene(
+		"res://balloon.tscn",
+		dialogueResource,
+		id
+	)
+
 
 
 

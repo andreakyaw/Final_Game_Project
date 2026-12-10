@@ -166,7 +166,7 @@ position = Vector2(-80, 3)
 photographabl = true
 id = "test"
 headline = "testing"
-photoTriggeredDialogue = "testtttt"
+photoTriggeredDialogue = "Excuse me."
 
 [node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("5_cy1xx")]
 position = Vector2(3, 3)

@@ -60,10 +60,10 @@ z_index = 5
 position = Vector2(22, -32)
 scale = Vector2(0.9980499, 1)
 zoom = Vector2(6, 6)
-limit_left = -63
-limit_top = -140
-limit_right = 182
-limit_bottom = -34
+limit_left = -62
+limit_top = -106
+limit_right = 183
+limit_bottom = 0
 script = ExtResource("4_rxl2i")
 
 [node name="PhotoAlbum" parent="." unique_id=982612607 instance=ExtResource("5_bmmgh")]

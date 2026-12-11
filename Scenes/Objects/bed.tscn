@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c8oo8uihq6anp"]
 
 [ext_resource type="Texture2D" uid="uid://cyx6xamowcvjf" path="res://Assets/Areas/GABY'S DORM/bed textures/bed_normal.png" id="1_v4gba"]
-[ext_resource type="Script" uid="uid://ugb0nwreijp1" path="res://Scripts/bed.gd" id="2_v4gba"]
+[ext_resource type="Script" uid="uid://cyt58qxjabad7" path="res://Scenes/Bedtime.gd" id="2_v4gba"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_obwal"]
 size = Vector2(822.5619, 414)
@@ -34,6 +34,4 @@ theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 500
 text = "[E] Sleep"
 max_lines_visible = 1
-visible_characters = 90
-visible_ratio = 9.0
 metadata/_edit_use_anchors_ = true

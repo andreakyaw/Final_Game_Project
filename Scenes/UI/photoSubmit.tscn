@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://40w4y7cvyk5f" path="res://Scripts/submitPhoto.gd" id="1_clp6h"]
 [ext_resource type="PackedScene" uid="uid://blm011smjh8l2" path="res://Scenes/UI/album.tscn" id="2_ev72e"]
 [ext_resource type="PackedScene" uid="uid://e2ee2p3m0an0" path="res://Scenes/UI/newspaper.tscn" id="3_ev72e"]
+[ext_resource type="Texture2D" uid="uid://cpd8v7scov2m2" path="res://Assets/x.png" id="4_lfhqa"]
 
 [node name="PhotoSubmit" type="ColorRect" unique_id=1925667061]
 anchors_preset = -1
@@ -35,9 +36,9 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.6530001
 anchor_bottom = 0.5
-offset_left = 2540.9717
+offset_left = 2165.9028
 offset_top = 4158.3867
-offset_right = -11269.063
+offset_right = -11644.133
 offset_bottom = 2354.17
 theme_override_font_sizes/font_size = 250
 text = "Submit
@@ -48,9 +49,9 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.6530001
 anchor_bottom = 0.5
-offset_left = 323.37305
+offset_left = 129.42255
 offset_top = 4178.3687
-offset_right = -13506.461
+offset_right = -13700.411
 offset_bottom = 2367.9194
 theme_override_font_sizes/font_size = 250
 text = "Select
@@ -66,11 +67,11 @@ offset_bottom = 3488.1477
 [node name="PhotoAlbum" parent="." unique_id=982612607 instance=ExtResource("2_ev72e")]
 visible = false
 layout_mode = 0
-offset_left = 4951.604
-offset_top = 601.1001
-offset_right = 6100.604
-offset_bottom = 1244.1001
-scale = Vector2(5.605, 5.605)
+offset_left = 4319.8896
+offset_top = 835.9303
+offset_right = 5468.8896
+offset_bottom = 1478.9304
+scale = Vector2(4.505, 4.505)
 
 [node name="Newspaper" parent="." unique_id=888672055 instance=ExtResource("3_ev72e")]
 visible = false
@@ -80,3 +81,12 @@ offset_top = -121.90652
 offset_right = 171.40239
 offset_bottom = -121.90652
 scale = Vector2(8.22, 8.22)
+
+[node name="x" type="Button" parent="." unique_id=2092367246]
+layout_mode = 0
+offset_left = 9094.959
+offset_top = -101.008255
+offset_right = 9614.959
+offset_bottom = 418.99176
+icon = ExtResource("4_lfhqa")
+flat = true

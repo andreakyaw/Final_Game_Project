@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://e2ee2p3m0an0"]
 
 [ext_resource type="Script" uid="uid://bupomdsiyv32q" path="res://Scripts/newspaper.gd" id="1_g47s6"]
+[ext_resource type="Texture2D" uid="uid://cpd8v7scov2m2" path="res://Assets/x.png" id="2_alhjr"]
 
 [node name="Newspaper" type="ColorRect" unique_id=888672055]
 scale = Vector2(4.515, 4.515)
@@ -50,3 +51,13 @@ offset_left = 763.89813
 offset_top = 31.89369
 offset_right = 1084.1375
 offset_bottom = 323.02768
+
+[node name="x" type="Button" parent="." unique_id=1519749932]
+layout_mode = 0
+offset_left = 1019.7121
+offset_top = -1.9933555
+offset_right = 1539.7122
+offset_bottom = 518.00665
+scale = Vector2(0.25, 0.25)
+icon = ExtResource("2_alhjr")
+flat = true

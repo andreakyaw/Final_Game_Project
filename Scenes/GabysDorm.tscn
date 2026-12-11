@@ -113,7 +113,7 @@ scale = Vector2(0.03, 0.03)
 metadata/entryNum = 4
 
 [node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("2_7covl")]
-position = Vector2(-33, -29)
+position = Vector2(-33, -34)
 scale = Vector2(1.5, 1.5)
 
 [node name="BulletinBoardClue" type="Area2D" parent="." unique_id=760895781]

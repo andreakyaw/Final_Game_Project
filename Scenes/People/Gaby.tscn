@@ -7,22 +7,24 @@
 [ext_resource type="PackedScene" uid="uid://blm011smjh8l2" path="res://Scenes/UI/album.tscn" id="5_bmmgh"]
 [ext_resource type="PackedScene" uid="uid://liwjo17cmnrs" path="res://Scenes/UI/Diary.tscn" id="6_m2g86"]
 [ext_resource type="PackedScene" uid="uid://kauxyv6o3c4s" path="res://Scenes/UI/savePhotoUI.tscn" id="7_trnlm"]
+[ext_resource type="PackedScene" uid="uid://dhh8okyl65506" path="res://Scenes/UI/photoSubmit.tscn" id="8_mivid"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ostoq"]
 radius = 150.0
 height = 518.0
 
 [node name="Gaby" type="CharacterBody2D" unique_id=1464351694]
+scale = Vector2(1.3389081, 1.3389081)
 script = ExtResource("1_crp1h")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2147401630]
-position = Vector2(20.125, -21.5)
+position = Vector2(20.165688, -18.671932)
 scale = Vector2(0.07, 0.07)
 sprite_frames = ExtResource("2_vdgkn")
 animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1535202180]
-position = Vector2(19.125, -21.5)
+position = Vector2(19.418808, -18.671932)
 scale = Vector2(0.07, 0.07)
 shape = SubResource("CapsuleShape2D_ostoq")
 
@@ -57,9 +59,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1940246728]
 z_index = 5
-position = Vector2(22, -32)
-scale = Vector2(0.9980499, 1)
-zoom = Vector2(6, 6)
+position = Vector2(21.659441, -33.609478)
+scale = Vector2(3.4089594, 0.067676954)
+zoom = Vector2(7.615, 7.615)
 limit_left = -62
 limit_top = -106
 limit_right = 183
@@ -69,11 +71,12 @@ script = ExtResource("4_rxl2i")
 [node name="PhotoAlbum" parent="." unique_id=982612607 instance=ExtResource("5_bmmgh")]
 visible = false
 z_index = 5
-offset_left = -31.999998
-offset_top = -61.0
-offset_right = 1113.0
-offset_bottom = 675.0
+offset_left = -32.862602
+offset_top = -64.97832
+offset_right = 1112.1375
+offset_bottom = 671.02167
 scale = Vector2(0.095, 0.09)
+showCheckPhotoUI = true
 
 [node name="Diary" parent="." unique_id=1418285003 instance=ExtResource("6_m2g86")]
 visible = false
@@ -92,3 +95,11 @@ offset_top = -56.0
 offset_right = -20.0
 offset_bottom = -56.0
 scale = Vector2(0.105, 0.105)
+
+[node name="PhotoSubmit" parent="." unique_id=1925667061 instance=ExtResource("8_mivid")]
+visible = false
+offset_left = -26.887583
+offset_top = -59.750187
+offset_right = -26.887583
+offset_bottom = -59.750187
+scale = Vector2(0.01, 0.01)

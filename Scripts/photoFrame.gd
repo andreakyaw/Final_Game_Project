@@ -1,7 +1,12 @@
 # photoFrame.gd
 extends Node
 
-@export var is_album_slot: bool = false
+#knows when photo selected
+signal photoSelected(index: int)
+
+@export var isAlbumSlot: bool = false
+
+
 @onready var photo: TextureRect = $Photo
 
 @export var photoIndex: int
@@ -12,7 +17,7 @@ func _ready():
 	
 	photo.gui_input.connect(_onPhotoClicked)
 
-	if not is_album_slot:
+	if not isAlbumSlot:
 		_addPhoto()
 		PhotoAlbum.photoUpdated.connect(_addPhoto)
 
@@ -26,4 +31,11 @@ func _onPhotoClicked(event: InputEvent):
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 			var photoData = PhotoAlbum.photos[photoIndex]
-			displayPhoto.showPhoto(photoData)
+			
+			var album = get_parent().get_parent().get_parent()
+
+			if album and album.showCheckPhotoUI:
+				displayPhoto.showPhoto(photoData)
+				
+			#when clicked, photoSelected has that index
+			photoSelected.emit(photoIndex)

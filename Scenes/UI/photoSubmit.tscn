@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dhh8okyl65506"]
+
+[ext_resource type="Script" uid="uid://40w4y7cvyk5f" path="res://Scripts/submitPhoto.gd" id="1_clp6h"]
+[ext_resource type="PackedScene" uid="uid://blm011smjh8l2" path="res://Scenes/UI/album.tscn" id="2_ev72e"]
+[ext_resource type="PackedScene" uid="uid://e2ee2p3m0an0" path="res://Scenes/UI/newspaper.tscn" id="3_ev72e"]
+
+[node name="PhotoSubmit" type="ColorRect" unique_id=1925667061]
+anchors_preset = -1
+anchor_right = 0.022000002
+anchor_bottom = 0.020000001
+offset_right = -25.344002
+offset_bottom = -12.960001
+scale = Vector2(5.455, 5.455)
+script = ExtResource("1_clp6h")
+
+[node name="UI" type="ColorRect" parent="." unique_id=47821253]
+layout_mode = 0
+offset_left = 112.007324
+offset_top = -94.40881
+offset_right = 9616.682
+offset_bottom = 5234.647
+
+[node name="title" type="Label" parent="UI" unique_id=1993301367]
+layout_mode = 0
+offset_left = 321.90646
+offset_top = -75.71036
+offset_right = 4441.9063
+offset_bottom = 747.2897
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 604
+text = "Submit Photo "
+
+[node name="submit" type="Button" parent="UI" unique_id=499799382]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.6530001
+anchor_bottom = 0.5
+offset_left = 2540.9717
+offset_top = 4158.3867
+offset_right = -11269.063
+offset_bottom = 2354.17
+theme_override_font_sizes/font_size = 250
+text = "Submit
+"
+
+[node name="select" type="Button" parent="UI" unique_id=375132397]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.6530001
+anchor_bottom = 0.5
+offset_left = 323.37305
+offset_top = 4178.3687
+offset_right = -13506.461
+offset_bottom = 2367.9194
+theme_override_font_sizes/font_size = 250
+text = "Select
+"
+
+[node name="photo" type="TextureRect" parent="UI" unique_id=599612580]
+layout_mode = 0
+offset_left = 461.41153
+offset_top = 872.77716
+offset_right = 3601.0999
+offset_bottom = 3488.1477
+
+[node name="PhotoAlbum" parent="." unique_id=982612607 instance=ExtResource("2_ev72e")]
+visible = false
+layout_mode = 0
+offset_left = 4951.604
+offset_top = 601.1001
+offset_right = 6100.604
+offset_bottom = 1244.1001
+scale = Vector2(5.605, 5.605)
+
+[node name="Newspaper" parent="." unique_id=888672055 instance=ExtResource("3_ev72e")]
+visible = false
+layout_mode = 0
+offset_left = 171.40239
+offset_top = -121.90652
+offset_right = 171.40239
+offset_bottom = -121.90652
+scale = Vector2(8.22, 8.22)

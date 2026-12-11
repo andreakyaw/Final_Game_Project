@@ -34,7 +34,7 @@ func _ready():
 	#now that we put a json file in screenshots, I don't want it to break and load in screenshots into album
 	var pngFiles = []
 
-	#keep onl
+	#keep only pngs
 	for file in files:
 		if file.ends_with(".png"):
 			pngFiles.append(file)
@@ -58,7 +58,7 @@ func _ready():
 				"filename": file
 			})
 			
-func addPhoto(img: Image, id: String, situation: String,filename: String):
+func addPhoto(img: Image, id: String, situation: String, filename: String):
 	
 	photos.append({"image": img,"id": id,"situation": situation,"filename": filename})
 	

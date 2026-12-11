@@ -14,6 +14,7 @@ radius = 150.0
 height = 518.0
 
 [node name="Gaby" type="CharacterBody2D" unique_id=1464351694]
+position = Vector2(50.000008, 0)
 scale = Vector2(1.3389081, 1.3389081)
 script = ExtResource("1_crp1h")
 
@@ -59,10 +60,11 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1940246728]
 z_index = 5
-position = Vector2(21.659441, -33.609478)
+position = Vector2(23.153189, -30.621967)
 scale = Vector2(3.4089594, 0.067676954)
-zoom = Vector2(7.615, 7.615)
-limit_left = -62
+zoom = Vector2(8, 8)
+limit_enabled = false
+limit_left = 0
 limit_top = -106
 limit_right = 183
 limit_bottom = 0
@@ -71,35 +73,36 @@ script = ExtResource("4_rxl2i")
 [node name="PhotoAlbum" parent="." unique_id=982612607 instance=ExtResource("5_bmmgh")]
 visible = false
 z_index = 5
-offset_left = -32.862602
-offset_top = -64.97832
-offset_right = 1112.1375
-offset_bottom = 671.02167
-scale = Vector2(0.095, 0.09)
+offset_left = -31.36885
+offset_top = -59.750175
+offset_right = 1113.6311
+offset_bottom = 676.2498
+scale = Vector2(0.094, 0.093)
 showCheckPhotoUI = true
 
 [node name="Diary" parent="." unique_id=1418285003 instance=ExtResource("6_m2g86")]
 visible = false
 z_index = 5
-offset_left = -28.0
-offset_top = -67.0
-offset_right = 1116.0
-offset_bottom = 841.0
+offset_left = -27.634464
+offset_top = -67.965836
+offset_right = 1116.3655
+offset_bottom = 840.0342
 scale = Vector2(0.09, 0.09)
 
 [node name="SavePhotoUi" parent="." unique_id=698011653 instance=ExtResource("7_trnlm")]
 visible = false
 z_index = 5
-offset_left = -20.0
-offset_top = -56.0
-offset_right = -20.0
-offset_bottom = -56.0
+offset_left = -19.418816
+offset_top = -55.268913
+offset_right = -19.418816
+offset_bottom = -55.268913
 scale = Vector2(0.105, 0.105)
 
 [node name="PhotoSubmit" parent="." unique_id=1925667061 instance=ExtResource("8_mivid")]
 visible = false
-offset_left = -26.887583
-offset_top = -59.750187
-offset_right = -26.887583
-offset_bottom = -59.750187
+z_index = 5
+offset_left = -26.140709
+offset_top = -56.015797
+offset_right = -26.140709
+offset_bottom = -56.015797
 scale = Vector2(0.01, 0.01)

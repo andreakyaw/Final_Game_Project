@@ -12,27 +12,17 @@ layout_mode = 0
 offset_right = 1150.0
 offset_bottom = 646.0
 
-[node name="title" type="Label" parent="." unique_id=464533982]
-layout_mode = 0
-offset_left = 4.429679
-offset_top = -0.6644516
-offset_right = 2680.4297
-offset_bottom = 663.3356
-scale = Vector2(0.22, 0.22)
-theme_override_colors/font_color = Color(0, 0, 0, 0.99607843)
-theme_override_font_sizes/font_size = 487
-text = "Newspaper"
-
 [node name="headline" type="Label" parent="." unique_id=880701613]
 layout_mode = 0
 offset_left = 6.866003
-offset_top = 181.83832
-offset_right = 1481.866
-offset_bottom = 649.8383
+offset_top = 2.6578064
+offset_right = 3702.484
+offset_bottom = 1494.5465
 scale = Vector2(0.175, 0.175)
 theme_override_colors/font_color = Color(0, 0, 0, 0.99607843)
 theme_override_font_sizes/font_size = 343
 text = "Headline"
+autowrap_mode = 3
 
 [node name="article" type="Label" parent="." unique_id=1853949388]
 layout_mode = 0

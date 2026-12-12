@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="newsContent" format=3 uid="uid://e4itljpqk7rg"]
+
+[ext_resource type="Script" uid="uid://dlgekh8imtfyf" path="res://Scripts/resourceScripts/headlineData.gd" id="1_gtxga"]
+[ext_resource type="Script" uid="uid://db76exjq6wq6d" path="res://Scripts/resourceScripts/newsContent.gd" id="2_7vlgg"]
+
+[sub_resource type="Resource" id="Resource_nu4ym"]
+script = ExtResource("1_gtxga")
+headline = "Woaah testing"
+body = "incredible. The test works"
+metadata/_custom_type_script = "uid://dlgekh8imtfyf"
+
+[sub_resource type="Resource" id="Resource_e7pa0"]
+script = ExtResource("1_gtxga")
+headline = "Shocking News: evil gaby out there"
+body = "STILL AT LARGE"
+metadata/_custom_type_script = "uid://dlgekh8imtfyf"
+
+[resource]
+script = ExtResource("2_7vlgg")
+data = Dictionary[String, ExtResource("1_gtxga")]({
+"evilgaby": SubResource("Resource_e7pa0"),
+"test": SubResource("Resource_nu4ym")
+})
+metadata/_custom_type_script = "uid://db76exjq6wq6d"

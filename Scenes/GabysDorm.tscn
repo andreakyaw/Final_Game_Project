@@ -12,6 +12,12 @@
 [ext_resource type="Texture2D" uid="uid://vsvsrpur5uen" path="res://Assets/Areas/GABY'S DORM/dorm room textures/dorm_daytime.png" id="9_e7pa0"]
 [ext_resource type="Texture2D" uid="uid://c3qkpovtx2dik" path="res://Assets/Areas/GABY'S DORM/dorm room textures/dorm_dark.png" id="9_oduek"]
 
+[ext_resource type="Script" uid="uid://cyt58qxjabad7" path="res://Scenes/Bedtime.gd" id="9_vb83h"]
+[ext_resource type="Script" uid="uid://dc3y141jf6ott" path="res://Scenes/diary.gd" id="12_26dq5"]
+[ext_resource type="Texture2D" uid="uid://cogdlbs1eq4h2" path="res://Assets/Areas/GABY'S DORM/diary textures/diary_normal.png" id="12_hapu8"]
+[ext_resource type="Resource" uid="uid://dalme34o2eeo2" path="res://addons/dialogue_manager/Diary.dialogue" id="13_t0yhn"]
+
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7covl"]
 texture = ExtResource("1_qsdfj")
 0:0/0 = 0
@@ -78,6 +84,12 @@ size = Vector2(6.199999, 40.13671)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ajtct"]
 size = Vector2(30, 28.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ketxm"]
+size = Vector2(20, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2tml3"]
+size = Vector2(11, 24)
 
 [node name="Dorm" type="Node2D" unique_id=1144374691]
 script = ExtResource("1_717ix")
@@ -182,3 +194,44 @@ metadata/entryNum = 2
 position = Vector2(118.00001, -48.999996)
 scale = Vector2(0.03, 0.03)
 metadata/entryNum = 3
+
+[node name="Sleep" type="Area2D" parent="." unique_id=1073517783]
+position = Vector2(2, -77)
+script = ExtResource("9_vb83h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sleep" unique_id=1373448863]
+position = Vector2(11, 14)
+shape = SubResource("RectangleShape2D_ketxm")
+
+[node name="Label" type="Label" parent="Sleep" unique_id=1818542377]
+z_index = 5
+offset_left = 10.999999
+offset_top = 5.9999995
+offset_right = 140.0
+offset_bottom = 51.0
+scale = Vector2(0.1, 0.1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "[E] sleep"
+
+[node name="Diary" type="Area2D" parent="." unique_id=1533022784]
+script = ExtResource("12_26dq5")
+dialogue_resource = ExtResource("13_t0yhn")
+
+[node name="DiaryNormal" type="Sprite2D" parent="Diary" unique_id=237234172]
+position = Vector2(40, -50)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("12_hapu8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Diary" unique_id=324544301]
+position = Vector2(40, -49)
+shape = SubResource("RectangleShape2D_2tml3")
+
+[node name="Label" type="Label" parent="Diary" unique_id=1474349506]
+offset_left = 30.000004
+offset_top = -61.0
+offset_right = 138.0
+offset_bottom = -38.0
+scale = Vector2(0.2, 0.2)
+text = "[E] Read Diary"

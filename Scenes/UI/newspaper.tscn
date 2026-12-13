@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://e2ee2p3m0an0"]
+
+[ext_resource type="Script" uid="uid://bupomdsiyv32q" path="res://Scripts/newspaper.gd" id="1_g47s6"]
+[ext_resource type="Texture2D" uid="uid://cpd8v7scov2m2" path="res://Assets/x.png" id="2_alhjr"]
+
+[node name="Newspaper" type="ColorRect" unique_id=888672055]
+scale = Vector2(4.515, 4.515)
+script = ExtResource("1_g47s6")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=539004534]
+layout_mode = 0
+offset_right = 1150.0
+offset_bottom = 646.0
+
+[node name="headline" type="Label" parent="." unique_id=880701613]
+layout_mode = 0
+offset_left = 6.866003
+offset_top = 2.6578064
+offset_right = 3702.484
+offset_bottom = 1494.5465
+scale = Vector2(0.175, 0.175)
+theme_override_colors/font_color = Color(0, 0, 0, 0.99607843)
+theme_override_font_sizes/font_size = 343
+text = "Headline"
+autowrap_mode = 3
+
+[node name="article" type="Label" parent="." unique_id=1853949388]
+layout_mode = 0
+offset_left = 8.416391
+offset_top = 301.66113
+offset_right = 5710.5205
+offset_bottom = 2007.0874
+scale = Vector2(0.2, 0.2)
+theme_override_colors/font_color = Color(0, 0, 0, 0.99607843)
+theme_override_font_sizes/font_size = 250
+text = "Article"
+
+[node name="photo" type="TextureRect" parent="." unique_id=1759120937]
+layout_mode = 0
+offset_left = 763.89813
+offset_top = 31.89369
+offset_right = 1084.1375
+offset_bottom = 323.02768
+
+[node name="x" type="Button" parent="." unique_id=1519749932]
+layout_mode = 0
+offset_left = 1019.7121
+offset_top = -1.9933555
+offset_right = 1539.7122
+offset_bottom = 518.00665
+scale = Vector2(0.25, 0.25)
+icon = ExtResource("2_alhjr")
+flat = true

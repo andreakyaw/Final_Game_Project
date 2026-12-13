@@ -4,16 +4,19 @@
 [ext_resource type="Texture2D" uid="uid://dxqpsyq26xbrj" path="res://Assets/Areas/Living Room.png" id="1_qsdfj"]
 [ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/People/Gaby.tscn" id="2_7covl"]
 [ext_resource type="Resource" uid="uid://bjjevygvuag6" path="res://addons/dialogue_manager/Start.dialogue" id="2_lj1r6"]
+[ext_resource type="PackedScene" uid="uid://c8oo8uihq6anp" path="res://Scenes/Objects/bed.tscn" id="5_e7pa0"]
 [ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/Objects/bulletin_board_clue.gd" id="5_u81lm"]
 [ext_resource type="Resource" uid="uid://cu6r5886tuqef" path="res://addons/dialogue_manager/Clue.dialogue" id="6_665mu"]
 [ext_resource type="PackedScene" uid="uid://b8hblqyyy0mwg" path="res://Scenes/Objects/collectablePage.tscn" id="7_lj1r6"]
 [ext_resource type="Texture2D" uid="uid://bmao6wc5mvxyb" path="res://Assets/Areas/GABY'S DORM/dorm room textures/blank_dorm_no_filter.png" id="8_tl71a"]
 [ext_resource type="Texture2D" uid="uid://vsvsrpur5uen" path="res://Assets/Areas/GABY'S DORM/dorm room textures/dorm_daytime.png" id="9_e7pa0"]
 [ext_resource type="Texture2D" uid="uid://c3qkpovtx2dik" path="res://Assets/Areas/GABY'S DORM/dorm room textures/dorm_dark.png" id="9_oduek"]
+
 [ext_resource type="Script" uid="uid://cyt58qxjabad7" path="res://Scenes/Bedtime.gd" id="9_vb83h"]
 [ext_resource type="Script" uid="uid://dc3y141jf6ott" path="res://Scenes/diary.gd" id="12_26dq5"]
 [ext_resource type="Texture2D" uid="uid://cogdlbs1eq4h2" path="res://Assets/Areas/GABY'S DORM/diary textures/diary_normal.png" id="12_hapu8"]
 [ext_resource type="Resource" uid="uid://dalme34o2eeo2" path="res://addons/dialogue_manager/Diary.dialogue" id="13_t0yhn"]
+
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7covl"]
 texture = ExtResource("1_qsdfj")
@@ -74,10 +77,10 @@ sources/0 = SubResource("TileSetAtlasSource_7covl")
 size = Vector2(276, 22)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_loq3h"]
-size = Vector2(7.5999985, 87.59999)
+size = Vector2(6.999998, 87.59999)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vb83h"]
-size = Vector2(7.5999985, 40.13671)
+size = Vector2(6.199999, 40.13671)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ajtct"]
 size = Vector2(30, 28.5)
@@ -104,12 +107,12 @@ position = Vector2(54, -24)
 shape = SubResource("RectangleShape2D_ostoq")
 
 [node name="Right Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1000051925]
-position = Vector2(192.00003, -113.00001)
+position = Vector2(192.00002, -113)
 scale = Vector2(2.5, 2.5)
 shape = SubResource("RectangleShape2D_loq3h")
 
 [node name="Left Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=318670919]
-position = Vector2(-73, -114)
+position = Vector2(-74.75, -114)
 scale = Vector2(2.5, 5.854989)
 shape = SubResource("RectangleShape2D_vb83h")
 
@@ -118,8 +121,12 @@ position = Vector2(57, -51.999996)
 scale = Vector2(0.03, 0.03)
 metadata/entryNum = 4
 
+[node name="Bed" parent="." unique_id=2072681965 instance=ExtResource("5_e7pa0")]
+position = Vector2(-20, -63)
+scale = Vector2(0.1, 0.1)
+
 [node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("2_7covl")]
-position = Vector2(-33, -29)
+position = Vector2(77, -34)
 scale = Vector2(1.5, 1.5)
 
 [node name="BulletinBoardClue" type="Area2D" parent="." unique_id=760895781]

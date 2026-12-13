@@ -4,6 +4,8 @@ extends Control
 @onready var rightArrow = $rightArrow
 @onready var leftArrow = $leftArrow
 
+#should only be true when opening album normally, not when accessing it in submitPhoto
+@export var showCheckPhotoUI: bool = false
 
 var currentPage = 0
 var slots = 9
@@ -24,40 +26,53 @@ func _ready():
 	
 
 func loadAlbum():
+	
+	#get saved photos
 	var photos = PhotoAlbum.photos
 
 	if photos.is_empty():
 		print("No photos found")
 		return
 
-	# Remove old extra pages
+	# Remove old extra pages, start on first page
 	for i in range(1, pages.size()):
 		pages[i].queue_free()
 	pages = [albumDisplay]
 	currentPage = 0
 	albumDisplay.show()
 
-	# Clear all 9 slots on the template page so duplicates start empty
+	# Clear original page on reload
 	for slot in albumDisplay.get_children():
 		slot.get_node("Photo").texture = null
 
+	#how many pages needed
 	var pageCount = ceili(float(photos.size()) / slots)
 
+	#create amoung of pages needed, move through with arrows
 	for i in range(1, pageCount):
 		var newPage = albumDisplay.duplicate()
 		albumDisplay.get_parent().add_child(newPage)
 		newPage.hide()
 		pages.append(newPage)
 
+	#put photos into slots. get slot we are currently on and put photo there
 	for i in range(photos.size()):
 		var pageIndex = i / slots
 		var slotIndex = i % slots
 
+		#page based on index
 		var page = pages[pageIndex]
 		var slot = page.get_child(slotIndex)
 		var photo = slot.get_node("Photo")
 		
 		slot.photoIndex = i
+		
+		#if signal isn't currently connected, connect it
+		#note in future .signal.connect(). connects to that signal. Anything to right is what will call 
+		#silly little me, there are two instances of the photoalbum so only run the following is parent is called PhotoSubmit and not Gaby
+		if get_parent().name == "PhotoSubmit":
+			if not slot.photoSelected.is_connected(get_parent().selectedPhoto):
+				slot.photoSelected.connect(get_parent().selectedPhoto) #the signal that senses when photo selected and sends back their index
 
 		var texture = ImageTexture.create_from_image(photos[i]["image"])
 		photo.texture = texture

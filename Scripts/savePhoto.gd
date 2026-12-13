@@ -2,11 +2,13 @@ extends Control
 
 var pendingPhoto: Image
 var pendingCount: int
+var pendingCameraDeets: Node
 @onready var photo = $"photo"
 @onready var id = $"id"
 @onready var situation = $"situation"
 @onready var save:Button = $"save"
 @onready var cancel:Button = $"cancel"
+
 
 
 var dialogueActive: bool = false
@@ -29,6 +31,7 @@ func _ready() -> void:
 func showPhoto(croppedImg: Image, cameraDeets: Node) -> void:
 	self.visible = true
 	pendingPhoto = croppedImg
+	pendingCameraDeets = cameraDeets
 	
 	
 	if(cameraDeets != null):
@@ -43,7 +46,8 @@ func showPhoto(croppedImg: Image, cameraDeets: Node) -> void:
 
 
 func savePhto():
-	
+	if pendingCameraDeets != null:
+		pendingCameraDeets.photoReaction()
 	#oopsie forgot to make it add the folder
 	var dir = DirAccess.open("user://")
 	if not DirAccess.dir_exists_absolute("user://screenshots"):

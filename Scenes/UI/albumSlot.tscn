@@ -12,9 +12,12 @@ size_flags_vertical = 3
 script = ExtResource("1_2bd8y")
 
 [node name="Photo" type="TextureRect" parent="." unique_id=288569170]
+custom_minimum_size = Vector2(160, 160)
 layout_mode = 2
 mouse_filter = 0
 texture = ExtResource("1_7njmf")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="checkPhoto" parent="Photo" unique_id=1779436197 instance=ExtResource("3_6sn7s")]
 visible = false

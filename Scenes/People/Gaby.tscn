@@ -7,22 +7,25 @@
 [ext_resource type="PackedScene" uid="uid://blm011smjh8l2" path="res://Scenes/UI/album.tscn" id="5_bmmgh"]
 [ext_resource type="PackedScene" uid="uid://liwjo17cmnrs" path="res://Scenes/UI/Diary.tscn" id="6_m2g86"]
 [ext_resource type="PackedScene" uid="uid://kauxyv6o3c4s" path="res://Scenes/UI/savePhotoUI.tscn" id="7_trnlm"]
+[ext_resource type="PackedScene" uid="uid://dhh8okyl65506" path="res://Scenes/UI/photoSubmit.tscn" id="8_mivid"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ostoq"]
 radius = 150.0
 height = 518.0
 
 [node name="Gaby" type="CharacterBody2D" unique_id=1464351694]
+position = Vector2(50.000008, 0)
+scale = Vector2(1.3389081, 1.3389081)
 script = ExtResource("1_crp1h")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2147401630]
-position = Vector2(20.125, -21.5)
+position = Vector2(20.165688, -18.671932)
 scale = Vector2(0.07, 0.07)
 sprite_frames = ExtResource("2_vdgkn")
 animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1535202180]
-position = Vector2(19.125, -21.5)
+position = Vector2(19.418808, -18.671932)
 scale = Vector2(0.07, 0.07)
 shape = SubResource("CapsuleShape2D_ostoq")
 
@@ -57,38 +60,49 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1940246728]
 z_index = 5
-position = Vector2(22, -32)
-scale = Vector2(0.9980499, 1)
-zoom = Vector2(6, 6)
-limit_left = -63
-limit_top = -140
-limit_right = 182
-limit_bottom = -34
+position = Vector2(23.153189, -30.621967)
+scale = Vector2(3.4089594, 0.067676954)
+zoom = Vector2(8, 8)
+limit_enabled = false
+limit_left = 0
+limit_top = -106
+limit_right = 183
+limit_bottom = 0
 script = ExtResource("4_rxl2i")
 
 [node name="PhotoAlbum" parent="." unique_id=982612607 instance=ExtResource("5_bmmgh")]
 visible = false
 z_index = 5
-offset_left = -31.999998
-offset_top = -61.0
-offset_right = 1113.0
-offset_bottom = 675.0
-scale = Vector2(0.095, 0.09)
+offset_left = -31.36885
+offset_top = -59.750175
+offset_right = 1113.6311
+offset_bottom = 676.2498
+scale = Vector2(0.094, 0.093)
+showCheckPhotoUI = true
 
 [node name="Diary" parent="." unique_id=1418285003 instance=ExtResource("6_m2g86")]
 visible = false
 z_index = 5
-offset_left = -28.0
-offset_top = -67.0
-offset_right = 1116.0
-offset_bottom = 841.0
+offset_left = -27.634464
+offset_top = -67.965836
+offset_right = 1116.3655
+offset_bottom = 840.0342
 scale = Vector2(0.09, 0.09)
 
 [node name="SavePhotoUi" parent="." unique_id=698011653 instance=ExtResource("7_trnlm")]
 visible = false
 z_index = 5
-offset_left = -20.0
-offset_top = -56.0
-offset_right = -20.0
-offset_bottom = -56.0
+offset_left = -19.418816
+offset_top = -55.268913
+offset_right = -19.418816
+offset_bottom = -55.268913
 scale = Vector2(0.105, 0.105)
+
+[node name="PhotoSubmit" parent="." unique_id=1925667061 instance=ExtResource("8_mivid")]
+visible = false
+z_index = 5
+offset_left = -26.140709
+offset_top = -56.015797
+offset_right = -26.140709
+offset_bottom = -56.015797
+scale = Vector2(0.01, 0.01)

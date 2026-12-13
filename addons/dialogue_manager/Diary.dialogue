@@ -1,0 +1,33 @@
+~ start
+Gaby gets up, and notices a diary on the ground
+She grabs it and looks at the cover.
+
+Gaby: Taylor's diary?
+
+It is a quaint diary, something you'd find in the kids' section of a bookstore.
+She laughs and starts to comb through the pages.
+
+- Read the first entry
+	Taylor's Diary: September 6th, 2024
+	Taylor's Diary: My first day of my senior year. I don't know why I still write in here like anyone's going to read it.
+	Taylor's Diary: My therapist said it was good to journal, but maybe I should've left this diary in middle school where it belongs.
+	Taylor's Diary: I can't wait to get out of this stupid town and get my parents off my back. College can't come any sooner.
+
+Gaby skips through it and reads.
+
+- Read the next entry
+	Taylor's Diary: October 30th, 2025
+	Taylor's Diary: I got invited to a Halloween party tomorrow! I cannot wait to go, and all the other sorority girls are going.
+	Taylor's Diary: I can't believe they accepted my bid. I want to tell Gaby, but I think I'll keep it a surprise till after the weekend.
+	Taylor's Diary: Right now I just need to get through classes and catch up on some sleep. All these mixers have been killing me.
+	Taylor's Diary: I can't forget to get my calc homework done. That's the one thing keeping my grade at a C instead of a D.
+	Taylor's Diary: I'll have time Sunday to get it done. Hopefully that's enough time.
+
+Gaby: *GASP*
+Gaby: She was supposed to be back Sunday... She didn't plan on leaving.
+
+- Look for another entry
+	Gaby tries to look for another entry, but the pages are ripped out.
+	She can barely make out a single word on the ripped paper.
+	Gaby: Stephanie?
+=> END

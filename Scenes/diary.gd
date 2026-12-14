@@ -23,6 +23,6 @@ func _process(delta: float) -> void:
 				dialogue_resource,
 				"start"
 			)
-
+			
 			await DialogueManager.dialogue_ended
 			reading = false

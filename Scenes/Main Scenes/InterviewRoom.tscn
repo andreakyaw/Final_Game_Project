@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://bk8b56xjm514o"]
+
+[ext_resource type="Script" uid="uid://c8r2nocn2hqt2" path="res://Scripts/interviewRoom.gd" id="1_krw6k"]
+[ext_resource type="Resource" uid="uid://525yg4m33v6f" path="res://addons/dialogue_manager/dialogue/interview.dialogue" id="2_0a2uq"]
+[ext_resource type="Texture2D" uid="uid://dxmrpvmh0ah1t" path="res://Assets/Areas/interview room/interview room_blue_filter.png" id="4_0a2uq"]
+[ext_resource type="Texture2D" uid="uid://ddw7safjlte28" path="res://Assets/Areas/interview room/interview room_marked_with_shadow_NO_FILTER.png" id="5_jyrbl"]
+[ext_resource type="Texture2D" uid="uid://dleko5fatd5kf" path="res://Assets/Areas/interview room/interview room_no_filter.png" id="6_2otgh"]
+[ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/People/Gaby.tscn" id="6_vxc7j"]
+[ext_resource type="Texture2D" uid="uid://c5teeghnr8jql" path="res://Assets/Areas/interview room/interview_room_marked_with_shadow.png" id="7_hjgxx"]
+[ext_resource type="Texture2D" uid="uid://djqrju8n4fim8" path="res://Sprites/NPCs/Sierra/sierra no blue filter.png" id="8_jyrbl"]
+[ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/Objects/bulletin_board_clue.gd" id="9_hjgxx"]
+[ext_resource type="Resource" uid="uid://8dej8vyilfxm" path="res://whiteBoard.dialogue" id="10_xjkjj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
+size = Vector2(276, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_loq3h"]
+size = Vector2(6.999998, 87.59999)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vb83h"]
+size = Vector2(6.199999, 40.13671)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lyelh"]
+size = Vector2(64, 38.25)
+
+[node name="InterviewRoom" type="Node2D" unique_id=1144374691]
+script = ExtResource("1_krw6k")
+dialogue = ExtResource("2_0a2uq")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=884896838]
+
+[node name="Floor" type="CollisionShape2D" parent="StaticBody2D" unique_id=786778208]
+position = Vector2(54, -24)
+shape = SubResource("RectangleShape2D_ostoq")
+
+[node name="Right Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1000051925]
+position = Vector2(176, -113)
+scale = Vector2(2.5, 2.5)
+shape = SubResource("RectangleShape2D_loq3h")
+
+[node name="Left Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=318670919]
+position = Vector2(-62, -115.00001)
+scale = Vector2(2.5, 5.854989)
+shape = SubResource("RectangleShape2D_vb83h")
+
+[node name="InterviewRoomBlueFilter" type="Sprite2D" parent="." unique_id=237592969]
+visible = false
+position = Vector2(57.000004, -89)
+scale = Vector2(0.1005787, 0.1005787)
+texture = ExtResource("4_0a2uq")
+
+[node name="InterviewRoomMarkedWithShadowNoFilter" type="Sprite2D" parent="." unique_id=356480171]
+position = Vector2(57, -89)
+scale = Vector2(0.10075232, 0.10075231)
+texture = ExtResource("5_jyrbl")
+
+[node name="InterviewRoomNoFilter" type="Sprite2D" parent="." unique_id=1382788221]
+visible = false
+position = Vector2(57, -89)
+scale = Vector2(0.101, 0.101)
+texture = ExtResource("6_2otgh")
+
+[node name="InterviewRoomMarkedWithShadow" type="Sprite2D" parent="." unique_id=555732969]
+visible = false
+position = Vector2(57.000008, -88.99999)
+scale = Vector2(0.101, 0.101)
+texture = ExtResource("7_hjgxx")
+
+[node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("6_vxc7j")]
+position = Vector2(77, -34)
+scale = Vector2(1.5, 1.5)
+
+[node name="SierraNoBlueFilter" type="Sprite2D" parent="." unique_id=1467420120]
+position = Vector2(-29, -71)
+scale = Vector2(0.12275, 0.12275001)
+texture = ExtResource("8_jyrbl")
+
+[node name="WhiteBoard" type="Area2D" parent="." unique_id=1423367303]
+position = Vector2(29, -79)
+script = ExtResource("9_hjgxx")
+dialogue_resource = ExtResource("10_xjkjj")
+dialogue_title = "white_board"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WhiteBoard" unique_id=1207936800]
+position = Vector2(39, -10.125)
+shape = SubResource("RectangleShape2D_lyelh")
+
+[node name="Label" type="Label" parent="WhiteBoard" unique_id=561965995]
+z_index = 3
+offset_left = 30.0
+offset_top = -29.0
+offset_right = 110.0
+offset_bottom = -6.0
+scale = Vector2(0.15, 0.15)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = "[E] Read"

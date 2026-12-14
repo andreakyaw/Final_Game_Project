@@ -104,7 +104,7 @@ func _on_dialogue_ended(_resource: DialogueResource) -> void:
 	
 func uiInWay() -> bool:
 	for ui in get_tree().get_nodes_in_group("ui"):
-		if ui != self and ui.visible:
+		if ui != self and ui.is_visible_in_tree():
 			return true
 
 	return dialogueActive

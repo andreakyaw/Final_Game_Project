@@ -30,9 +30,6 @@ func loadAlbum():
 	#get saved photos
 	var photos = PhotoAlbum.photos
 
-	if photos.is_empty():
-		print("No photos found")
-		return
 
 	# Remove old extra pages, start on first page
 	for i in range(1, pages.size()):
@@ -40,10 +37,18 @@ func loadAlbum():
 	pages = [albumDisplay]
 	currentPage = 0
 	albumDisplay.show()
+	
 
 	# Clear original page on reload
 	for slot in albumDisplay.get_children():
 		slot.get_node("Photo").texture = null
+		slot.photoIndex = -1 #fucking fuck i forgot to reset the fucking index
+	
+	
+	#if folder empty, skip this big load sequence	
+	if photos.is_empty():
+		print("No photos found")
+		return
 
 	#how many pages needed
 	var pageCount = ceili(float(photos.size()) / slots)
@@ -79,6 +84,12 @@ func loadAlbum():
 
 		
 func _input(event):
+	if event.is_action_pressed("Album") and !uiInWay():
+		visible = !visible
+		
+	if not visible:
+		return
+	
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 
@@ -87,8 +98,7 @@ func _input(event):
 
 			elif leftArrow.get_rect().has_point(leftArrow.to_local(get_global_mouse_position())):
 				previousPage()
-	if event.is_action_pressed("Album") and !uiInWay():
-		visible = !visible
+
 				
 func nextPage():
 	if currentPage < pages.size() - 1:
@@ -111,7 +121,7 @@ func _on_dialogue_ended(_resource: DialogueResource) -> void:
 	
 func uiInWay() -> bool:
 	for ui in get_tree().get_nodes_in_group("ui"):
-		if ui != self and ui.visible:
+		if ui != self and ui.is_visible_in_tree():  #CRASH OUT I FORGOT I HAVE TWO PHOTO ALBUMS UGHHGGH
 			return true
 
 	return dialogueActive

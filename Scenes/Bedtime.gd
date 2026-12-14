@@ -10,7 +10,7 @@ var slept = false
 @onready var Gaby = $"../../Gaby"
 @onready var IntroScreen = $"../../Start/ColorRect"
 
-@onready var bed : Sprite2D= get_parent()
+@onready var bed : Sprite2D = get_parent()
 
 
 # Called when the node enters the scene tree for the first time.

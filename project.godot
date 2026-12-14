@@ -82,7 +82,7 @@ Sleep={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://addons/dialogue_manager/Gaby.dialogue", "res://addons/dialogue_manager/Clue.dialogue", "res://addons/dialogue_manager/Start.dialogue", "res://addons/dialogue_manager/bedtime.dialogue", "res://addons/dialogue_manager/Diary.dialogue")
+locale/translations_pot_files=PackedStringArray("res://addons/dialogue_manager/Gaby.dialogue", "res://addons/dialogue_manager/Clue.dialogue", "res://addons/dialogue_manager/Start.dialogue", "res://addons/dialogue_manager/bedtime.dialogue", "res://addons/dialogue_manager/Diary.dialogue", "res://addons/dialogue_manager/interview.dialogue")
 
 [physics]
 

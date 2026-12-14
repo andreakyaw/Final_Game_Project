@@ -1,6 +1,7 @@
 extends Area2D
 
 var nearby = false
+var dialogueActive = false
 #place the dialogue file for the clue
 @export var dialogue_resource: DialogueResource
 #elect which dialogue to display
@@ -12,11 +13,15 @@ func _ready():
 	$Label.hide()
 	body_entered.connect(on_body_entered)
 	body_exited.connect(on_body_exited)
+	DialogueManager.dialogue_started.connect(_on_dialogue_started)
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 		
 func on_body_entered(body):
 	if body.name == "Gaby":
 		nearby = true
-		$Label.show()
+		if not dialogueActive: #don't show label if there is dialogue presently playing
+			$Label.show()
+			
 func on_body_exited(body):
 	if body.name == "Gaby":
 		nearby = false
@@ -24,6 +29,9 @@ func on_body_exited(body):
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if dialogueActive: #if active just ignore this process altogether
+		$Label.hide() #KEEP HIDING. SHAME SSHAME
+		return
 	if nearby and Input.is_action_just_pressed("inspect") and not inspecting:
 		if dialogue_resource == null:
 			return
@@ -41,3 +49,11 @@ func _process(delta: float) -> void:
 		#diplay again if Gaby is near
 		if nearby:
 			$Label.show()
+
+#copying method from the camera. If other dialogue active, don't activate this balloon	
+func _on_dialogue_started(_resource: DialogueResource) -> void:
+	dialogueActive = true
+	$Label.hide()
+
+func _on_dialogue_ended(_resource: DialogueResource) -> void:
+	dialogueActive = false

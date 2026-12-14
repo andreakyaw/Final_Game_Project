@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bavato7h3kccp"
+path="res://.godot/imported/Diary.dialogue-dd956d4d15afb46f3f7e7b81646a6868.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/dialogue/Diary.dialogue"
+dest_files=["res://.godot/imported/Diary.dialogue-dd956d4d15afb46f3f7e7b81646a6868.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b7nk8dfrlm2ho"
+path="res://.godot/imported/corkboard.dialogue-5eaf9923dc111812fc3ebc2c360a6955.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/dialogue/corkboard.dialogue"
+dest_files=["res://.godot/imported/corkboard.dialogue-5eaf9923dc111812fc3ebc2c360a6955.tres"]
+
+[params]
+
+defaults=true

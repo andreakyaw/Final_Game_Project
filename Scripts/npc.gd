@@ -9,9 +9,11 @@ extends Node
 @export var photoTriggeredDialogue: String
 @export var objectType: String = "npc"
 @export var spriteFrames: SpriteFrames
+@export var staticSprite: Texture2D
 
 
 @onready var animatedSprite2D: AnimatedSprite2D = $AnimatedSprite2D
+@onready var sprite2D: Sprite2D = $Sprite2D
 
 
 
@@ -26,8 +28,14 @@ func _ready() -> void:
 	dialogueResource = DialogueManager.create_resource_from_text(
 	"~ " + id + "\n" + photoTriggeredDialogue
 )
-
-	if spriteFrames:
+	
+	if spriteFrames == null:
+		sprite2D.texture = staticSprite
+		sprite2D.scale = Vector2(0.123, 0.123)
+		sprite2D.texture = staticSprite
+		
+	
+	else:
 		animatedSprite2D.sprite_frames = spriteFrames
 
 		if spriteFrames.has_animation("idle"):

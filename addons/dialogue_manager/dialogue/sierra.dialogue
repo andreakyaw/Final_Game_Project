@@ -1,0 +1,17 @@
+~ sierra
+if DialogueVariables.sierraClickedMonday >5:
+	Sierra: ...
+elif DialogueVariables.sierraClickedMonday >4:
+	Sierra: Ok Gaby.
+	Sierra: Feel free to stay here.
+	Sierra: I'm busy.
+	Sierra: Standing here.
+elif DialogueVariables.sierraClickedMonday >3:
+	Sierra: I can't walk away Gaby.
+	Sierra: That's up to you.
+elif DialogueVariables.sierraClickedMonday >1:
+	Sierra: I..said later!
+else:
+	Sierra: I'll see you later Gaby!
+do DialogueVariables.sierraClickedMonday += 1
+=> END

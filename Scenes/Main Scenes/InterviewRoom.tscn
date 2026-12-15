@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://bk8b56xjm514o"]
 
 [ext_resource type="Script" uid="uid://c8r2nocn2hqt2" path="res://Scripts/interviewRoom.gd" id="1_krw6k"]
-[ext_resource type="Resource" uid="uid://525yg4m33v6f" path="res://addons/dialogue_manager/dialogue/interview.dialogue" id="2_0a2uq"]
-[ext_resource type="Texture2D" uid="uid://dxmrpvmh0ah1t" path="res://Assets/Areas/interview room/interview room_blue_filter.png" id="4_0a2uq"]
-[ext_resource type="Texture2D" uid="uid://ddw7safjlte28" path="res://Assets/Areas/interview room/interview room_marked_with_shadow_NO_FILTER.png" id="5_jyrbl"]
-[ext_resource type="Texture2D" uid="uid://dleko5fatd5kf" path="res://Assets/Areas/interview room/interview room_no_filter.png" id="6_2otgh"]
+[ext_resource type="Resource" uid="uid://dg50aps4l564y" path="res://addons/dialogue_manager/dialogue/interview.dialogue" id="2_0a2uq"]
+[ext_resource type="Texture2D" uid="uid://cgy3yx88u7cs7" path="res://Assets/Areas/interview room/interview room_blue_filter.png" id="4_0a2uq"]
+[ext_resource type="Texture2D" uid="uid://c1slor27yvfwx" path="res://Assets/Areas/interview room/interview room_marked_with_shadow_NO_FILTER.png" id="5_jyrbl"]
+[ext_resource type="Texture2D" uid="uid://h1fejhvhsrf3" path="res://Assets/Areas/interview room/interview room_no_filter.png" id="6_2otgh"]
 [ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/People/Gaby.tscn" id="6_vxc7j"]
-[ext_resource type="Texture2D" uid="uid://c5teeghnr8jql" path="res://Assets/Areas/interview room/interview_room_marked_with_shadow.png" id="7_hjgxx"]
-[ext_resource type="Texture2D" uid="uid://djqrju8n4fim8" path="res://Sprites/NPCs/Sierra/sierra no blue filter.png" id="8_jyrbl"]
+[ext_resource type="Texture2D" uid="uid://dq4r3ghd8q6bu" path="res://Assets/Areas/interview room/interview_room_marked_with_shadow.png" id="7_hjgxx"]
+[ext_resource type="Texture2D" uid="uid://bnboh16achs31" path="res://Sprites/NPCs/Sierra/sierra no blue filter.png" id="8_jyrbl"]
 [ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/Objects/bulletin_board_clue.gd" id="9_hjgxx"]
 [ext_resource type="Script" uid="uid://dr6fkh8ok280u" path="res://Scenes/EventTriggers/eventTrigger.gd" id="9_ueuqg"]
-[ext_resource type="Resource" uid="uid://8dej8vyilfxm" path="res://whiteBoard.dialogue" id="10_xjkjj"]
+[ext_resource type="Resource" uid="uid://blqjq8bg62mb7" path="res://whiteBoard.dialogue" id="10_xjkjj"]
 [ext_resource type="Resource" uid="uid://b7nk8dfrlm2ho" path="res://addons/dialogue_manager/dialogue/corkboard.dialogue" id="11_xjkjj"]
 [ext_resource type="Resource" uid="uid://bso3flhsqw8sl" path="res://addons/dialogue_manager/dialogue/smile.dialogue" id="12_lyelh"]
 [ext_resource type="PackedScene" uid="uid://bvo2n7s2pi8fq" path="res://Scenes/People/NPC.tscn" id="13_xnp73"]
@@ -90,11 +90,12 @@ headline = "Just the photography club president"
 photoTriggeredDialogue = "Getting some practice in?"
 staticSprite = ExtResource("8_jyrbl")
 
-[node name="InterviewTrigger" type="Area2D" parent="Sierra" unique_id=931116856]
+[node name="InterviewTrigger" type="Area2D" parent="Sierra" unique_id=931116856 node_paths=PackedStringArray("Gaby")]
 position = Vector2(-75, -16)
 script = ExtResource("9_ueuqg")
 dialogue_resource = ExtResource("2_0a2uq")
 dialogue_title = "interview"
+Gaby = NodePath("../../Gaby")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sierra/InterviewTrigger" unique_id=2091110750]
 position = Vector2(154, 18)

@@ -8,6 +8,8 @@ var dialogueActive = false
 @export var dialogue_title: String
 var inspecting = false
 
+@export var Gaby : CharacterBody2D
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	$Label.hide()
@@ -38,6 +40,7 @@ func _process(delta: float) -> void:
 		if dialogue_resource == null:
 			return
 		DialogueVariables.dialogueLocked = true
+		Gaby.canMove = false #can't move during this scene
 		inspecting = true
 		$Label.hide()
 		#dialogue using our custom balloon
@@ -53,6 +56,7 @@ func _process(delta: float) -> void:
 		inspecting = false
 		#diplay again if Gaby is near
 		self.visible = false #i want it to LEAVE
+		Gaby.canMove = true #permit her to move
 			
 			
 

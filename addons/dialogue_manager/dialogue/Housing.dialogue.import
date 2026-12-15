@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bwyec474sh3j1"
+path="res://.godot/imported/Housing.dialogue-278c4b30eb9597b9e606fef1d92bbe31.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/dialogue/Housing.dialogue"
+dest_files=["res://.godot/imported/Housing.dialogue-278c4b30eb9597b9e606fef1d92bbe31.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,17 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://d2cks6l51gqsa"
+
+path="res://.godot/imported/whiteBoard.dialogue-7c03151ac7f213e0fa4f89e549c283d2.tres"
+
+[deps]
+
+source_file="res://whiteBoard.dialogue"
+dest_files=["res://.godot/imported/whiteBoard.dialogue-7c03151ac7f213e0fa4f89e549c283d2.tres"]
+
+[params]
+
+defaults=true

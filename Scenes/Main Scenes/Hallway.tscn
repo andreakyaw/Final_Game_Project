@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dvducof4midod"]
 
-[ext_resource type="Texture2D" uid="uid://b36bw5x871it4" path="res://Assets/Areas/DORM HALLWAY/hallway/hallway normal.png" id="1_djdh2"]
-[ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/People/Gaby.tscn" id="2_ak6jr"]
+[ext_resource type="Texture2D" uid="uid://b36bw5x871it4" path="res://Assets/Areas/DORM HALLWAY/hallway/hallway normal.png" id="1_t57md"]
+[ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/People/Gaby.tscn" id="2_sbttv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
 size = Vector2(194.18808, 10.74688)
@@ -12,14 +12,17 @@ size = Vector2(9.253151, 89.91586)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_loq3h"]
 size = Vector2(9.25312, 88.422104)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ketxm"]
+size = Vector2(42, 29)
+
 [node name="Hallway" type="Node2D" unique_id=440420743]
 position = Vector2(59, -88)
 
 [node name="HallwayNormal" type="Sprite2D" parent="." unique_id=790226657]
 scale = Vector2(0.1, 0.1)
-texture = ExtResource("1_djdh2")
+texture = ExtResource("1_t57md")
 
-[node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("2_ak6jr")]
+[node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("2_sbttv")]
 position = Vector2(-33.999992, 52)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=465286976]
@@ -40,3 +43,16 @@ shape = SubResource("RectangleShape2D_ajtct")
 position = Vector2(-70.95335, -34.356354)
 scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_loq3h")
+
+[node name="BulletinBoard" type="Area2D" parent="." unique_id=1685889864]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletinBoard" unique_id=1353784889]
+position = Vector2(-84, 1.5)
+shape = SubResource("RectangleShape2D_ketxm")
+
+[node name="Label" type="Label" parent="BulletinBoard" unique_id=1334615366]
+offset_left = -118.0
+offset_top = -21.0
+offset_right = -38.0
+offset_bottom = 2.0
+text = "[E] Inspect"

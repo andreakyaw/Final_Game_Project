@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c5wsx6oeiv7sk"
+path="res://.godot/imported/DormDoor.dialogue-0d770be7b524c70456bbac814bbee685.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/dialogue/DormDoor.dialogue"
+dest_files=["res://.godot/imported/DormDoor.dialogue-0d770be7b524c70456bbac814bbee685.tres"]
+
+[params]
+
+defaults=true

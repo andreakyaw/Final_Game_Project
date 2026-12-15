@@ -62,12 +62,12 @@ metadata/_edit_use_anchors_ = true
 z_index = 5
 position = Vector2(23.153189, -30.621967)
 scale = Vector2(3.4089594, 0.067676954)
-zoom = Vector2(8, 8)
-limit_enabled = false
-limit_left = 0
-limit_top = -106
-limit_right = 183
-limit_bottom = 0
+offset = Vector2(0, -5)
+zoom = Vector2(6.2, 6.2)
+limit_left = -63
+limit_top = -140
+limit_right = 182
+limit_bottom = 34
 script = ExtResource("4_rxl2i")
 
 [node name="PhotoAlbum" parent="." unique_id=982612607 instance=ExtResource("5_bmmgh")]

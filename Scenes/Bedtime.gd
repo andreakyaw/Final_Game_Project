@@ -1,6 +1,6 @@
 extends Area2D
 var slept = false
-
+@export var housing_dialogue: DialogueResource
 
 @onready var photoSubmit = $"../../Gaby/PhotoSubmit"
 
@@ -15,6 +15,11 @@ var slept = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if name == "Area2D":
+		$Label.hide()
+		set_process(false)
+		return
+	
 	print($"../../Start".get_children())
 	$Label.hide()
 	BackgroundNight.hide()
@@ -30,8 +35,8 @@ func _process(delta: float) -> void:
 		return
 	if overlaps_body(Gaby):#if Gaby is near bed
 		$Label.show()
-		if Input.is_physical_key_pressed(KEY_E):
-			photoSubmit.visible = true
+		if Input.is_physical_key_pressed(KEY_M):
+			sleep()
 	else:
 		$Label.hide()
 		
@@ -58,3 +63,11 @@ func sleep():
 	Gaby.show()
 	Gaby.set_physics_process(true)
 	
+	#after gaby wakes up wait 1 sec
+	await get_tree().create_timer(20.0).timeout
+	$DoorKnock.play()
+	await $DoorKnock.finished
+	DialogueManager.show_dialogue_balloon_scene(
+		"res://balloon.tscn",
+		housing_dialogue,
+		"housing")

@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://bwe7uc3ia1vs8" path="res://Scenes/dorm.gd" id="1_717ix"]
 [ext_resource type="Texture2D" uid="uid://dxqpsyq26xbrj" path="res://Assets/Areas/Living Room.png" id="1_qsdfj"]
 [ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/People/Gaby.tscn" id="2_7covl"]
-[ext_resource type="Resource" uid="uid://bjjevygvuag6" path="res://addons/dialogue_manager/dialogue/Start.dialogue" id="2_lj1r6"]
+[ext_resource type="Resource" uid="uid://dalrasutvq0e6" path="res://addons/dialogue_manager/dialogue/Start.dialogue" id="2_lj1r6"]
 [ext_resource type="PackedScene" uid="uid://c8oo8uihq6anp" path="res://Scenes/Objects/bed.tscn" id="5_e7pa0"]
 [ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/Objects/bulletin_board_clue.gd" id="5_u81lm"]
-[ext_resource type="Resource" uid="uid://cu6r5886tuqef" path="res://addons/dialogue_manager/dialogue/Clue.dialogue" id="6_665mu"]
+[ext_resource type="Resource" uid="uid://dh8hw38tvvlo3" path="res://addons/dialogue_manager/dialogue/Clue.dialogue" id="6_665mu"]
+[ext_resource type="AudioStream" uid="uid://clw6ytvbk18e1" path="res://443598-HHB-DOOR-KNOCKS-BANGS-Barn-WOOD-25.wav" id="7_6weef"]
+[ext_resource type="Resource" uid="uid://bwyec474sh3j1" path="res://addons/dialogue_manager/dialogue/Housing.dialogue" id="7_ibfnm"]
 [ext_resource type="PackedScene" uid="uid://b8hblqyyy0mwg" path="res://Scenes/Objects/collectablePage.tscn" id="7_lj1r6"]
 [ext_resource type="Texture2D" uid="uid://bmao6wc5mvxyb" path="res://Assets/Areas/GABY'S DORM/dorm room textures/blank_dorm_no_filter.png" id="8_tl71a"]
 [ext_resource type="Texture2D" uid="uid://vsvsrpur5uen" path="res://Assets/Areas/GABY'S DORM/dorm room textures/dorm_daytime.png" id="9_e7pa0"]
@@ -14,7 +16,7 @@
 [ext_resource type="Script" uid="uid://cyt58qxjabad7" path="res://Scenes/Bedtime.gd" id="9_vb83h"]
 [ext_resource type="Script" uid="uid://dc3y141jf6ott" path="res://Scenes/diary.gd" id="12_26dq5"]
 [ext_resource type="Texture2D" uid="uid://cogdlbs1eq4h2" path="res://Assets/Areas/GABY'S DORM/diary textures/diary_normal.png" id="12_hapu8"]
-[ext_resource type="Resource" uid="uid://dalme34o2eeo2" path="res://addons/dialogue_manager/dialogue/Diary.dialogue" id="13_t0yhn"]
+[ext_resource type="Resource" uid="uid://bavato7h3kccp" path="res://addons/dialogue_manager/dialogue/Diary.dialogue" id="13_t0yhn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7covl"]
 texture = ExtResource("1_qsdfj")
@@ -80,11 +82,11 @@ size = Vector2(6.999998, 87.59999)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vb83h"]
 size = Vector2(6.199999, 40.13671)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ketxm"]
+size = Vector2(50.999996, 39)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ajtct"]
 size = Vector2(30, 28.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ketxm"]
-size = Vector2(20, 39)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2tml3"]
 size = Vector2(11, 24)
@@ -122,6 +124,32 @@ metadata/entryNum = 4
 [node name="Bed" parent="." unique_id=2072681965 instance=ExtResource("5_e7pa0")]
 position = Vector2(-20, -63)
 scale = Vector2(0.1, 0.1)
+
+[node name="Sleep" type="Area2D" parent="Bed" unique_id=1073517783]
+position = Vector2(219.99998, -140)
+scale = Vector2(9.999999, 9.999999)
+script = ExtResource("9_vb83h")
+housing_dialogue = ExtResource("7_ibfnm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bed/Sleep" unique_id=1373448863]
+position = Vector2(-4.4999976, 14)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_ketxm")
+
+[node name="Label" type="Label" parent="Bed/Sleep" unique_id=1818542377]
+z_index = 5
+offset_left = 10.999999
+offset_top = 5.9999995
+offset_right = 140.0
+offset_bottom = 51.0
+scale = Vector2(0.1, 0.1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "[M] sleep"
+
+[node name="DoorKnock" type="AudioStreamPlayer2D" parent="Bed/Sleep" unique_id=1454209412]
+stream = ExtResource("7_6weef")
 
 [node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("2_7covl")]
 position = Vector2(77, -34)
@@ -193,26 +221,6 @@ position = Vector2(118.00001, -48.999996)
 scale = Vector2(0.03, 0.03)
 metadata/entryNum = 3
 
-[node name="Sleep" type="Area2D" parent="." unique_id=1073517783]
-position = Vector2(2, -77)
-script = ExtResource("9_vb83h")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sleep" unique_id=1373448863]
-position = Vector2(11, 14)
-shape = SubResource("RectangleShape2D_ketxm")
-
-[node name="Label" type="Label" parent="Sleep" unique_id=1818542377]
-z_index = 5
-offset_left = 10.999999
-offset_top = 5.9999995
-offset_right = 140.0
-offset_bottom = 51.0
-scale = Vector2(0.1, 0.1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 32
-text = "[E] sleep"
-
 [node name="Diary" type="Area2D" parent="." unique_id=1533022784]
 script = ExtResource("12_26dq5")
 dialogue_resource = ExtResource("13_t0yhn")
@@ -233,3 +241,5 @@ offset_right = 138.0
 offset_bottom = -38.0
 scale = Vector2(0.2, 0.2)
 text = "[E] Read Diary"
+
+[editable path="Bed"]

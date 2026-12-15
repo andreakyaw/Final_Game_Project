@@ -1,0 +1,10 @@
+~ smile
+
+if DialogueVariables.smileClicked >3:
+	Girl it's just a smile.
+elif DialogueVariables.smileClicked >1:
+	QUITE a sinister smile.
+else:
+	What a sinister smile.
+do DialogueVariables.smileClicked += 1
+=> END

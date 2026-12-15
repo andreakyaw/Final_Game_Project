@@ -9,7 +9,12 @@
 [ext_resource type="Texture2D" uid="uid://c5teeghnr8jql" path="res://Assets/Areas/interview room/interview_room_marked_with_shadow.png" id="7_hjgxx"]
 [ext_resource type="Texture2D" uid="uid://djqrju8n4fim8" path="res://Sprites/NPCs/Sierra/sierra no blue filter.png" id="8_jyrbl"]
 [ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/Objects/bulletin_board_clue.gd" id="9_hjgxx"]
+[ext_resource type="Script" uid="uid://dr6fkh8ok280u" path="res://Scenes/EventTriggers/eventTrigger.gd" id="9_ueuqg"]
 [ext_resource type="Resource" uid="uid://8dej8vyilfxm" path="res://whiteBoard.dialogue" id="10_xjkjj"]
+[ext_resource type="Resource" uid="uid://b7nk8dfrlm2ho" path="res://addons/dialogue_manager/dialogue/corkboard.dialogue" id="11_xjkjj"]
+[ext_resource type="Resource" uid="uid://bso3flhsqw8sl" path="res://addons/dialogue_manager/dialogue/smile.dialogue" id="12_lyelh"]
+[ext_resource type="PackedScene" uid="uid://bvo2n7s2pi8fq" path="res://Scenes/People/NPC.tscn" id="13_xnp73"]
+[ext_resource type="Resource" uid="uid://bl2kwfex33ad0" path="res://addons/dialogue_manager/dialogue/sierra.dialogue" id="15_ueuqg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
 size = Vector2(276, 22)
@@ -20,12 +25,23 @@ size = Vector2(6.999998, 87.59999)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vb83h"]
 size = Vector2(6.199999, 40.13671)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sumh0"]
+size = Vector2(30, 40)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lyelh"]
 size = Vector2(64, 38.25)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xnp73"]
+size = Vector2(41.5, 30.625)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sp5cr"]
+size = Vector2(17, 28.8125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ueuqg"]
+size = Vector2(36, 68)
+
 [node name="InterviewRoom" type="Node2D" unique_id=1144374691]
 script = ExtResource("1_krw6k")
-dialogue = ExtResource("2_0a2uq")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=884896838]
 
@@ -66,11 +82,44 @@ position = Vector2(57.000008, -88.99999)
 scale = Vector2(0.101, 0.101)
 texture = ExtResource("7_hjgxx")
 
+[node name="Sierra" parent="." unique_id=2110611397 instance=ExtResource("13_xnp73")]
+position = Vector2(-28, -59)
+photographabl = true
+id = "Sierra"
+headline = "Just the photography club president"
+photoTriggeredDialogue = "Getting some practice in?"
+staticSprite = ExtResource("8_jyrbl")
+
+[node name="InterviewTrigger" type="Area2D" parent="Sierra" unique_id=931116856]
+position = Vector2(-75, -16)
+script = ExtResource("9_ueuqg")
+dialogue_resource = ExtResource("2_0a2uq")
+dialogue_title = "interview"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sierra/InterviewTrigger" unique_id=2091110750]
+position = Vector2(154, 18)
+shape = SubResource("RectangleShape2D_sumh0")
+
+[node name="Label" type="Label" parent="Sierra/InterviewTrigger" unique_id=2044339690]
+z_index = 3
+offset_left = 139.0
+offset_top = -3.0
+offset_right = 345.3333
+offset_bottom = 42.0
+scale = Vector2(0.15, 0.15)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "[E] Interview"
+
 [node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("6_vxc7j")]
 position = Vector2(77, -34)
 scale = Vector2(1.5, 1.5)
 
 [node name="SierraNoBlueFilter" type="Sprite2D" parent="." unique_id=1467420120]
+visible = false
 position = Vector2(-29, -71)
 scale = Vector2(0.12275, 0.12275001)
 texture = ExtResource("8_jyrbl")
@@ -82,19 +131,91 @@ dialogue_resource = ExtResource("10_xjkjj")
 dialogue_title = "white_board"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WhiteBoard" unique_id=1207936800]
-position = Vector2(39, -10.125)
+position = Vector2(40, -11)
 shape = SubResource("RectangleShape2D_lyelh")
 
 [node name="Label" type="Label" parent="WhiteBoard" unique_id=561965995]
 z_index = 3
 offset_left = 30.0
-offset_top = -29.0
-offset_right = 110.0
-offset_bottom = -6.0
+offset_top = -30.0
+offset_right = 155.0
+offset_bottom = 15.0
 scale = Vector2(0.15, 0.15)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/paragraph_spacing = 0
 theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 32
 text = "[E] Read"
+
+[node name="CorkBoard" type="Area2D" parent="." unique_id=1775151924]
+position = Vector2(-75, -16)
+script = ExtResource("9_hjgxx")
+dialogue_resource = ExtResource("11_xjkjj")
+dialogue_title = "cork_board"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CorkBoard" unique_id=1372532039]
+position = Vector2(208.25, -83.3125)
+shape = SubResource("RectangleShape2D_xnp73")
+
+[node name="Label" type="Label" parent="CorkBoard" unique_id=801765987]
+z_index = 3
+offset_left = 196.0
+offset_top = -99.0
+offset_right = 356.0
+offset_bottom = -54.0
+scale = Vector2(0.15, 0.15)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "[E] Inspect"
+
+[node name="Smile" type="Area2D" parent="." unique_id=316576441]
+position = Vector2(-75, -16)
+script = ExtResource("9_hjgxx")
+dialogue_resource = ExtResource("12_lyelh")
+dialogue_title = "smile"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Smile" unique_id=1084105652]
+position = Vector2(92.5, -75.59375)
+shape = SubResource("RectangleShape2D_sp5cr")
+
+[node name="Label" type="Label" parent="Smile" unique_id=2106864756]
+z_index = 3
+offset_left = 80.0
+offset_top = -89.0
+offset_right = 240.0
+offset_bottom = -44.0
+scale = Vector2(0.15, 0.15)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "[E] Inspect"
+
+[node name="SierraInteract" type="Area2D" parent="." unique_id=190222371]
+position = Vector2(-75, -16)
+script = ExtResource("9_hjgxx")
+dialogue_resource = ExtResource("15_ueuqg")
+dialogue_title = "sierra"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SierraInteract" unique_id=661598054]
+position = Vector2(51, -56)
+shape = SubResource("RectangleShape2D_ueuqg")
+
+[node name="Label" type="Label" parent="SierraInteract" unique_id=101714658]
+z_index = 3
+offset_left = 35.0
+offset_top = -89.0
+offset_right = 195.0
+offset_bottom = -44.0
+scale = Vector2(0.15, 0.15)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "[E] Talk"

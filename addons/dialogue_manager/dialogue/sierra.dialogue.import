@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bl2kwfex33ad0"
+path="res://.godot/imported/sierra.dialogue-c442e97f3babe41a4177942b93c9496e.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/dialogue/sierra.dialogue"
+dest_files=["res://.godot/imported/sierra.dialogue-c442e97f3babe41a4177942b93c9496e.tres"]
+
+[params]
+
+defaults=true

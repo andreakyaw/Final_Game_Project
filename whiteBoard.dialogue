@@ -1,4 +1,24 @@
 ~ white_board
-That's...ineligible.
-Who wrote this..
+if DialogueVariables.whiteboardClicked >6:
+	White Board: "Hire a new photographer tehe"
+elif DialogueVariables.whiteboardClicked >5:
+	Gaby...locks in.
+	She adjusts her glasses.
+	Gaby: I will crack this case...
+	Gaby: I will read this whiteboard.
+	She manifests all her willpower.
+	White Board: "Hire a new photographer tehe"
+elif DialogueVariables.whiteboardClicked >3:
+	Wait a minute.
+	Now that you look at it...
+	You can make out...
+	NOTHING.
+	YOU CAN'T READ IT.
+elif DialogueVariables.whiteboardClicked >1:
+	Still can't read it.
+	Sensing a future doctor in the making.
+else:
+	That's...ineligible.
+	Who wrote this..?
+do DialogueVariables.whiteboardClicked += 1
 => END

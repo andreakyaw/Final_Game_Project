@@ -11,6 +11,7 @@ var inspecting = false
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	$Label.hide()
+	
 	body_entered.connect(on_body_entered)
 	body_exited.connect(on_body_exited)
 	DialogueManager.dialogue_started.connect(_on_dialogue_started)
@@ -19,7 +20,7 @@ func _ready():
 func on_body_entered(body):
 	if body.name == "Gaby":
 		nearby = true
-		if not dialogueActive: #don't show label if there is dialogue presently playing
+		if not dialogueActive and not DialogueVariables.sceneStart: #don't show label if there is dialogue presently playing
 			$Label.show()
 			
 func on_body_exited(body):
@@ -32,7 +33,12 @@ func _process(delta: float) -> void:
 	if dialogueActive: #if active just ignore this process altogether
 		$Label.hide() #KEEP HIDING. SHAME SSHAME
 		return
-	if nearby and Input.is_action_just_pressed("inspect") and not inspecting:
+		
+		#check for if gaby is already interacting with objects
+	if nearby and not DialogueVariables.sceneStart:
+		$Label.show()
+		#AHHHHHHHHHH in summary if an active inspection is on, DONT play dialogue
+	if nearby and Input.is_action_just_pressed("inspect") and not inspecting and not DialogueVariables.dialogueLocked and not DialogueVariables.sceneStart:
 		if dialogue_resource == null:
 			return
 		inspecting = true
@@ -45,6 +51,7 @@ func _process(delta: float) -> void:
 		)
 		#wait for dialogue to ffinih
 		await DialogueManager.dialogue_ended
+		DialogueVariables.dialogueLocked = false
 		inspecting = false
 		#diplay again if Gaby is near
 		if nearby:

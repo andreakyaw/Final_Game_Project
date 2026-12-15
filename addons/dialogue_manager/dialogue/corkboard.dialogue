@@ -1,0 +1,16 @@
+~ cork_board
+if DialogueVariables.corkboardClicked >4:
+	YOU HAVE A ROOMMATE TO FIND! GO! GO! LEAVE!
+elif DialogueVariables.corkboardClicked >3:
+	Press C to activate your camera! Tehe
+elif DialogueVariables.corkboardClicked >2:
+	PHOTOGRAPHY IS FANTASTIC.
+elif DialogueVariables.corkboardClicked >1:
+	Photography is fantastic!
+else:
+	Photos!
+	In the photo club!
+	Calm down Gaby..
+	That's a fork found in the kitchen.
+do DialogueVariables.corkboardClicked += 1
+=> END

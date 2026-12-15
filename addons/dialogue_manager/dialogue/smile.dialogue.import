@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bso3flhsqw8sl"
+path="res://.godot/imported/smile.dialogue-5aea58d8b47ea98717e36c3bd01f64b0.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/dialogue/smile.dialogue"
+dest_files=["res://.godot/imported/smile.dialogue-5aea58d8b47ea98717e36c3bd01f64b0.tres"]
+
+[params]
+
+defaults=true

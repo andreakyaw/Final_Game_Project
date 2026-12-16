@@ -18,7 +18,7 @@
 [ext_resource type="Resource" uid="uid://bavato7h3kccp" path="res://addons/dialogue_manager/dialogue/Diary.dialogue" id="13_t0yhn"]
 [ext_resource type="PackedScene" uid="uid://30fo3eubg4j5" path="res://Scenes/UI/UI.tscn" id="18_5agyg"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7covl"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n5qnc"]
 texture = ExtResource("1_qsdfj")
 0:0/0 = 0
 1:0/0 = 0
@@ -71,7 +71,7 @@ texture = ExtResource("1_qsdfj")
 6:6/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_ajtct"]
-sources/0 = SubResource("TileSetAtlasSource_7covl")
+sources/0 = SubResource("TileSetAtlasSource_n5qnc")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
 size = Vector2(276, 22)

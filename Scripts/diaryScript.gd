@@ -78,7 +78,7 @@ func entryToText():
 
 
 func _input(event):
-	if event.is_action_pressed("Diary") and !uiInWay():
+	if event.is_action_pressed("Diary") and !uiInWay() and TimeManager.diaryFound:
 		visible = !visible
 		return
 		

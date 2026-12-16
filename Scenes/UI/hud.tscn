@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://vj1togojdadw"]
+
+[ext_resource type="Script" uid="uid://c4h5fweyt1fj" path="res://Scenes/UI/hud.gd" id="1_vsu76"]
+[ext_resource type="Texture2D" uid="uid://dv778td66c7gk" path="res://Assets/Icons/cameraicon.png" id="2_ux5h0"]
+[ext_resource type="Texture2D" uid="uid://c5yyn4prtft7d" path="res://Assets/Icons/AlbumIcon.png" id="3_mqf2c"]
+[ext_resource type="Texture2D" uid="uid://dn4mq44ujh1cl" path="res://Assets/Icons/Diary.png" id="4_7wqu8"]
+[ext_resource type="Texture2D" uid="uid://yi87kjp1i2a1" path="res://Assets/Icons/pause.png" id="5_fqivn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ostoq"]
+draw_center = false
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0.1882353, 0.13333334, 0.10980392, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sprlj"]
+bg_color = Color(0.95686275, 0.8784314, 0.73333335, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1882353, 0.13333334, 0.10980392, 1)
+shadow_size = 3
+shadow_offset = Vector2(3, 3)
+
+[node name="HUD" type="CanvasLayer" unique_id=1897352379]
+process_mode = 3
+layer = 5
+script = ExtResource("1_vsu76")
+
+[node name="Control" type="Control" parent="." unique_id=899649387]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 68.0
+offset_top = 71.0
+offset_right = 68.0
+offset_bottom = 71.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="border" type="Panel" parent="Control" unique_id=99268826]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -68.0
+offset_right = -64.0
+offset_bottom = -73.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ostoq")
+
+[node name="outerBorder" type="Panel" parent="Control/border" unique_id=578378485]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ostoq")
+
+[node name="DayPanel" type="PanelContainer" parent="Control" unique_id=1011393048]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -90.0
+offset_top = -48.0
+offset_right = 90.0
+offset_bottom = -8.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sprlj")
+
+[node name="DayLabel" type="Label" parent="Control/DayPanel" unique_id=1783506484]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1882353, 0.13333334, 0.10980392, 1)
+theme_override_font_sizes/font_size = 24
+text = "Monday"
+horizontal_alignment = 1
+
+[node name="Toolbar" type="HBoxContainer" parent="Control" unique_id=640628187]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -158.0
+offset_right = 271.0
+offset_bottom = -73.0
+grow_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="Camera" type="Button" parent="Control/Toolbar" unique_id=678344950]
+custom_minimum_size = Vector2(85, 85)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.95686275, 0.8784314, 0.73333335, 1)
+theme_override_colors/font_hover_color = Color(0.89411765, 0.7058824, 0.46666667, 1)
+theme_override_icons/icon = ExtResource("2_ux5h0")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Album" type="Button" parent="Control/Toolbar" unique_id=124088359]
+custom_minimum_size = Vector2(85, 85)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.95686275, 0.8784314, 0.73333335, 1)
+theme_override_colors/font_hover_color = Color(0.89411765, 0.7058824, 0.46666667, 1)
+theme_override_icons/icon = ExtResource("3_mqf2c")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Diary" type="Button" parent="Control/Toolbar" unique_id=1209130596]
+custom_minimum_size = Vector2(85, 85)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.95686275, 0.8784314, 0.73333335, 1)
+theme_override_colors/font_hover_color = Color(0.89411765, 0.7058824, 0.46666667, 1)
+theme_override_icons/icon = ExtResource("4_7wqu8")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Pause" type="Button" parent="Control" unique_id=1509150208]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -145.0
+offset_top = 11.0
+offset_right = -65.0
+offset_bottom = 91.0
+grow_horizontal = 0
+focus_mode = 0
+theme_override_constants/icon_max_width = 70
+icon = ExtResource("5_fqivn")
+expand_icon = true
+
+[connection signal="pressed" from="Control/Pause" to="." method="_on_pause_pressed"]

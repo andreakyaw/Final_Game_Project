@@ -19,6 +19,7 @@
 [ext_resource type="Resource" uid="uid://bavato7h3kccp" path="res://addons/dialogue_manager/dialogue/Diary.dialogue" id="13_t0yhn"]
 [ext_resource type="Script" uid="uid://bk7gsbpo0p5mp" path="res://Scripts/DormExit.gd" id="18_5jr2o"]
 [ext_resource type="PackedScene" uid="uid://bk8b56xjm514o" path="res://Scenes/Main Scenes/InterviewRoom.tscn" id="19_7vjnh"]
+[ext_resource type="PackedScene" uid="uid://vj1togojdadw" path="res://Scenes/UI/hud.tscn" id="20_7vjnh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7covl"]
 texture = ExtResource("1_qsdfj")
@@ -278,5 +279,8 @@ theme_override_colors/font_outline_color = Color(0.20784314, 0.19215687, 0.17647
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 32
 text = "Exit »"
+
+[node name="HUD" parent="." unique_id=1897352379 instance=ExtResource("20_7vjnh")]
+visible = false
 
 [editable path="Bed"]

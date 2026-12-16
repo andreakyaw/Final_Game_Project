@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dq4r3ghd8q6bu" path="res://Assets/Areas/interview room/interview_room_marked_with_shadow.png" id="7_hjgxx"]
 [ext_resource type="Texture2D" uid="uid://bnboh16achs31" path="res://Sprites/NPCs/Sierra/sierra no blue filter.png" id="8_jyrbl"]
 [ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/Objects/bulletin_board_clue.gd" id="9_hjgxx"]
-[ext_resource type="Texture2D" uid="uid://5hfj7qwar1v6" path="res://Sprites/NPCs/Sierra/sierra resized_nofilter.png" id="9_sumh0"]
+[ext_resource type="Texture2D" uid="uid://b8mb5jdgj03q6" path="res://Sprites/NPCs/Sierra/sierra resized_nofilter.png" id="9_sumh0"]
 [ext_resource type="Script" uid="uid://dr6fkh8ok280u" path="res://Scenes/EventTriggers/eventTrigger.gd" id="9_ueuqg"]
 [ext_resource type="Resource" uid="uid://d2cks6l51gqsa" path="res://whiteBoard.dialogue" id="10_xjkjj"]
 [ext_resource type="Resource" uid="uid://b7nk8dfrlm2ho" path="res://addons/dialogue_manager/dialogue/corkboard.dialogue" id="11_xjkjj"]
@@ -18,6 +18,7 @@
 [ext_resource type="Resource" uid="uid://bl2kwfex33ad0" path="res://addons/dialogue_manager/dialogue/sierra.dialogue" id="15_ueuqg"]
 [ext_resource type="Script" uid="uid://dm6f7j05ewsl2" path="res://Scenes/Main Scenes/InterviewExit.gd" id="16_sumh0"]
 [ext_resource type="PackedScene" uid="uid://vj1togojdadw" path="res://Scenes/UI/hud.tscn" id="18_tflb1"]
+[ext_resource type="PackedScene" uid="uid://30fo3eubg4j5" path="res://Scenes/UI/UI.tscn" id="19_gpi0d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
 size = Vector2(276, 22)
@@ -271,3 +272,5 @@ theme_override_font_sizes/font_size = 32
 text = "Exit »"
 
 [node name="HUD" parent="." unique_id=1897352379 instance=ExtResource("18_tflb1")]
+
+[node name="UI" parent="." unique_id=1686307168 instance=ExtResource("19_gpi0d")]

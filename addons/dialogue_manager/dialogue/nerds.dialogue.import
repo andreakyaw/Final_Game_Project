@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cgmhfyxagryxt"
+path="res://.godot/imported/nerds.dialogue-69fb162baa6fcc1979164995ad5d181e.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/dialogue/nerds.dialogue"
+dest_files=["res://.godot/imported/nerds.dialogue-69fb162baa6fcc1979164995ad5d181e.tres"]
+
+[params]
+
+defaults=true

@@ -10,15 +10,15 @@
 [ext_resource type="Texture2D" uid="uid://q7k1a5f65r3r" path="res://Sprites/NPCs/Werewolves/werewolf 2 (camo hoodie)/werewolf 2 no filter.png" id="7_ylqoa"]
 [ext_resource type="Texture2D" uid="uid://dh8mij54xunhq" path="res://Sprites/NPCs/Werewolves/werewolf 3 (black hoodie)/werewolf 3 no filter.png" id="8_orb8v"]
 [ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/Objects/bulletin_board_clue.gd" id="9_0r5j6"]
-[ext_resource type="Texture2D" uid="uid://oyws8mb2jq1s" path="res://Sprites/NPCs/Loner/loner normal.png" id="9_gmqmn"]
-[ext_resource type="Resource" uid="uid://b00c1twtkjcdy" path="res://addons/dialogue_manager/dialogue/Loner.dialogue" id="10_0r5j6"]
+[ext_resource type="Texture2D" uid="uid://bcpncfdfe4lu8" path="res://Sprites/NPCs/Loner/loner normal.png" id="9_gmqmn"]
+[ext_resource type="Resource" uid="uid://d4e024e1tmnel" path="res://addons/dialogue_manager/dialogue/Loner.dialogue" id="10_0r5j6"]
 [ext_resource type="Texture2D" uid="uid://3mcn1s8lbr46" path="res://Sprites/NPCs/Nerds/nerd 1 (yellow jacket)/nerd 1 blue filter.png" id="10_u8sgd"]
 [ext_resource type="Texture2D" uid="uid://bdoiq775ohucy" path="res://Sprites/NPCs/Nerds/nerd 2 (blue hoodie)/nerd 2 no filter.png" id="11_u8sgd"]
 [ext_resource type="Texture2D" uid="uid://uadt7pjlhvoc" path="res://Sprites/NPCs/Sorority girls/sorority girl 1 (sunhat girl)/sorority girl1 blue filter.png" id="12_jogij"]
 [ext_resource type="Texture2D" uid="uid://dakbelu844qyy" path="res://Sprites/NPCs/Nerds/nerd 3 (anthony fantano)/nerd 3 blue filter.png" id="12_o22v3"]
 [ext_resource type="Texture2D" uid="uid://o3psnjmrxth1" path="res://Sprites/NPCs/Sorority girls/sorority girl 2 (cap girl)/sorority girl 2 blue filter.png" id="13_06ttt"]
-[ext_resource type="Resource" uid="uid://c22mjfaxunvd4" path="res://addons/dialogue_manager/dialogue/nerds.dialogue" id="15_7nb3u"]
-[ext_resource type="Resource" uid="uid://dh8hw38tvvlo3" path="res://addons/dialogue_manager/dialogue/Clue.dialogue" id="18_7nb3u"]
+[ext_resource type="Resource" uid="uid://cgmhfyxagryxt" path="res://addons/dialogue_manager/dialogue/nerds.dialogue" id="15_7nb3u"]
+[ext_resource type="Resource" uid="uid://scgp8teoiddc" path="res://addons/dialogue_manager/dialogue/girlies.dialogue" id="18_7nb3u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x8xq5"]
 size = Vector2(435, 22)
@@ -95,7 +95,7 @@ staticSprite = ExtResource("7_ylqoa")
 [node name="Loner" parent="." unique_id=1200689058 instance=ExtResource("3_x8xq5")]
 position = Vector2(55, -68)
 photographabl = true
-id = "Ross"
+id = "Loner"
 headline = "Weird man spotted"
 photoTriggeredDialogue = "Don't you dare."
 staticSprite = ExtResource("9_gmqmn")
@@ -153,7 +153,7 @@ scale = Vector2(0.94594604, -1)
 photographabl = true
 id = "Anthony"
 headline = "Who is Anthony?"
-photoTriggeredDialogue = "What do you percieve in those lens of yours?"
+photoTriggeredDialogue = "What do you percieve in those lens of yours?of yours?"
 staticSprite = ExtResource("12_o22v3")
 
 [node name="NerdInteract" type="Area2D" parent="Nerds" unique_id=1623018012]
@@ -187,19 +187,27 @@ scale = Vector2(1.11, 1.11)
 [node name="Cap" parent="Sorority Girlies" unique_id=1918303031 instance=ExtResource("3_x8xq5")]
 position = Vector2(195.49551, -0.900901)
 scale = Vector2(1, 1)
+photographabl = true
+id = "Cap"
+headline = "Sorority girl found high AF"
+photoTriggeredDialogue = "Girl, stop waving that camera in my face."
 staticSprite = ExtResource("13_06ttt")
 
 [node name="Sunhat" parent="Sorority Girlies" unique_id=2118984265 instance=ExtResource("3_x8xq5")]
 position = Vector2(222.52252, -0.90090275)
 rotation = 3.1415927
 scale = Vector2(1.0540547, -1)
+photographabl = true
+id = "Sunhat"
+headline = "Beautiful, Wonderful, Amazing"
+photoTriggeredDialogue = "Let me pose first at least..."
 staticSprite = ExtResource("12_jogij")
 
 [node name="Girlies" type="Area2D" parent="Sorority Girlies" unique_id=1429887030]
 position = Vector2(-75, -16)
 script = ExtResource("9_0r5j6")
 dialogue_resource = ExtResource("18_7nb3u")
-dialogue_title = "bulletin_board"
+dialogue_title = "girlies"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sorority Girlies/Girlies" unique_id=1680348862]
 position = Vector2(285.06757, 5.271393)

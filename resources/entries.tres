@@ -29,19 +29,7 @@ entryNumber = 3
 content = "Entry 3 overwatch"
 metadata/_custom_type_script = "uid://bgtk4uvle7m1m"
 
-[sub_resource type="Resource" id="Resource_4xfib"]
-script = ExtResource("1_4xfib")
-entryNumber = 4
-content = "entry 4: test"
-metadata/_custom_type_script = "uid://bgtk4uvle7m1m"
-
-[sub_resource type="Resource" id="Resource_s14s0"]
-script = ExtResource("1_4xfib")
-entryNumber = 5
-content = "Entry 5: entry 4 should not be found"
-metadata/_custom_type_script = "uid://bgtk4uvle7m1m"
-
 [resource]
 script = ExtResource("2_s14s0")
-data = Array[ExtResource("1_4xfib")]([SubResource("Resource_4xjit"), SubResource("Resource_jh1eh"), SubResource("Resource_vdabd"), SubResource("Resource_2a8qr"), SubResource("Resource_4xfib"), SubResource("Resource_s14s0")])
+data = Array[ExtResource("1_4xfib")]([SubResource("Resource_4xjit"), SubResource("Resource_jh1eh"), SubResource("Resource_vdabd"), SubResource("Resource_2a8qr")])
 metadata/_custom_type_script = "uid://clorypd7kekj6"

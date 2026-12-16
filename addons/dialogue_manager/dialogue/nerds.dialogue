@@ -42,6 +42,7 @@ elif DialogueVariables.hasUSB:
 	She checked her phone. It was 11 am.
 	Waiting it is...
  	do DialogueVariables.nerdsClicksSinceUSBTalk == 1
+	do DiaryData.diaryData.getEntry(3).found= true
 	
 	
 elif DialogueVariables.nerdsClicksSinceScheduleTalk > 2 and DialogueVariables.nerdsClicked > 2:
@@ -93,7 +94,7 @@ elif DialogueVariables.nerdsClicked > 0 and DialogueVariables.talkedStephanie:
 	do DialogueVariables.discussedUSBwNerds = true
 	do DialogueVariables.nerdsClicksSinceScheduleTalk = 1
 #first time talking to them but you already know about the schedules
-elif DialogueVariables.nerdsClicked == 0 and DialogueVariables.talkedStephanie:
+elif DialogueVariables.nerdsClicked == 0 and DialogueVariables.girliesClicked >0:
 	Nerd 1: And I'd love to take to take it from here.
 	Nerd 1: Gobot is a personal passion of mine. 
 	Nerd 2: Why not Unyty? VeryReal?

@@ -9,6 +9,9 @@ var whiteboardClicked = 0
 var corkboardClicked = 0
 var sierraClickedMonday = 0
 var lonerClicked = 0
+var girliesClicked = 0
+
+#nerds
 var nerdsClicked = 0
 var nerdsClicksSinceScheduleTalk = 0
 var nerdsClicksSinceUSBTalk = 0

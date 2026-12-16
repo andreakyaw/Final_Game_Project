@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://scgp8teoiddc"
+path="res://.godot/imported/girlies.dialogue-fb4471b342d8c8fb984a7e67438e15a7.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/dialogue/girlies.dialogue"
+dest_files=["res://.godot/imported/girlies.dialogue-fb4471b342d8c8fb984a7e67438e15a7.tres"]
+
+[params]
+
+defaults=true

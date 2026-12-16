@@ -16,6 +16,7 @@
 [ext_resource type="Resource" uid="uid://bso3flhsqw8sl" path="res://addons/dialogue_manager/dialogue/smile.dialogue" id="12_lyelh"]
 [ext_resource type="PackedScene" uid="uid://bvo2n7s2pi8fq" path="res://Scenes/People/NPC.tscn" id="13_xnp73"]
 [ext_resource type="Resource" uid="uid://bl2kwfex33ad0" path="res://addons/dialogue_manager/dialogue/sierra.dialogue" id="15_ueuqg"]
+[ext_resource type="Script" uid="uid://dm6f7j05ewsl2" path="res://Scenes/Main Scenes/InterviewExit.gd" id="16_sumh0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
 size = Vector2(276, 22)
@@ -40,6 +41,9 @@ size = Vector2(17, 28.8125)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ueuqg"]
 size = Vector2(36, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i4vtk"]
+size = Vector2(31, 77)
 
 [node name="InterviewRoom" type="Node2D" unique_id=1144374691]
 script = ExtResource("1_krw6k")
@@ -232,3 +236,35 @@ theme_override_constants/paragraph_spacing = 0
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 32
 text = "[E] Talk"
+
+[node name="Door" type="Area2D" parent="." unique_id=1786583470]
+script = ExtResource("16_sumh0")
+Gabysdorm = "uid://w8bhscvqtkqe"
+
+[node name="Label" type="Label" parent="Door" unique_id=930508943]
+offset_left = 142.0
+offset_top = -71.00001
+offset_right = 287.0
+offset_bottom = -26.000008
+scale = Vector2(0.35, 0.35)
+offset_transform_scale = Vector2(0.1, 0.1)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1764706, 0.16078432, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "[E] Leave "
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=1398074875]
+position = Vector2(168.5, -74)
+shape = SubResource("RectangleShape2D_i4vtk")
+
+[node name="Exit" type="Label" parent="Door" unique_id=408837510]
+offset_left = 152.0
+offset_top = -84.0
+offset_right = 320.0
+offset_bottom = -39.0
+scale = Vector2(0.25, 0.25)
+theme_override_colors/font_color = Color(0.20784314, 0.19215687, 0.1764706, 1)
+theme_override_colors/font_outline_color = Color(0.20784314, 0.19215687, 0.1764706, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "Exit »"

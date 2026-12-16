@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://dvducof4midod"]
+
+[ext_resource type="Texture2D" uid="uid://b36bw5x871it4" path="res://Assets/Areas/DORM HALLWAY/hallway/hallway normal.png" id="1_t57md"]
+[ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/People/Gaby.tscn" id="2_sbttv"]
+[ext_resource type="Script" uid="uid://cd2mtu80qtbm1" path="res://Scenes/Main Scenes/bulletin_board.gd" id="3_sbttv"]
+[ext_resource type="Resource" uid="uid://dh8hw38tvvlo3" path="res://addons/dialogue_manager/dialogue/Clue.dialogue" id="4_ctluw"]
+[ext_resource type="Resource" uid="uid://bqi7lkx7klqa0" path="res://addons/dialogue_manager/dialogue/Room203.dialogue" id="5_5tldw"]
+[ext_resource type="Resource" uid="uid://c5wsx6oeiv7sk" path="res://addons/dialogue_manager/dialogue/DormDoor.dialogue" id="5_ctluw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
+size = Vector2(194.18808, 10.74688)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ajtct"]
+size = Vector2(9.253151, 89.91586)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_loq3h"]
+size = Vector2(9.25312, 88.422104)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ketxm"]
+size = Vector2(33, 63.5)
+
+[node name="Hallway" type="Node2D" unique_id=440420743]
+position = Vector2(59, -88)
+
+[node name="HallwayNormal" type="Sprite2D" parent="." unique_id=790226657]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_t57md")
+
+[node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("2_sbttv")]
+position = Vector2(-24, 51.999992)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=465286976]
+position = Vector2(-33.999992, 52)
+scale = Vector2(1.3389081, 1.3389081)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=884755836]
+position = Vector2(25.393826, 4.62656)
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_ostoq")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1914826437]
+position = Vector2(127.11444, -34.211056)
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_ajtct")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=33689464]
+position = Vector2(-70.95335, -34.356354)
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_loq3h")
+
+[node name="BulletinBoard" type="Area2D" parent="." unique_id=1685889864]
+script = ExtResource("3_sbttv")
+dialogue_resource = ExtResource("4_ctluw")
+dialogue_title = "Clue"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletinBoard" unique_id=1353784889]
+position = Vector2(-84, 1.5)
+shape = SubResource("RectangleShape2D_ketxm")
+
+[node name="Label" type="Label" parent="BulletinBoard" unique_id=1334615366]
+offset_left = -96.00001
+offset_top = -10.000001
+offset_right = -16.000008
+offset_bottom = 12.999999
+scale = Vector2(0.3, 0.3)
+text = "[E] Inspect"
+
+[node name="Room203" type="Area2D" parent="." unique_id=1352816653]
+script = ExtResource("3_sbttv")
+dialogue_resource = ExtResource("5_5tldw")
+dialogue_title = "room203"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Room203" unique_id=651007341]
+position = Vector2(52, 12)
+shape = SubResource("RectangleShape2D_ketxm")
+
+[node name="Label" type="Label" parent="Room203" unique_id=380468930]
+offset_left = 41.0
+offset_top = 16.0
+offset_right = 121.0
+offset_bottom = 39.0
+scale = Vector2(0.3, 0.3)
+text = "[E] Inspect"
+
+[node name="DormDoor" type="Area2D" parent="." unique_id=1118457374]
+script = ExtResource("3_sbttv")
+dialogue_resource = ExtResource("5_ctluw")
+dialogue_title = "dormdoor"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DormDoor" unique_id=1935649289]
+position = Vector2(-36, 12)
+shape = SubResource("RectangleShape2D_ketxm")
+
+[node name="Label" type="Label" parent="DormDoor" unique_id=19724320]
+offset_left = -48.0
+offset_top = 17.0
+offset_right = 32.0
+offset_bottom = 40.0
+scale = Vector2(0.3, 0.3)
+text = "[E] Inspect"

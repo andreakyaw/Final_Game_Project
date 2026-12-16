@@ -24,4 +24,6 @@ Gaby: Oh yeah.
 Gaby: Sorry! 
 Gaby: Thanks!
 That was enough socializing for Gaby.
+
+do TimeManager.diaryFound = true
 => END

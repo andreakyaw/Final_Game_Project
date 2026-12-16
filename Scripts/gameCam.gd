@@ -11,7 +11,7 @@ var cameraMode:bool
 #these vars are to check when other UI is on screen
 var dialogueActive: bool = false
 
-@onready var savePhotoUI = $"../SavePhotoUi"
+@onready var savePhotoUI = $"../../UI/CanvasLayer/SavePhotoUi"
 
 #IF YOU NEED TO DISABLE CAMERA FOR DIFFERENT REASON THAN UI. SET THIS TO TRUE IN THAT SCRIPT
 var disableCameraManually = false;

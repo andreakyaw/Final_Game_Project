@@ -83,6 +83,7 @@ offset_bottom = -121.90652
 scale = Vector2(8.22, 8.22)
 
 [node name="x" type="Button" parent="." unique_id=2092367246]
+visible = false
 layout_mode = 0
 offset_left = 9094.959
 offset_top = -101.008255

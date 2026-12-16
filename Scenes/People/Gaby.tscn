@@ -64,4 +64,5 @@ limit_left = -63
 limit_top = -140
 limit_right = 182
 limit_bottom = 34
+editor_draw_limits = true
 script = ExtResource("4_rxl2i")

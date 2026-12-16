@@ -27,6 +27,18 @@ func _ready() -> void:
 	DialogueManager.dialogue_started.connect(_on_dialogue_started)
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
 	
+	leftPage.selecting_enabled = false
+	rightPage.selecting_enabled = false
+	
+	#have to manually do it because it SUCKS
+	leftPage.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	leftPage.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	leftPage.add_theme_stylebox_override("read_only", StyleBoxEmpty.new())
+
+	rightPage.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	rightPage.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	rightPage.add_theme_stylebox_override("read_only", StyleBoxEmpty.new())
+	
 	entryToText()
 	
 	
@@ -53,7 +65,6 @@ func entryToText():
 	
 	if leftPageinfo.found and currentPage < totalEntries and leftPageinfo != null:
 		leftPage.text = leftPageinfo.getText()
-		print(leftPageinfo.content)
 	else:
 		leftPage.text = "Hasn't been discovered"
 		

@@ -1,3 +1,75 @@
 [gd_scene format=3 uid="uid://bqrwwimy8ax3c"]
 
+[ext_resource type="Texture2D" uid="uid://b532hr723yayu" path="res://Assets/Areas/COURTYARD/courtyard_blue_filter_daytime.png" id="1_ghmrs"]
+[ext_resource type="Texture2D" uid="uid://csi8miph5h3o0" path="res://Assets/Areas/COURTYARD/courtyard_blue_filter_marked_with_shadow.png" id="2_jr5fu"]
+[ext_resource type="PackedScene" uid="uid://bvo2n7s2pi8fq" path="res://Scenes/People/NPC.tscn" id="3_x8xq5"]
+[ext_resource type="Texture2D" uid="uid://dg32mvagcsfiu" path="res://Sprites/NPCs/Werewolves/werewolf 1 (red cap)/werewolf 1 no filter.png" id="4_ylqoa"]
+[ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/People/Gaby.tscn" id="5_orb8v"]
+[ext_resource type="PackedScene" uid="uid://30fo3eubg4j5" path="res://Scenes/UI/UI.tscn" id="6_x8xq5"]
+[ext_resource type="Texture2D" uid="uid://q7k1a5f65r3r" path="res://Sprites/NPCs/Werewolves/werewolf 2 (camo hoodie)/werewolf 2 no filter.png" id="7_ylqoa"]
+[ext_resource type="Texture2D" uid="uid://dh8mij54xunhq" path="res://Sprites/NPCs/Werewolves/werewolf 3 (black hoodie)/werewolf 3 no filter.png" id="8_orb8v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8xq5"]
+size = Vector2(435, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ylqoa"]
+size = Vector2(6.999998, 87.59999)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_orb8v"]
+size = Vector2(6.199999, 40.13671)
+
 [node name="Courtyard" type="Node2D" unique_id=1689430349]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1380054251]
+
+[node name="Floor" type="CollisionShape2D" parent="StaticBody2D" unique_id=570835373]
+position = Vector2(210, -21)
+shape = SubResource("RectangleShape2D_x8xq5")
+
+[node name="Right Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1107859239]
+position = Vector2(433, -122)
+scale = Vector2(2.5, 2.5)
+shape = SubResource("RectangleShape2D_ylqoa")
+
+[node name="Left Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1417806161]
+position = Vector2(-12, -128)
+scale = Vector2(2.5, 5.854989)
+shape = SubResource("RectangleShape2D_orb8v")
+
+[node name="CourtyardBlueFilterDaytime" type="Sprite2D" parent="." unique_id=2114175198]
+visible = false
+position = Vector2(160, 74)
+scale = Vector2(0.09780092, 0.097800925)
+texture = ExtResource("1_ghmrs")
+
+[node name="CourtyardBlueFilterMarkedWithShadow" type="Sprite2D" parent="." unique_id=885166770]
+position = Vector2(210.7778, -110.04)
+scale = Vector2(0.14251852, 0.14251852)
+texture = ExtResource("2_jr5fu")
+
+[node name="UI" parent="." unique_id=1686307168 instance=ExtResource("6_x8xq5")]
+position = Vector2(248.00002, 88)
+scale = Vector2(1.11, 1.11)
+
+[node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("5_orb8v")]
+position = Vector2(107, -39)
+scale = Vector2(1.5, 1.5)
+
+[node name="Werewolves" type="Node2D" parent="." unique_id=447011186]
+position = Vector2(77, -34)
+scale = Vector2(1.5, 1.5)
+
+[node name="Red Cap" parent="Werewolves" unique_id=2110611397 instance=ExtResource("3_x8xq5")]
+position = Vector2(103.33333, -25.333336)
+scale = Vector2(0.74, 0.74)
+staticSprite = ExtResource("4_ylqoa")
+
+[node name="Camo" parent="Werewolves" unique_id=1891543521 instance=ExtResource("3_x8xq5")]
+position = Vector2(128.66667, -22.666668)
+scale = Vector2(-0.72666836, 0.74)
+staticSprite = ExtResource("7_ylqoa")
+
+[node name="Hoodie" parent="Werewolves" unique_id=370267699 instance=ExtResource("3_x8xq5")]
+position = Vector2(117.333336, -25.333334)
+scale = Vector2(-0.7533326, 0.74)
+staticSprite = ExtResource("8_orb8v")

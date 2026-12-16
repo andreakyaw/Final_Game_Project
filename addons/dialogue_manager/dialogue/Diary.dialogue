@@ -32,4 +32,5 @@ Gaby: She was supposed to be back Sunday... She didn't plan on leaving.
 	Gaby: Stephanie?
 	
 [Press T to access Taylor's Diary]
+do TimeManager.diaryFound = true
 => END

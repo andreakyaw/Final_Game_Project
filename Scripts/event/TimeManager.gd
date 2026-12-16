@@ -6,9 +6,8 @@ class_name timeManager
 var maxDays = 7
 var currentDay = 0
 var objectiveMet = true
-var diaryFound = true
+var diaryFound = false
 
-@export var eventData: Dictionary[int, events] = {}
 
 #default newsArticle
 @export var newsArticles: Dictionary[int, String] = {
@@ -31,8 +30,6 @@ func incrementDay():
 func getDefaultNews():
 	return newsArticles.get(currentDay)
 	
-func getEvents():
-	return eventData.get(currentDay)
 
 func completeObjective():
 	objectiveMet = true

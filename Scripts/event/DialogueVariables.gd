@@ -10,6 +10,7 @@ var corkboardClicked = 0
 var sierraClickedMonday = 0
 var lonerClicked = 0
 var girliesClicked = 0
+var wolvesClicked = 0
 
 #nerds
 var nerdsClicked = 0

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bl38acnngnjdx"
-path="res://.godot/imported/USB stick.png-b1da01f56a623046c6a8cbf3387e0cdc.ctex"
+uid="uid://n5n7ttuksmyd"
+path="res://.godot/imported/loner_bluefilter.png-f6b5af4c3e623b863e66f2faa23f5394.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Areas/academic building hallway/USB/USB stick.png"
-dest_files=["res://.godot/imported/USB stick.png-b1da01f56a623046c6a8cbf3387e0cdc.ctex"]
+source_file="res://Sprites/NPCs/Loner/loner_bluefilter.png"
+dest_files=["res://.godot/imported/loner_bluefilter.png-f6b5af4c3e623b863e66f2faa23f5394.ctex"]
 
 [params]
 

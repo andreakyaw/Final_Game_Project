@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://ba01canfsimqg"]
+
+[ext_resource type="Texture2D" uid="uid://h545edfy3ca5" path="res://Assets/Areas/COURTYARD/courtyard_no_filter_marked_with_shadow.png" id="1_28flt"]
+[ext_resource type="Script" uid="uid://bhwyugul7jj2q" path="res://Scenes/main_menu.gd" id="1_48xlc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ce3w2"]
+bg_color = Color(0.95686275, 0.8784314, 0.73333335, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1882353, 0.13333334, 0.10980392, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0.12941177, 0.105882354, 0.09411765, 1)
+shadow_size = 3
+shadow_offset = Vector2(3, 3)
+
+[node name="MainMenu" type="Control" unique_id=1479794984]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_48xlc")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1347669517]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_28flt")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Title" type="Label" parent="." unique_id=1125352559]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -44.0
+offset_right = 310.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.9411765, 0.8352941, 1)
+theme_override_colors/font_shadow_color = Color(0.12941177, 0.105882354, 0.09411765, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 64
+text = "Pages & Polaroids"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1335449871]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = 155.5
+offset_right = 48.0
+offset_bottom = 256.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Start" type="Button" parent="VBoxContainer" unique_id=1367304220]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1882353, 0.13333334, 0.10980392, 1)
+theme_override_colors/font_focus_color = Color(0.1882353, 0.13333334, 0.10980392, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9529412, 0.8509804, 1)
+theme_override_colors/font_hover_color = Color(0.1882353, 0.13333334, 0.10980392, 1)
+theme_override_colors/font_disabled_color = Color(0.4392157, 0.39215687, 0.35686275, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_ce3w2")
+text = "Start Game"
+
+[node name="Credits" type="Button" parent="VBoxContainer" unique_id=1300751207]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1882353, 0.13333334, 0.10980392, 1)
+theme_override_colors/font_focus_color = Color(0.1882353, 0.13333334, 0.10980392, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9529412, 0.8509804, 1)
+theme_override_colors/font_hover_color = Color(0.1882353, 0.13333334, 0.10980392, 1)
+theme_override_colors/font_disabled_color = Color(0.4392157, 0.39215687, 0.35686275, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_ce3w2")
+text = "Credits"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=409863136]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1882353, 0.13333334, 0.10980392, 1)
+theme_override_colors/font_focus_color = Color(0.1882353, 0.13333334, 0.10980392, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9529412, 0.8509804, 1)
+theme_override_colors/font_hover_color = Color(0.1882353, 0.13333334, 0.10980392, 1)
+theme_override_colors/font_disabled_color = Color(0.4392157, 0.39215687, 0.35686275, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_ce3w2")
+text = "Quit"
+
+[node name="CreditsPopup" type="AcceptDialog" parent="." unique_id=1221935121]
+title = "Credits"
+ok_button_text = "Back"
+dialog_text = "Narrative by: Katherine Austin
+Developed by: Andrea Kyaw, and Eliana Freeman
+Art by: Khine Nyein Yu"
+
+[connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

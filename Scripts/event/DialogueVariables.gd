@@ -8,3 +8,4 @@ var smileClicked = 0
 var whiteboardClicked = 0
 var corkboardClicked = 0
 var sierraClickedMonday = 0
+var lonerClicked = 0

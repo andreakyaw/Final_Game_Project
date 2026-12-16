@@ -2,15 +2,16 @@ extends Area2D
 var slept = false
 @export var housing_dialogue: DialogueResource
 
-@onready var photoSubmit = $"../../Gaby/PhotoSubmit"
+@onready var photoSubmit = $"../../UI/CanvasLayer/PhotoSubmit"
 
 @onready var BackgroundNight = $"../../BackgroundNight"
 @onready var BackgroundDay = $"../../BackgroundDay"
 @onready var BackgroundFilter = $"../../BackgroundNoFilter"
 @onready var Gaby = $"../../Gaby"
 @onready var IntroScreen = $"../../Start/ColorRect"
-
 @onready var bed : Sprite2D = get_parent()
+
+
 
 
 # Called when the node enters the scene tree for the first time.
@@ -25,10 +26,11 @@ func _ready() -> void:
 	BackgroundNight.hide()
 	BackgroundDay.hide()
 	photoSubmit.photoSubmitted.connect(sleep)
+	photoSubmit.get_node("Newspaper").newspaperClosed.connect(doorInteraction)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if slept == true:
+	if !TimeManager.objectiveMet:  #if the goal of this day isn't met, NO SLEEP FOR YOU
 		return
 	#dont show it until the blck screen dissapears
 	if IntroScreen.is_visible_in_tree():
@@ -36,15 +38,21 @@ func _process(delta: float) -> void:
 	if overlaps_body(Gaby):#if Gaby is near bed
 		$Label.show()
 		if Input.is_physical_key_pressed(KEY_M):
-			sleep()
+			Gaby.canMove = false
+			#on first day, don't do submit photo nor newspaper
+			if TimeManager.currentDay == 0:
+				sleep()
+			elif not photoSubmit.visible:
+				photoSubmit.show()
 	else:
 		$Label.hide()
 		
 func sleep():
 	if slept == true:
 		return
+	slept = true
 	
-	slept = true #she cants sleep again
+	TimeManager.incrementDay() #she cants sleep again
 	$Label.hide()
 	#hide Gaby from screen
 	Gaby.set_physics_process(false)
@@ -61,10 +69,15 @@ func sleep():
 	BackgroundDay.show()
 	bed.texture = load("res://Assets/Areas/GABY'S DORM/bed textures/bed_normal.png")
 	Gaby.show()
+	Gaby.canMove = true
 	Gaby.set_physics_process(true)
 	
-	#after gaby wakes up wait 1 sec
-	await get_tree().create_timer(1.0).timeout
+	if TimeManager.currentDay > 1:
+		photoSubmit.newspaper.show()
+	else:
+		doorInteraction()
+		
+func doorInteraction():
 	$DoorKnock.play()
 	await $DoorKnock.finished
 	DialogueManager.show_dialogue_balloon_scene(

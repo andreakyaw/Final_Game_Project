@@ -9,7 +9,6 @@
 [ext_resource type="Resource" uid="uid://dh8hw38tvvlo3" path="res://addons/dialogue_manager/dialogue/Clue.dialogue" id="6_665mu"]
 [ext_resource type="AudioStream" uid="uid://clw6ytvbk18e1" path="res://443598-HHB-DOOR-KNOCKS-BANGS-Barn-WOOD-25.wav" id="7_6weef"]
 [ext_resource type="Resource" uid="uid://bwyec474sh3j1" path="res://addons/dialogue_manager/dialogue/Housing.dialogue" id="7_ibfnm"]
-[ext_resource type="PackedScene" uid="uid://b8hblqyyy0mwg" path="res://Scenes/Objects/collectablePage.tscn" id="7_lj1r6"]
 [ext_resource type="Texture2D" uid="uid://bmao6wc5mvxyb" path="res://Assets/Areas/GABY'S DORM/dorm room textures/blank_dorm_no_filter.png" id="8_tl71a"]
 [ext_resource type="Texture2D" uid="uid://vsvsrpur5uen" path="res://Assets/Areas/GABY'S DORM/dorm room textures/dorm_daytime.png" id="9_e7pa0"]
 [ext_resource type="Texture2D" uid="uid://c3qkpovtx2dik" path="res://Assets/Areas/GABY'S DORM/dorm room textures/dorm_dark.png" id="9_oduek"]
@@ -17,8 +16,9 @@
 [ext_resource type="Script" uid="uid://dc3y141jf6ott" path="res://Scenes/diary.gd" id="12_26dq5"]
 [ext_resource type="Texture2D" uid="uid://cogdlbs1eq4h2" path="res://Assets/Areas/GABY'S DORM/diary textures/diary_normal.png" id="12_hapu8"]
 [ext_resource type="Resource" uid="uid://bavato7h3kccp" path="res://addons/dialogue_manager/dialogue/Diary.dialogue" id="13_t0yhn"]
+[ext_resource type="PackedScene" uid="uid://30fo3eubg4j5" path="res://Scenes/UI/UI.tscn" id="18_5agyg"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7covl"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n5qnc"]
 texture = ExtResource("1_qsdfj")
 0:0/0 = 0
 1:0/0 = 0
@@ -71,7 +71,7 @@ texture = ExtResource("1_qsdfj")
 6:6/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_ajtct"]
-sources/0 = SubResource("TileSetAtlasSource_7covl")
+sources/0 = SubResource("TileSetAtlasSource_n5qnc")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
 size = Vector2(276, 22)
@@ -115,11 +115,6 @@ shape = SubResource("RectangleShape2D_loq3h")
 position = Vector2(-74.75, -114)
 scale = Vector2(2.5, 5.854989)
 shape = SubResource("RectangleShape2D_vb83h")
-
-[node name="CollectablePage" parent="." unique_id=2026138383 instance=ExtResource("7_lj1r6")]
-position = Vector2(57, -51.999996)
-scale = Vector2(0.03, 0.03)
-metadata/entryNum = 4
 
 [node name="Bed" parent="." unique_id=2072681965 instance=ExtResource("5_e7pa0")]
 position = Vector2(-20, -63)
@@ -193,7 +188,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="BackgroundNoFilter" type="Sprite2D" parent="." unique_id=249563196]
 z_index = -1
-position = Vector2(59, -88)
+position = Vector2(64, -88)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("8_tl71a")
 
@@ -210,16 +205,6 @@ z_index = -1
 position = Vector2(59, -88)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("9_oduek")
-
-[node name="CollectablePage2" parent="." unique_id=1932775317 instance=ExtResource("7_lj1r6")]
-position = Vector2(85.00001, -50.999996)
-scale = Vector2(0.03, 0.03)
-metadata/entryNum = 2
-
-[node name="CollectablePage3" parent="." unique_id=1628707521 instance=ExtResource("7_lj1r6")]
-position = Vector2(118.00001, -48.999996)
-scale = Vector2(0.03, 0.03)
-metadata/entryNum = 3
 
 [node name="Diary" type="Area2D" parent="." unique_id=1533022784]
 script = ExtResource("12_26dq5")
@@ -241,5 +226,7 @@ offset_right = 138.0
 offset_bottom = -38.0
 scale = Vector2(0.2, 0.2)
 text = "[E] Read Diary"
+
+[node name="UI" parent="." unique_id=1686307168 instance=ExtResource("18_5agyg")]
 
 [editable path="Bed"]

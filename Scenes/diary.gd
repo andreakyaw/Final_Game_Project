@@ -9,6 +9,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	#if !TimeManager.diaryFound:
+	#	return
+		
 	var nearby = false
 	for body in get_overlapping_bodies():
 		if body.name == "Gaby":

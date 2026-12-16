@@ -1,0 +1,31 @@
+~ loner
+if DialogueVariables.lonerClicked >6:
+	Loner: Go. Save your friend from the world.
+elif DialogueVariables.lonerClicked >3:
+	Loner: WHY do you pester me so...
+	Gaby: Please I just want to find my roommate.
+	Loner: Maybe she doesn't wish to be found.
+	Loner: Maybe she too, tires of human ilk.
+	Gaby: Or maybe she's in danger.
+	Loner: Perhaps. This world is a danger to us all.
+elif DialogueVariables.lonerClicked >1:
+	Loner: Leave me be...
+elif DialogueVariables.lonerClicked >0:
+	Loner: What doesn't make sense?
+	Loner: I said, let me fall into my darkness.
+	Loner: Wither away in my misery.
+	Loner: Cry myself to tears.
+	Gaby: ...You said let me brood in peace.
+	Loner: Disgusting mortal can't comprehend the words of a superior.
+	Gaby: Ok...
+	Makes sense.
+else:
+	Loner: What.
+	Gaby: Have you-
+	Loner: No.
+	Gaby: I didn't e-
+	Loner: I don't care. Leave me alone.
+	Gaby: But-
+	Loner: Let me brood in peace.
+do DialogueVariables.lonerClicked +=1
+=> END

@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://w8bhscvqtkqe"]
+[gd_scene format=4 uid="uid://dje1onsgljdfe"]
 
 [ext_resource type="Script" uid="uid://bwe7uc3ia1vs8" path="res://Scenes/dorm.gd" id="1_717ix"]
 [ext_resource type="Texture2D" uid="uid://dxqpsyq26xbrj" path="res://Assets/Areas/Living Room.png" id="1_qsdfj"]

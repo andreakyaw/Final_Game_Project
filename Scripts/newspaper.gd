@@ -10,6 +10,7 @@ var pendingCount: int
 
 @export var newsData: newsContent = preload("res://resources/newsPaperContent.tres")
 
+signal newspaperClosed
 
 func _ready():
 	x.pressed.connect(close)
@@ -20,7 +21,7 @@ func showNewspaper(photoData: Dictionary) -> void:
 	
 	headline.text = photoData["situation"]
 	
-	var id = photoData["id"]
+	#var id = photoData["id"]
 	#if(newsData.getContent(id)!= null):
 	#	headline.text = photoData["situation"]
 	#	article.text = newsData.getContent(id).body
@@ -29,9 +30,18 @@ func showNewspaper(photoData: Dictionary) -> void:
 	#	article.text = "nothing"
 
 	photo.texture = ImageTexture.create_from_image(photoData["image"])
+	photo.show()
 	
 	
-#if you walk up to bed, press e to sleep, in sleep phase show submit photo UI, after you confirm which photo, newspaper UI shows up
+#if you walk up to bed, press m to sleep, in sleep phase show submit photo UI, after you confirm which photo, newspaper UI shows up
 
+#if chud doesn't submit photo or submits photo with nothing
+func showDefaultNewspaper() -> void:
+	self.visible = true
+	headline.text = TimeManager.getDefaultNews()
+	photo.show()
+	
+	#they may not have a photo
 func close():
 	self.visible = false
+	newspaperClosed.emit()

@@ -13,6 +13,7 @@ signal photoSubmitted
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	submit.disabled = true
 	photoAlbum.visible = false
 	select.pressed.connect(selectPhoto)
 	submit.pressed.connect(submitPhoto)
@@ -32,14 +33,24 @@ func submitPhoto():
 	submitPhotoUI.visible = false
 	x.visible = false
 	
-	var photoData = PhotoAlbum.photos[photoIndex]
-	newspaper.showNewspaper(photoData)
+	
+	if photoIndex >= 0 and photoIndex < PhotoAlbum.photos.size():
+		var photoData = PhotoAlbum.photos[photoIndex]
+		if photoData.has("image") and photoData.has("situation") and photoData["image"] != null and photoData["situation"] != "":
+			newspaper.showNewspaper(photoData)
+		else:
+			newspaper.showDefaultNewspaper()
+	else: 
+		newspaper.showDefaultNewspaper()
+		
+	newspaper.hide()
 	photoSubmitted.emit()
 	
 func selectedPhoto(index: int):
 	photoIndex = index
 	var photoData = PhotoAlbum.photos[photoIndex]
 	photo.texture = ImageTexture.create_from_image(photoData["image"])
+	submit.disabled = false
 	
 
 func _input(event):

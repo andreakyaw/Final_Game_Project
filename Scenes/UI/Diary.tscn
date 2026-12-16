@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://liwjo17cmnrs"]
 
-[ext_resource type="Script" uid="uid://cuht2vp2kd10u" path="res://Scripts/diary.gd" id="1_6lgve"]
+[ext_resource type="Script" uid="uid://cuht2vp2kd10u" path="res://Scripts/diaryScript.gd" id="1_6lgve"]
 [ext_resource type="Texture2D" uid="uid://dovlqr0qnjtjt" path="res://Assets/book.png" id="1_iy2kk"]
 [ext_resource type="Resource" uid="uid://b6w27mfiyskmh" path="res://resources/entries.tres" id="2_4xjit"]
 [ext_resource type="Texture2D" uid="uid://di0gxc2f3jdt" path="res://Sprites/arrow.png" id="2_6lgve"]
@@ -20,20 +20,6 @@ position = Vector2(550.90625, 431.50003)
 scale = Vector2(1.315332, 1.2475002)
 texture = ExtResource("1_iy2kk")
 
-[node name="leftPage" type="TextEdit" parent="." unique_id=208593189]
-layout_mode = 0
-offset_left = 167.906
-offset_top = 208.0
-offset_right = 489.906
-offset_bottom = 658.0
-
-[node name="rightPage" type="TextEdit" parent="." unique_id=1836637696]
-layout_mode = 0
-offset_left = 609.0
-offset_top = 208.0
-offset_right = 931.0
-offset_bottom = 658.0
-
 [node name="rightArrow" type="Sprite2D" parent="." unique_id=1420436430]
 position = Vector2(1049, 600)
 scale = Vector2(0.38875026, 0.38875026)
@@ -44,3 +30,28 @@ position = Vector2(32, 600)
 rotation = -3.1415925
 scale = Vector2(0.37500012, 0.37500012)
 texture = ExtResource("2_6lgve")
+
+[node name="leftPage" type="TextEdit" parent="." unique_id=1363504485]
+layout_mode = 0
+offset_left = 137.0
+offset_top = 205.0
+offset_right = 537.0
+offset_bottom = 655.0
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_readonly_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0, 0, 0, 1)
+editable = false
+wrap_mode = 1
+
+[node name="rightPage" type="TextEdit" parent="." unique_id=985342287]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 205.0
+offset_right = 960.0
+offset_bottom = 655.0
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_readonly_color = Color(0, 0, 0, 1)
+editable = false
+wrap_mode = 1

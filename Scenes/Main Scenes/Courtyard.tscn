@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://bqrwwimy8ax3c"]
+
+[ext_resource type="Texture2D" uid="uid://b532hr723yayu" path="res://Assets/Areas/COURTYARD/courtyard_blue_filter_daytime.png" id="1_ghmrs"]
+[ext_resource type="Script" uid="uid://ystd5d36xlr1" path="res://Scenes/Main Scenes/courtyard.gd" id="1_sjxw8"]
+[ext_resource type="Texture2D" uid="uid://csi8miph5h3o0" path="res://Assets/Areas/COURTYARD/courtyard_blue_filter_marked_with_shadow.png" id="2_jr5fu"]
+[ext_resource type="PackedScene" uid="uid://bvo2n7s2pi8fq" path="res://Scenes/People/NPC.tscn" id="3_x8xq5"]
+[ext_resource type="Texture2D" uid="uid://dg32mvagcsfiu" path="res://Sprites/NPCs/Werewolves/werewolf 1 (red cap)/werewolf 1 no filter.png" id="4_ylqoa"]
+[ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/People/Gaby.tscn" id="5_orb8v"]
+[ext_resource type="PackedScene" uid="uid://30fo3eubg4j5" path="res://Scenes/UI/UI.tscn" id="6_x8xq5"]
+[ext_resource type="Texture2D" uid="uid://q7k1a5f65r3r" path="res://Sprites/NPCs/Werewolves/werewolf 2 (camo hoodie)/werewolf 2 no filter.png" id="7_ylqoa"]
+[ext_resource type="Texture2D" uid="uid://dh8mij54xunhq" path="res://Sprites/NPCs/Werewolves/werewolf 3 (black hoodie)/werewolf 3 no filter.png" id="8_orb8v"]
+[ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/Objects/bulletin_board_clue.gd" id="9_0r5j6"]
+[ext_resource type="Texture2D" uid="uid://oyws8mb2jq1s" path="res://Sprites/NPCs/Loner/loner normal.png" id="9_gmqmn"]
+[ext_resource type="Resource" uid="uid://bqwe8aibv3rbg" path="res://addons/dialogue_manager/dialogue/Loner.dialogue" id="10_0r5j6"]
+[ext_resource type="Texture2D" uid="uid://3mcn1s8lbr46" path="res://Sprites/NPCs/Nerds/nerd 1 (yellow jacket)/nerd 1 blue filter.png" id="10_u8sgd"]
+[ext_resource type="Texture2D" uid="uid://bdoiq775ohucy" path="res://Sprites/NPCs/Nerds/nerd 2 (blue hoodie)/nerd 2 no filter.png" id="11_u8sgd"]
+[ext_resource type="Texture2D" uid="uid://uadt7pjlhvoc" path="res://Sprites/NPCs/Sorority girls/sorority girl 1 (sunhat girl)/sorority girl1 blue filter.png" id="12_jogij"]
+[ext_resource type="Texture2D" uid="uid://dakbelu844qyy" path="res://Sprites/NPCs/Nerds/nerd 3 (anthony fantano)/nerd 3 blue filter.png" id="12_o22v3"]
+[ext_resource type="Texture2D" uid="uid://o3psnjmrxth1" path="res://Sprites/NPCs/Sorority girls/sorority girl 2 (cap girl)/sorority girl 2 blue filter.png" id="13_06ttt"]
+[ext_resource type="Texture2D" uid="uid://mhsrfur2748f" path="res://Sprites/NPCs/Stephanie/stephanie blue filter.png" id="14_0r5j6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8xq5"]
+size = Vector2(435, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ylqoa"]
+size = Vector2(6.999998, 87.59999)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_orb8v"]
+size = Vector2(6.199999, 40.13671)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7nb3u"]
+size = Vector2(24.32432, 80.180176)
+
+[node name="Courtyard" type="Node2D" unique_id=1689430349]
+script = ExtResource("1_sjxw8")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1380054251]
+
+[node name="Floor" type="CollisionShape2D" parent="StaticBody2D" unique_id=570835373]
+position = Vector2(210, -21)
+shape = SubResource("RectangleShape2D_x8xq5")
+
+[node name="Right Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1107859239]
+position = Vector2(433, -122)
+scale = Vector2(2.5, 2.5)
+shape = SubResource("RectangleShape2D_ylqoa")
+
+[node name="Left Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=1417806161]
+position = Vector2(-12, -128)
+scale = Vector2(2.5, 5.854989)
+shape = SubResource("RectangleShape2D_orb8v")
+
+[node name="CourtyardBlueFilterDaytime" type="Sprite2D" parent="." unique_id=2114175198]
+visible = false
+position = Vector2(160, 74)
+scale = Vector2(0.09780092, 0.097800925)
+texture = ExtResource("1_ghmrs")
+
+[node name="CourtyardBlueFilterMarkedWithShadow" type="Sprite2D" parent="." unique_id=885166770]
+position = Vector2(210, -111)
+scale = Vector2(0.14251852, 0.14251852)
+texture = ExtResource("2_jr5fu")
+
+[node name="UI" parent="." unique_id=1686307168 instance=ExtResource("6_x8xq5")]
+position = Vector2(248.00002, 88)
+scale = Vector2(1.11, 1.11)
+
+[node name="Werewolves" type="Node2D" parent="." unique_id=447011186]
+position = Vector2(77, -34)
+scale = Vector2(1.5, 1.5)
+
+[node name="Red Cap" parent="Werewolves" unique_id=2110611397 instance=ExtResource("3_x8xq5")]
+position = Vector2(103.33333, -25.333336)
+scale = Vector2(0.74, 0.74)
+staticSprite = ExtResource("4_ylqoa")
+
+[node name="Hoodie" parent="Werewolves" unique_id=370267699 instance=ExtResource("3_x8xq5")]
+position = Vector2(119.333336, -27.333334)
+scale = Vector2(-0.7533326, 0.74)
+staticSprite = ExtResource("8_orb8v")
+
+[node name="Camo" parent="Werewolves" unique_id=1891543521 instance=ExtResource("3_x8xq5")]
+position = Vector2(128.66666, -22.666668)
+rotation = 3.1415927
+scale = Vector2(0.72666836, -0.74)
+staticSprite = ExtResource("7_ylqoa")
+
+[node name="Loner" parent="." unique_id=1200689058 instance=ExtResource("3_x8xq5")]
+position = Vector2(55, -68)
+photographabl = true
+id = "Ross"
+headline = "Weird man spotted"
+photoTriggeredDialogue = "Don't you dare."
+staticSprite = ExtResource("9_gmqmn")
+
+[node name="LonerInteract" type="Area2D" parent="Loner" unique_id=266333267]
+position = Vector2(-10.81081, -28.828827)
+script = ExtResource("9_0r5j6")
+dialogue_resource = ExtResource("10_0r5j6")
+dialogue_title = "loner"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Loner/LonerInteract" unique_id=2040975139]
+position = Vector2(5.855854, 17.567566)
+shape = SubResource("RectangleShape2D_7nb3u")
+
+[node name="Label" type="Label" parent="Loner/LonerInteract" unique_id=323662957]
+z_index = 3
+offset_left = -3.6036034
+offset_top = 4.5045013
+offset_right = 136.3964
+offset_bottom = 49.5045
+scale = Vector2(0.15, 0.15)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "[E] Speak"
+
+[node name="Nerds" type="Node2D" parent="." unique_id=1660751803]
+position = Vector2(118, -62)
+scale = Vector2(1.11, 1.11)
+
+[node name="Nerd 2" parent="Nerds" unique_id=526887689 instance=ExtResource("3_x8xq5")]
+scale = Vector2(1, 1)
+staticSprite = ExtResource("11_u8sgd")
+
+[node name="Nerd 1" parent="Nerds" unique_id=1423705725 instance=ExtResource("3_x8xq5")]
+position = Vector2(-18.918907, 5.405403)
+scale = Vector2(1, 1)
+staticSprite = ExtResource("10_u8sgd")
+
+[node name="Nerd 3" parent="Nerds" unique_id=1277612957 instance=ExtResource("3_x8xq5")]
+position = Vector2(17.117119, 5.405403)
+rotation = 3.1415927
+scale = Vector2(0.94594604, -1)
+staticSprite = ExtResource("12_o22v3")
+
+[node name="Sorority Girlies" type="Node2D" parent="." unique_id=1296782556]
+position = Vector2(118, -62)
+scale = Vector2(1.11, 1.11)
+
+[node name="Cap" parent="Sorority Girlies" unique_id=1918303031 instance=ExtResource("3_x8xq5")]
+position = Vector2(185.5856, -0.900901)
+scale = Vector2(1, 1)
+staticSprite = ExtResource("13_06ttt")
+
+[node name="Stephanie" parent="Sorority Girlies" unique_id=1608064371 instance=ExtResource("3_x8xq5")]
+position = Vector2(207.2072, -3.603604)
+scale = Vector2(1, 1)
+staticSprite = ExtResource("14_0r5j6")
+
+[node name="Sunhat" parent="Sorority Girlies" unique_id=2118984265 instance=ExtResource("3_x8xq5")]
+position = Vector2(222.52252, -0.90090275)
+rotation = 3.1415927
+scale = Vector2(1.0540547, -1)
+staticSprite = ExtResource("12_jogij")
+
+[node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("5_orb8v")]
+position = Vector2(57, -30)
+scale = Vector2(1.5, 1.5)
+
+[node name="Camera2D" parent="Gaby" index="4" unique_id=1940246728]
+limit_left = -3
+limit_top = -189
+limit_right = 425
+limit_bottom = -15
+
+[editable path="Gaby"]

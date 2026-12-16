@@ -30,4 +30,7 @@ Gaby: She was supposed to be back Sunday... She didn't plan on leaving.
 	Gaby tries to look for another entry, but the pages are ripped out.
 	She can barely make out a single word on the ripped paper.
 	Gaby: Stephanie?
+	
+[Press T to access Taylor's Diary]
+do TimeManager.diaryFound = true
 => END

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bqi7lkx7klqa0"
+path="res://.godot/imported/Room203.dialogue-91fb0d76530ecafcadd90630ad73e625.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/dialogue/Room203.dialogue"
+dest_files=["res://.godot/imported/Room203.dialogue-91fb0d76530ecafcadd90630ad73e625.tres"]
+
+[params]
+
+defaults=true

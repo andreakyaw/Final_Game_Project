@@ -17,7 +17,6 @@ var dialogueActive: bool = false
 var disableCameraManually = false;
 
 func _ready():
-	
 	focus.add_to_group("ui")
 	focus.visible = false
 	cameraMode = false
@@ -76,10 +75,7 @@ func screenshot():
 	displayPhotoUI(croppedImg,cameraDeets)
 
 	
-func _process(_delta):
-	print("Gaby: ", get_parent().global_position)
-	print("Camera: ", global_position)
-	
+
 func _input(event):
 	#if press c, activate picture mode
 	

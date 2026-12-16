@@ -2,7 +2,7 @@
 if DialogueVariables.lonerClicked >6:
 	Loner: Go. Save your friend from the world.
 elif DialogueVariables.lonerClicked >3:
-	Loner: WHY do you pester me so...
+	Loner: WHY do you pester me so...?
 	Gaby: Please I just want to find my roommate.
 	Loner: Maybe she doesn't wish to be found.
 	Loner: Maybe she too, tires of human ilk.
@@ -15,8 +15,8 @@ elif DialogueVariables.lonerClicked >0:
 	Loner: I said, let me fall into my darkness.
 	Loner: Wither away in my misery.
 	Loner: Cry myself to tears.
-	Gaby: ...You said let me brood in peace.
-	Loner: Disgusting mortal can't comprehend the words of a superior.
+	Gaby: ...You said...let me brood in peace.
+	Loner: Disgusting mortal. Can't even comprehend the words of her better.
 	Gaby: Ok...
 	Makes sense.
 else:

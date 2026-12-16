@@ -9,3 +9,12 @@ var whiteboardClicked = 0
 var corkboardClicked = 0
 var sierraClickedMonday = 0
 var lonerClicked = 0
+var nerdsClicked = 0
+var nerdsClicksSinceScheduleTalk = 0
+var nerdsClicksSinceUSBTalk = 0
+
+
+var talkedStephanie = false
+var discussedUSBwNerds = false
+var hasKeys = false
+var hasUSB = false

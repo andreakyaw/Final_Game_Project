@@ -64,7 +64,7 @@ func sleep():
 	Gaby.set_physics_process(true)
 	
 	#after gaby wakes up wait 1 sec
-	await get_tree().create_timer(20.0).timeout
+	await get_tree().create_timer(1.0).timeout
 	$DoorKnock.play()
 	await $DoorKnock.finished
 	DialogueManager.show_dialogue_balloon_scene(

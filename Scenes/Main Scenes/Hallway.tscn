@@ -71,13 +71,13 @@ dialogue_resource = ExtResource("5_5tldw")
 dialogue_title = "room203"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Room203" unique_id=651007341]
-position = Vector2(-31.5, 12.25)
+position = Vector2(52, 12)
 shape = SubResource("RectangleShape2D_ketxm")
 
 [node name="Label" type="Label" parent="Room203" unique_id=380468930]
-offset_left = -48.0
+offset_left = 41.0
 offset_top = 16.0
-offset_right = 32.0
+offset_right = 121.0
 offset_bottom = 39.0
 scale = Vector2(0.3, 0.3)
 text = "[E] Inspect"
@@ -85,16 +85,16 @@ text = "[E] Inspect"
 [node name="DormDoor" type="Area2D" parent="." unique_id=1118457374]
 script = ExtResource("3_sbttv")
 dialogue_resource = ExtResource("5_ctluw")
-dialogue_title = "dorm_door"
+dialogue_title = "dormdoor"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DormDoor" unique_id=1935649289]
-position = Vector2(52, 11)
+position = Vector2(-36, 12)
 shape = SubResource("RectangleShape2D_ketxm")
 
 [node name="Label" type="Label" parent="DormDoor" unique_id=19724320]
-offset_left = 42.0
-offset_top = 16.0
-offset_right = 122.0
-offset_bottom = 39.0
+offset_left = -48.0
+offset_top = 17.0
+offset_right = 32.0
+offset_bottom = 40.0
 scale = Vector2(0.3, 0.3)
 text = "[E] Inspect"

@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 PhotoAlbum="*uid://jvrtbb1qadhe"
 DialogueManager="*uid://c3rodes2l3gxb"
 DialogueVariables="*uid://dus2lbqkw6ox4"
+SceneChange="*uid://17147s0d6xmu"
 
 [dialogue_manager]
 

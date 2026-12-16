@@ -10,6 +10,7 @@ radius = 142.85715
 height = 971.4286
 
 [node name="Npc" type="CharacterBody2D" unique_id=2110611397]
+scale = Vector2(1.11, 1.11)
 safe_margin = 4.857
 script = ExtResource("1_uaxa3")
 

@@ -35,10 +35,25 @@ func _ready():
 
 func screenshot():
 	focus.visible = false
+	var hidden_labels = []
+
+
+	for node in get_tree().get_nodes_in_group("photographable"):
+		if node is Label:
+			print("Hiding: ", node.get_path(), " | ", node.visible)
+			hidden_labels.append({
+				"label": node,
+				"visible": node.visible
+			})
+			node.hide()
+			
 	await RenderingServer.frame_post_draw
 	
 	var viewport = get_viewport()
 	var img = viewport.get_texture().get_image()
+	
+	for entry in hidden_labels:
+		entry.label.visible = entry.visible
 	
 	
 	#cut out world - focus lens = result. whatever is between the lens 
@@ -54,8 +69,8 @@ func screenshot():
 	
 	
 	#get texture of cropped image to start looking at what is in it
-	var photoTexture: ImageTexture = ImageTexture.create_from_image(croppedImg)	
-	var cameraDeets = cameraDetails(photoTexture, focusRect)
+	#var photoTexture: ImageTexture = ImageTexture.create_from_image(croppedImg)	
+	var cameraDeets = cameraDetails(focusRect)
 	
 	displayPhotoUI(croppedImg,cameraDeets)
 
@@ -113,8 +128,11 @@ func uiInWay() -> bool:
 		
 #takes photos of anything in photographable group
 #npcs are in there
-func cameraDetails(photoTexture: ImageTexture, photoRect: Rect2i)->Node:
+func cameraDetails(photoRect: Rect2i)->Node:
 	for object in get_tree().get_nodes_in_group("photographable"):
+		
+		if object is Label:
+			continue
 		
 		#get collision of object because without it, if you take a photo and object origin is not in the photo, won't register as object
 		var collision = object.get_node_or_null("CollisionShape2D")
@@ -129,7 +147,7 @@ func cameraDetails(photoTexture: ImageTexture, photoRect: Rect2i)->Node:
 		var globalShapeRect = transform * shapeRect
 
 		#if the photo we take covers any part of character, print name or do whatever
-		if globalShapeRect.intersects(Rect2(photoRect)):
+		if globalShapeRect.intersects(Rect2(photoRect)): 	
 			return object
 	return null
 			

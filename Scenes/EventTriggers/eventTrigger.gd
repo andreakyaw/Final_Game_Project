@@ -13,6 +13,7 @@ var inspecting = false
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	$Label.hide()
+	$Label.add_to_group("photographable")
 	body_entered.connect(on_body_entered)
 	body_exited.connect(on_body_exited)
 	DialogueManager.dialogue_started.connect(_on_dialogue_started)

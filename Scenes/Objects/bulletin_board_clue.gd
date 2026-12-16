@@ -8,9 +8,28 @@ var dialogueActive = false
 @export var dialogue_title: String
 var inspecting = false
 
+
+
+@export var photographabl: bool
+@export var id: String
+@export var headline: String
+@export var photoTriggeredDialogue: String
+@export var objectType: String = "object"
+
+
+var dialogueResource: DialogueResource
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	if photographabl:
+		add_to_group("photographable")
+	
+
+	#we input what text we want to see and put it into the dialogueResource
+	dialogueResource = DialogueManager.create_resource_from_text("~ start\n" + photoTriggeredDialogue)
+	
 	$Label.hide()
+	$Label.add_to_group("photographable")
 	
 	body_entered.connect(on_body_entered)
 	body_exited.connect(on_body_exited)
@@ -64,3 +83,10 @@ func _on_dialogue_started(_resource: DialogueResource) -> void:
 
 func _on_dialogue_ended(_resource: DialogueResource) -> void:
 	dialogueActive = false
+	
+func photoReaction():
+	DialogueManager.show_dialogue_balloon_scene(
+		"res://balloon.tscn",
+		dialogueResource,
+		"start"
+	)

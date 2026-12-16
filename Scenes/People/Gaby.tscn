@@ -72,7 +72,7 @@ script = ExtResource("4_rxl2i")
 
 [node name="PhotoAlbum" parent="." unique_id=982612607 instance=ExtResource("5_bmmgh")]
 visible = false
-z_index = 5
+z_index = 7
 offset_left = -31.36885
 offset_top = -59.750175
 offset_right = 1113.6311
@@ -82,7 +82,7 @@ showCheckPhotoUI = true
 
 [node name="Diary" parent="." unique_id=1418285003 instance=ExtResource("6_m2g86")]
 visible = false
-z_index = 5
+z_index = 7
 offset_left = -27.634464
 offset_top = -67.965836
 offset_right = 1116.3655
@@ -91,7 +91,7 @@ scale = Vector2(0.09, 0.09)
 
 [node name="SavePhotoUi" parent="." unique_id=698011653 instance=ExtResource("7_trnlm")]
 visible = false
-z_index = 5
+z_index = 7
 offset_left = -19.418816
 offset_top = -55.268913
 offset_right = -19.418816
@@ -100,7 +100,7 @@ scale = Vector2(0.105, 0.105)
 
 [node name="PhotoSubmit" parent="." unique_id=1925667061 instance=ExtResource("8_mivid")]
 visible = false
-z_index = 5
+z_index = 7
 offset_left = -26.140709
 offset_top = -56.015797
 offset_right = -26.140709

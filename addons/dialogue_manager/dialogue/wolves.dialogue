@@ -1,0 +1,112 @@
+~ wolves
+if DialogueVariables.wolvesClicked >5:
+	Red: Guys I swear I'm a feminist.
+	Red: I like matcha latte and I'm 6'5.
+	Red: btw.
+elif DialogueVariables.wolvesClicked >4:
+	Hoodie: Don't freak but I think the Sorority girls are looking at us.
+	Red: REALLY? WHERE?
+	Camo: Bruh. Just cause we're Delta Alpha phi, doesn't mean we need to go for sorority girls.
+	Camo: There are a lot of options.
+	Red: But they're the baddest bitches in this place.
+	Hoodie: Bro you can't call women bitches.
+	Red: Wait really? That's m b gang..
+	Red: I support women rights and am anti woman suffrage.
+	Camo: Bruh what do you think suffrage means?
+	Red: Like suffering. We can't let women suffer!
+	Red: The fuck, do you hate women???
+	Hoodie: That's the right to let women vote.
+	Red: OH SHI. That's on me gang...
+	Red: Maybe I should go back to class.
+elif DialogueVariables.wolvesClicked >2:
+	Camo: Dap me up bro.
+	Hoodie: Ayee! 
+	Red: Wait me too! Me too!
+	Camo: Ayee!
+elif DialogueVariables.wolvesClicked >1:
+	Hoodie: Bruh I have class soon..
+	Camo: Dude just skip. 
+	Red: Yeah I thought we were getting lunch.
+	Hoodie: Your lunch interferes with my class.
+	Red: NOO just skip. 
+	Red: Who even goes to classes anymore?
+	Hoodie: Why did you even come to campus then?
+	Red: Um to see my bros?
+	Hoodie: Ayee!
+	Camo: Yo same. I haven't even seen my schedule.
+	Hoodie: Huh. Guys you may get expelled.
+	Red: Wait but I like spells.
+	Red: Like shadow wizard money gang?
+	Hoodie: No like shadow wizard broke gang cause you'll be unemployed.
+	Camo: Shi really? But like MKdonald's is hiring no?
+	Hoodie: You'll have competetion with the Computer Science students.
+	Red: Oh damn. You sure know a lot about jobs and shit bro.
+	Hoodie: I think it's common sense.
+	Red: Wait I like cents. What about dollars.
+	Hoodie: Sense..I said sense.
+	Hoodie: You guys really need to start going to class.
+	Hoodie: When was the last class you went to?
+	Camo: Like..algebra? 
+	Hoodie: That's like freshman year of highschool..
+	Red: What a loser.
+	Red: I remember long division. 
+	Hoodie: Dog...that's like elementary school.
+	Red: Wait like "That's Elementary Waspon?"
+	Red: I Love Hornet Holmes!
+elif DialogueVariables.wolvesClicked >0:
+	Camo: I'm hungry.
+	Red: You're ALWAYS hungry.
+	Camo: Of course YOU'RE not hungry, shit eater. 
+	Red: HEY! That was NOT my fault.
+	Camo: WHOSE fault was it?
+	Camo: WHO jumped into the freaking TOILET.
+	Camo: How did you even fit??!?!
+	Hoodie: BRUH guys stop fighting. 
+	Hoodie: We're bros.
+	Camo: ...
+	Red: ...
+	Camo: Bros...
+	Red: Before hoes..
+	Red: You're right.
+	They hug, holding each other tight.
+	Camo: I'm sorry I called you a shit eater.
+	Red: I'm sorry I said you're always hungry.
+	Camo: That's cause I am..
+	Camo: Let's get lunch together later.
+	Hoodie: phew.
+else:
+	Red: YOOO what's up bro.
+	Red: I haven't seen you in forever!
+	Hoodie: Dude we literally saw him at the party.
+	Red: Oh right..yeah I forgot about that.
+	Camo: Bruh that's because you were shitfaced.
+	Red: Nah bro it's not my fault I jumped into the toilet.
+	Gaby: Um hello?
+	Red: Huh?
+	Hoodie: Look down.
+	Red: Oh shoot! Sorry shortie. I mean shawtie. 
+	Camo: Ignore him. 
+	Gaby: Do you know where Taylor is?
+	Camo: What's a taylor?
+	Hoodie: Someone that makes shoes?
+	Red: Bruh you mean clothes?
+	Gaby: No. The Person. Taylor. Sorority.
+	Red: OHHH doesn't ring a bell.
+	Camo: Bells.... Dinner bells. What's for dinner?
+	Gaby: What about a Stephanie?
+	Red: OHHH that baddie in Kappa Kappa Delta Alpha Omega??
+	Red: Bro's she's bad as hell.
+	Camo: Dog shut up. We're in public.
+	Hoodie: She's Kappa Kappa Delta Alpha Omega leader.
+	Hoodie: What about her? 
+	Gaby: How does she know Taylor?
+	Camo: Bro we don't know who Taylor is.
+	Hoodie: You see those girls over there?
+	Hoodie: They probably know. They're Kappa Kappa Delta Alpha Omegas.
+	Red: AND total hotties. 
+	Camo: BRUH you're embarrassing us. 
+	Red: You do that to yourself little bro. 
+	Camo: Who are you calling little bro, little bro?!
+	Moving on..
+do DialogueVariables.wolvesClicked += 1
+=> END

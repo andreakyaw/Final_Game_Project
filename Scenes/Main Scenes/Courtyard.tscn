@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/Objects/bulletin_board_clue.gd" id="9_0r5j6"]
 [ext_resource type="Texture2D" uid="uid://bcpncfdfe4lu8" path="res://Sprites/NPCs/Loner/loner normal.png" id="9_gmqmn"]
 [ext_resource type="Resource" uid="uid://d4e024e1tmnel" path="res://addons/dialogue_manager/dialogue/Loner.dialogue" id="10_0r5j6"]
+[ext_resource type="Resource" uid="uid://bycsha60jg3r2" path="res://addons/dialogue_manager/dialogue/wolves.dialogue" id="10_aik17"]
 [ext_resource type="Texture2D" uid="uid://3mcn1s8lbr46" path="res://Sprites/NPCs/Nerds/nerd 1 (yellow jacket)/nerd 1 blue filter.png" id="10_u8sgd"]
 [ext_resource type="Texture2D" uid="uid://bdoiq775ohucy" path="res://Sprites/NPCs/Nerds/nerd 2 (blue hoodie)/nerd 2 no filter.png" id="11_u8sgd"]
 [ext_resource type="Texture2D" uid="uid://uadt7pjlhvoc" path="res://Sprites/NPCs/Sorority girls/sorority girl 1 (sunhat girl)/sorority girl1 blue filter.png" id="12_jogij"]
@@ -29,11 +30,11 @@ size = Vector2(6.999998, 87.59999)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_orb8v"]
 size = Vector2(6.199999, 40.13671)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7nb3u"]
-size = Vector2(24.32432, 80.180176)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aik17"]
 size = Vector2(68.468475, 79.11487)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7nb3u"]
+size = Vector2(24.32432, 80.180176)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v43nu"]
 size = Vector2(57.342346, 73.70946)
@@ -79,18 +80,55 @@ scale = Vector2(1.5, 1.5)
 [node name="Red Cap" parent="Werewolves" unique_id=2110611397 instance=ExtResource("3_x8xq5")]
 position = Vector2(103.33333, -25.333336)
 scale = Vector2(0.74, 0.74)
+photographabl = true
+id = "Red"
+headline = "Supports women. 6'7 btw"
+photoTriggeredDialogue = "Oh shit! Am I on the news?"
 staticSprite = ExtResource("4_ylqoa")
 
 [node name="Hoodie" parent="Werewolves" unique_id=370267699 instance=ExtResource("3_x8xq5")]
 position = Vector2(119.333336, -27.333334)
 scale = Vector2(-0.7533326, 0.74)
+photographabl = true
+id = "Hoodie"
+headline = "Frat bro that goes to class. Rare."
+photoTriggeredDialogue = "Yeah? What's up?"
 staticSprite = ExtResource("8_orb8v")
 
 [node name="Camo" parent="Werewolves" unique_id=1891543521 instance=ExtResource("3_x8xq5")]
-position = Vector2(128.66666, -22.666668)
+position = Vector2(134.66666, -24.000002)
 rotation = 3.1415927
 scale = Vector2(0.72666836, -0.74)
+photographabl = true
+id = "Camo"
+headline = "Kinda stupid, kinda dumb"
+photoTriggeredDialogue = "Did you just flash a gun at me? Oh shi..camera."
 staticSprite = ExtResource("7_ylqoa")
+
+[node name="JockInteract" type="Area2D" parent="Werewolves" unique_id=1306257229]
+position = Vector2(49.333336, -37.333332)
+scale = Vector2(0.8456979, 0.7950976)
+script = ExtResource("9_0r5j6")
+dialogue_resource = ExtResource("10_aik17")
+dialogue_title = "wolves"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Werewolves/JockInteract" unique_id=1269282543]
+position = Vector2(75.000015, 6.1722946)
+shape = SubResource("RectangleShape2D_aik17")
+
+[node name="Label" type="Label" parent="Werewolves/JockInteract" unique_id=1871756639]
+z_index = 6
+offset_left = 66.2175
+offset_top = -5.0308313
+offset_right = 206.2175
+offset_bottom = 39.96917
+scale = Vector2(0.15, 0.15)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "[E] Speak"
 
 [node name="Loner" parent="." unique_id=1200689058 instance=ExtResource("3_x8xq5")]
 position = Vector2(55, -68)

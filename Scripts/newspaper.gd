@@ -4,7 +4,7 @@ var pendingPhoto: Image
 var pendingCount: int
 @onready var photo = $"photo"
 @onready var headline = $"headline"
-@onready var article = $"article"
+#@onready var article = $"article"
 @onready var x:Button = $"x"
 
 
@@ -18,14 +18,15 @@ func _ready():
 func showNewspaper(photoData: Dictionary) -> void:
 	self.visible = true
 	
+	headline.text = photoData["situation"]
 	
 	var id = photoData["id"]
-	if(newsData.getContent(id)!= null):
-		headline.text=newsData.getContent(id).headline
-		article.text = newsData.getContent(id).body
-	else: #replace later with a default article for each day
-		headline.text = "nothing"
-		article.text = "nothing"
+	#if(newsData.getContent(id)!= null):
+	#	headline.text = photoData["situation"]
+	#	article.text = newsData.getContent(id).body
+	#else: #replace later with a default article for each day
+	#	headline.text = "nothing"
+	#	article.text = "nothing"
 
 	photo.texture = ImageTexture.create_from_image(photoData["image"])
 	

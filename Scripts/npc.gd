@@ -22,16 +22,16 @@ var dialogueResource: DialogueResource
 
 
 func _ready() -> void:
-	add_to_group("photographable")
+	if photographabl:
+		add_to_group("photographable")
 
 	#we input what text we want to see and put it into the dialogueResource
 	dialogueResource = DialogueManager.create_resource_from_text(
-	"~ " + id + "\n" + photoTriggeredDialogue
+	"~ start\n" + id + ": " + photoTriggeredDialogue
+
 )
 	
 	if spriteFrames == null:
-		sprite2D.texture = staticSprite
-		sprite2D.scale = Vector2(0.123, 0.123)
 		sprite2D.texture = staticSprite
 		
 	
@@ -46,8 +46,8 @@ func _ready() -> void:
 func photoReaction():
 	DialogueManager.show_dialogue_balloon_scene(
 		"res://balloon.tscn",
-		dialogueResource,
-		id
+		dialogueResource, 
+		"start"
 	)
 
 

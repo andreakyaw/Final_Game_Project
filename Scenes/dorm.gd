@@ -15,7 +15,7 @@ func _ready():
 		"res://balloon.tscn",
 		dialogue,
 		"start")
-    
+	
 	#wait for the dialogue to finish
 	await DialogueManager.dialogue_ended
 	$Start.hide()

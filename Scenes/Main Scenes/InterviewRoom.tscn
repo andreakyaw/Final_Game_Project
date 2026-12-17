@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dq4r3ghd8q6bu" path="res://Assets/Areas/interview room/interview_room_marked_with_shadow.png" id="7_hjgxx"]
 [ext_resource type="Texture2D" uid="uid://bnboh16achs31" path="res://Sprites/NPCs/Sierra/sierra no blue filter.png" id="8_jyrbl"]
 [ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/Objects/bulletin_board_clue.gd" id="9_hjgxx"]
-[ext_resource type="Texture2D" uid="uid://5hfj7qwar1v6" path="res://Sprites/NPCs/Sierra/sierra resized_nofilter.png" id="9_sumh0"]
+[ext_resource type="Texture2D" uid="uid://b8mb5jdgj03q6" path="res://Sprites/NPCs/Sierra/sierra resized_nofilter.png" id="9_sumh0"]
 [ext_resource type="Script" uid="uid://dr6fkh8ok280u" path="res://Scenes/EventTriggers/eventTrigger.gd" id="9_ueuqg"]
 [ext_resource type="Resource" uid="uid://d2cks6l51gqsa" path="res://whiteBoard.dialogue" id="10_xjkjj"]
 [ext_resource type="Resource" uid="uid://b7nk8dfrlm2ho" path="res://addons/dialogue_manager/dialogue/corkboard.dialogue" id="11_xjkjj"]

@@ -241,7 +241,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Door" type="Area2D" parent="." unique_id=1782788399]
 script = ExtResource("19_7dkjt")
-Gabysdorm = "uid://bk8b56xjm514o"
+Gabysdorm = "uid://bqrwwimy8ax3c"
 
 [node name="Label" type="Label" parent="Door" unique_id=884420943]
 offset_left = 142.0

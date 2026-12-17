@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://bk7gsbpo0p5mp" path="res://Scripts/DormExit.gd" id="18_5jr2o"]
 [ext_resource type="PackedScene" uid="uid://bk8b56xjm514o" path="res://Scenes/Main Scenes/InterviewRoom.tscn" id="19_7vjnh"]
 [ext_resource type="PackedScene" uid="uid://vj1togojdadw" path="res://Scenes/UI/hud.tscn" id="20_7vjnh"]
+[ext_resource type="PackedScene" uid="uid://bqrwwimy8ax3c" path="res://Scenes/Main Scenes/Courtyard.tscn" id="21_n0gsl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7covl"]
 texture = ExtResource("1_qsdfj")
@@ -94,8 +95,8 @@ size = Vector2(30, 28.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2tml3"]
 size = Vector2(11, 24)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wyn4e"]
-size = Vector2(31, 77)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlj7e"]
+size = Vector2(30, 82)
 
 [node name="Dorm" type="Node2D" unique_id=1144374691]
 script = ExtResource("1_717ix")
@@ -248,39 +249,24 @@ offset_bottom = -38.0
 scale = Vector2(0.2, 0.2)
 text = "[E] Read Diary"
 
-[node name="Door" type="Area2D" parent="." unique_id=1449209529]
-script = ExtResource("18_5jr2o")
-InterviewRoom = ExtResource("19_7vjnh")
-
-[node name="Label" type="Label" parent="Door" unique_id=2135375675]
-offset_left = 142.0
-offset_top = -71.00001
-offset_right = 287.0
-offset_bottom = -26.000008
-scale = Vector2(0.35, 0.35)
-offset_transform_scale = Vector2(0.1, 0.1)
-theme_override_colors/font_outline_color = Color(0.1882353, 0.1764706, 0.16078432, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 22
-text = "[E] Leave "
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=411710815]
-position = Vector2(168.5, -74)
-shape = SubResource("RectangleShape2D_wyn4e")
-
-[node name="Exit" type="Label" parent="Door" unique_id=3923750]
-offset_left = 152.0
-offset_top = -84.0
-offset_right = 320.0
-offset_bottom = -39.0
-scale = Vector2(0.25, 0.25)
-theme_override_colors/font_color = Color(0.20784314, 0.19215687, 0.1764706, 1)
-theme_override_colors/font_outline_color = Color(0.20784314, 0.19215687, 0.1764706, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 32
-text = "Exit »"
-
 [node name="HUD" parent="." unique_id=1897352379 instance=ExtResource("20_7vjnh")]
 visible = false
+
+[node name="DormExit" type="Area2D" parent="." unique_id=496559832]
+script = ExtResource("18_5jr2o")
+InterviewRoom = ExtResource("19_7vjnh")
+courtyard = ExtResource("21_n0gsl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DormExit" unique_id=1963622997]
+position = Vector2(169, -78)
+shape = SubResource("RectangleShape2D_jlj7e")
+
+[node name="Label" type="Label" parent="DormExit" unique_id=1497531085]
+offset_left = 145.0
+offset_top = -78.0
+offset_right = 197.0
+offset_bottom = -55.0
+scale = Vector2(0.5, 0.5)
+text = "[E] Exit"
 
 [editable path="Bed"]

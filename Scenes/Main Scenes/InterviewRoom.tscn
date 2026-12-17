@@ -241,7 +241,7 @@ text = "[E] Talk"
 
 [node name="Door" type="Area2D" parent="." unique_id=1786583470]
 script = ExtResource("16_sumh0")
-Gabysdorm = "uid://w8bhscvqtkqe"
+Gabysdorm = "uid://bqrwwimy8ax3c"
 
 [node name="Label" type="Label" parent="Door" unique_id=930508943]
 offset_left = 142.0
@@ -271,6 +271,6 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 32
 text = "Exit »"
 
-[node name="HUD" parent="." unique_id=1897352379 instance=ExtResource("18_tflb1")]
-
 [node name="UI" parent="." unique_id=1686307168 instance=ExtResource("19_gpi0d")]
+
+[node name="HUD2" parent="." unique_id=1897352379 instance=ExtResource("18_tflb1")]

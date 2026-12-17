@@ -15,8 +15,11 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if nearby and Input.is_action_just_pressed("inspect"):
 		SceneChange.scene = 1
-		#get_tree().change_scene_to_packed(Gabysdorm)
 		get_tree().change_scene_to_file(Gabysdorm)
+	#if nearby and Input.is_action_just_pressed("inspect"):
+		#SceneChange.scene = 1
+		#get_tree().change_scene_to_packed(Gabysdorm)
+		#get_tree().change_scene_to_file(Gabysdorm)
 
 func _on_body_entered(body):
 	if body.name == "Gaby":

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Final Game Project"
-run/main_scene="uid://w8bhscvqtkqe"
+run/main_scene="uid://ba01canfsimqg"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Gaby"
 config/features=PackedStringArray("4.7", "Forward Plus")

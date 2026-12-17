@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://dvducof4midod"]
 
+[ext_resource type="Script" uid="uid://b8jpikri8m1k7" path="res://Scenes/Main Scenes/hallway.gd" id="1_t1lyh"]
 [ext_resource type="Texture2D" uid="uid://b36bw5x871it4" path="res://Assets/Areas/DORM HALLWAY/hallway/hallway normal.png" id="1_t57md"]
 [ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/People/Gaby.tscn" id="2_sbttv"]
 [ext_resource type="Script" uid="uid://cd2mtu80qtbm1" path="res://Scenes/Main Scenes/bulletin_board.gd" id="3_sbttv"]
 [ext_resource type="Resource" uid="uid://dh8hw38tvvlo3" path="res://addons/dialogue_manager/dialogue/Clue.dialogue" id="4_ctluw"]
 [ext_resource type="Resource" uid="uid://bqi7lkx7klqa0" path="res://addons/dialogue_manager/dialogue/Room203.dialogue" id="5_5tldw"]
 [ext_resource type="Resource" uid="uid://c5wsx6oeiv7sk" path="res://addons/dialogue_manager/dialogue/DormDoor.dialogue" id="5_ctluw"]
+[ext_resource type="PackedScene" uid="uid://bvo2n7s2pi8fq" path="res://Scenes/People/NPC.tscn" id="7_fv605"]
+[ext_resource type="Texture2D" uid="uid://mhsrfur2748f" path="res://Sprites/NPCs/Stephanie/stephanie blue filter.png" id="8_3cgak"]
+[ext_resource type="PackedScene" uid="uid://dqq8q0p3rrg6y" path="res://Scenes/Objects/interact.tscn" id="9_3cgak"]
+[ext_resource type="Resource" uid="uid://ch5g3fcw82k6x" path="res://addons/dialogue_manager/dialogue/stephanie.dialogue" id="10_6mt1r"]
+[ext_resource type="PackedScene" uid="uid://30fo3eubg4j5" path="res://Scenes/UI/UI.tscn" id="11_x3olg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
 size = Vector2(194.18808, 10.74688)
@@ -21,13 +27,11 @@ size = Vector2(33, 63.5)
 
 [node name="Hallway" type="Node2D" unique_id=440420743]
 position = Vector2(59, -88)
+script = ExtResource("1_t1lyh")
 
 [node name="HallwayNormal" type="Sprite2D" parent="." unique_id=790226657]
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_t57md")
-
-[node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("2_sbttv")]
-position = Vector2(-24, 51.999992)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=465286976]
 position = Vector2(-33.999992, 52)
@@ -98,3 +102,35 @@ offset_right = 32.0
 offset_bottom = 40.0
 scale = Vector2(0.3, 0.3)
 text = "[E] Inspect"
+
+[node name="Steph" parent="." unique_id=2110611397 instance=ExtResource("7_fv605")]
+visible = false
+position = Vector2(11, 30)
+photographabl = true
+id = "Stephanie"
+headline = "Queen Bee"
+photoTriggeredDialogue = "You're supposed to ASK before taking a photo you know."
+staticSprite = ExtResource("8_3cgak")
+
+[node name="Interact" parent="Steph" unique_id=1450053687 instance=ExtResource("9_3cgak")]
+dialogue_resource = ExtResource("10_6mt1r")
+dialogue_title = "stephanie"
+
+[node name="CollisionShape2D" parent="Steph/Interact" index="0" unique_id=2005489548]
+position = Vector2(-4.504505, -17.117115)
+scale = Vector2(0.7117117, 2.513513)
+
+[node name="Label" parent="Steph/Interact" index="1" unique_id=850678688]
+offset_left = -12.612615
+offset_top = -11.711712
+offset_right = 147.38739
+offset_bottom = 33.28829
+theme_override_font_sizes/font_size = 32
+text = "[E] Talk"
+
+[node name="UI" parent="." unique_id=1686307168 instance=ExtResource("11_x3olg")]
+
+[node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("2_sbttv")]
+position = Vector2(-24, 51.999992)
+
+[editable path="Steph/Interact"]

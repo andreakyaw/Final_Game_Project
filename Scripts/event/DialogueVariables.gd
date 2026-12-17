@@ -22,6 +22,7 @@ var nerdsClicksSinceUSBTalk = 0
 var discussedUSBwNerds = false 
 var hasKeys = false
 var hasUSB = false
+var hasSchedule = false
 var knowsLabLocked = false
 var labDoorClickedPostUSB = 0
 
@@ -29,3 +30,5 @@ var labDoorClickedPostUSB = 0
 var janitorClicked = 0
 var janitorClickedSinceKeyTalk = 0
 var friendsWithJanitor = false
+
+var talkedToSteph = false

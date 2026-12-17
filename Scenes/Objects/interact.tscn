@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dqq8q0p3rrg6y"]
+
+[ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/Objects/bulletin_board_clue.gd" id="1_ortug"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ibq1m"]
+size = Vector2(30, 28.5)
+
+[node name="Interact" type="Area2D" unique_id=1450053687]
+script = ExtResource("1_ortug")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2005489548]
+position = Vector2(-64, -17)
+shape = SubResource("RectangleShape2D_ibq1m")
+
+[node name="Label" type="Label" parent="." unique_id=850678688]
+z_index = 6
+offset_left = -70.0
+offset_top = -36.0
+offset_right = 10.0
+offset_bottom = -13.0
+scale = Vector2(0.15, 0.15)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = "[E] Inspect"

@@ -1,0 +1,148 @@
+~ nerds
+
+if DialogueVariables.nerdsClicksSinceUSBTalk > 1:
+	Nerd 1: Let us discuss the political state of the world.
+	Nerd 2: Oh boy.
+elif DialogueVariables.hasUSB:
+	Gaby: I brought the USB.
+	Anthony: URETHRA!
+	Nerd 2: Anthony...the phrase is "Eureka."
+	Nerd 1: Besides the point, hand it here.
+	They take the USB and Anthony whips out his computer.
+	Gaby: Um..are you going t-
+	Anthony cracks his knuckles and begins to type at a rapid speed.
+	Gaby peaks at the screen and it looked like all the hacker movies.
+	Computer science was a beautiful thing. 
+	Wait no.
+	Anthony turns the screen.
+	Anthony: The sched.
+	Nerd 1: Schedule. He means schedule.
+	Anthony: Your sched.
+	Taylor's schedule was listed.
+	11 am - Calc 1
+	12 pm - Calc 2
+	1 pm - Calc 3
+	2 pm - Calc 4
+	3 pm - Free period
+	4 pm - Free period
+	5 pm - English
+	6 pm - Free period
+	7 pm - Free period
+	8 pm - Calc 5
+	WHY DOES SHE HAVE SO MANY CALC CLASSES?
+	Gaby: Thank you..for this.
+	Anthony nods at her as if he was saying, 'Go find her' wink.
+	Anthony: Calc is calculator for short.
+	No. No it isn't. 
+	Gaby walks away.
+	The sorority girls said Gaby and Stephanie shared a Calculus clas together.
+	But which one...
+	Does Gaby need to wait for each one? 
+	Even the one at 8 pm?
+	She checked her phone. It was 11 am.
+	Waiting it is...
+ 	do DialogueVariables.nerdsClicksSinceUSBTalk == 1
+	do DiaryData.diaryData.getEntry(3).found= true
+	
+	
+elif DialogueVariables.nerdsClicksSinceScheduleTalk > 2 and DialogueVariables.nerdsClicked > 2:
+	Nerd 1: Array lists...
+	Nerd 2: Hating linked lists is typical for someone simply beginning Data Structures class...
+	Nerd 1: What a nerd...
+	do DialogueVariables.nerdsClicksSinceScheduleTalk +=1
+elif DialogueVariables.nerdsClicksSinceScheduleTalk > 1 or DialogueVariables.nerdsClicked > 1:
+	Nerd 2: DON'T SAY THAT ABOUT LINKED LISTS!
+	Nerd 1: ONLY YOU LIKE THOSE THINGS!
+	Nerd 2: ANTHONY LIKES THEM. Right Anthony?
+	Anthony: ...
+	Nerd 1: Why would you say that...Don't you remember?
+	Nerd 1: Lists killed his grandma.
+	Nerd 2: I'm so sorry...It was never my intention..
+	Anthony: My grandma once told me something.
+	Nerd 2: ?
+	Anthony: To always forgive your friends.
+	Nerd 2: Anthony...
+	Anthony: And that linked lists were better than array lists. 
+	Nerd 1: WHAT!
+	do DialogueVariables.nerdsClicksSinceScheduleTalk +=1
+#already discussed the USB, immediately after
+elif DialogueVariables.nerdsClicked > 0:
+	Nerd 1: Litcher 4 is planning to add Sir Googoo to their game?
+	Nerd 1: Blasphemy! I do not want pop juveniles to Larp my game.
+	Nerd 2: Ah! Cybergoth already had Keanu Leaves. What is so scary about Sir Googoo?
+	Nerd 1: Gah... I loathe when you're correct.
+	Anthony: Mm I want to play Cybergoth.
+	Nerd 2: During winter break Anthony... during winter break.
+	do DialogueVariables.nerdsClicksSinceScheduleTalk +=1
+#NOT the first time talking to them but you already know about the schedules
+elif DialogueVariables.nerdsClicked > 0 and DialogueVariables.talkedStephanie:
+	Gaby: Um hello? Do you know how to see someone's schedule?
+	Nerd 2: M'lady returns. Have thee asked about retrieving schedules?
+	Nerd 2: We may know a thing or two.
+	Anthony: Perchance
+	Nerd 1: ANTHONY! YOU CAN'T JUST SAY PERCHANCE!
+	Nerd 2: Apologies miss. As I was saying...
+	Nerd 2: Schedules could be analyzed.. given you could find where the professors store them.
+	Nerd 2: Should be a USB of sorts.
+	Gaby: It's just on a USB... everyone's schedules?
+	Gaby: That doesn't sound very secure. 
+	Nerd 1: Ah the security principle of open design!
+	Nerd 1: The USB may be public knowledge but that doesn't mean the access key is.
+	Nerd 2: Easy for us however.
+	Gaby: If I can get you the USB, could you like hack into it or something?
+	Nerd 1: M'lady it would be an honor.
+	do DialogueVariables.discussedUSBwNerds = true
+	do DialogueVariables.nerdsClicksSinceScheduleTalk = 1
+#first time talking to them but you already know about the schedules
+elif DialogueVariables.nerdsClicked == 0 and DialogueVariables.girliesClicked >0:
+	Nerd 1: And I'd love to take to take it from here.
+	Nerd 1: Gobot is a personal passion of mine. 
+	Nerd 2: Why not Unyty? VeryReal?
+	Nerd 1: AI slop? That gave me a chuckle.
+	Nerd 1: I would never demean myself by using that cesspool.
+	Anthony: Mmm chatbbt.
+	Gaby: Um hello? Do you know how to see someone's schedule?
+	Nerd 2: Greetings my lady. Have thee asked about retrieving schedules?
+	Nerd 2: We may know a thing or two.
+	Anthony: Perchance
+	Nerd 1: ANTHONY! YOU CAN'T JUST SAY PERCHANCE!
+	Nerd 2: Apologies miss. As I was saying...
+	Nerd 2: Schedules could be analyzed.. given you could find where the professors store them.
+	Nerd 2: Should be a USB of sorts.
+	Gaby: It's just on a USB... everyone's schedules?
+	Gaby: That doesn't sound very secure. 
+	Nerd 1: Ah the security principle of open design!
+	Nerd 1: The USB may be public knowledge but that doesn't mean the access key is.
+	Nerd 2: Easy for us however.
+	Gaby: If I can get you the USB, could you like hack into it or something?
+	Nerd 1: M'lady it would be an honor.
+	do DialogueVariables.discussedUSBwNerds = true
+	do DialogueVariables.nerdsClicksSinceScheduleTalk = 1
+else:
+	Nerd 1: And I'd love to take to take it from here.
+	Nerd 1: Gobot is a personal passion of mine. 
+	Nerd 2: Why not Unyty? VeryReal?
+	Nerd 1: AI slop? That gave me a chuckle.
+	Nerd 1: I would never demean myself by using that cesspool.
+	Anthony: Mmm chatbbt.
+	Gaby: Um hello?
+	Nerd 2: And hello to you too my good lady.
+	The Computer Science Department was in front of Gaby.
+	Terrifying. 
+	Gaby: Do you know where Taylor is?
+	Nerd 1: Pardon?
+	Nerd 1: I could indeed recommend a local tailor.
+	Nerd 1: You appear to be in use of one. 
+	Gaby: Like the person. Taylor.
+	Nerd 2: That normie? How could she possibly know us?
+	Gaby: She hasn't come back home.
+	Nerd 1: She must be out partying. Isn't she one of those party girls?
+	Gaby: So you DO know her?
+	Nerd 1: PHAH I know everyone.
+	Nerd 2: But she wouldn't know us. 
+	Nerd 1: Because we're too intellectual. Naturally.
+	Gaby: Uh huh. Are you sure you don't know anything?
+	Anthony: Mmm LeoAI
+	...This was going no where.
+do DialogueVariables.nerdsClicked += 1
+=> END

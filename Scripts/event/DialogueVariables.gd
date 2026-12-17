@@ -9,3 +9,23 @@ var whiteboardClicked = 0
 var corkboardClicked = 0
 var sierraClickedMonday = 0
 var lonerClicked = 0
+var girliesClicked = 0
+var wolvesClicked = 0
+
+#nerds
+var nerdsClicked = 0
+var nerdsClicksSinceScheduleTalk = 0
+var nerdsClicksSinceUSBTalk = 0
+
+
+#lab door
+var discussedUSBwNerds = false 
+var hasKeys = false
+var hasUSB = false
+var knowsLabLocked = false
+var labDoorClickedPostUSB = 0
+
+#janitor
+var janitorClicked = 0
+var janitorClickedSinceKeyTalk = 0
+var friendsWithJanitor = false

@@ -9,7 +9,11 @@ extends Node
 @export var photoTriggeredDialogue: String
 @export var objectType: String = "npc"
 @export var spriteFrames: SpriteFrames
-@export var staticSprite: Texture2D
+@export var staticSprite: Texture2D:
+	set(value):
+			staticSprite = value
+			if is_node_ready() and sprite2D:
+				sprite2D.texture = value
 
 
 @onready var animatedSprite2D: AnimatedSprite2D = $AnimatedSprite2D

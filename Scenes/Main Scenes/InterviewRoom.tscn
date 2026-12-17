@@ -18,6 +18,7 @@
 [ext_resource type="Resource" uid="uid://bl2kwfex33ad0" path="res://addons/dialogue_manager/dialogue/sierra.dialogue" id="15_ueuqg"]
 [ext_resource type="Script" uid="uid://dm6f7j05ewsl2" path="res://Scenes/Main Scenes/InterviewExit.gd" id="16_sumh0"]
 [ext_resource type="PackedScene" uid="uid://vj1togojdadw" path="res://Scenes/UI/hud.tscn" id="18_tflb1"]
+[ext_resource type="PackedScene" uid="uid://30fo3eubg4j5" path="res://Scenes/UI/UI.tscn" id="19_gpi0d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
 size = Vector2(276, 22)
@@ -271,3 +272,5 @@ theme_override_font_sizes/font_size = 32
 text = "Exit »"
 
 [node name="HUD" parent="." unique_id=1897352379 instance=ExtResource("18_tflb1")]
+
+[node name="UI" parent="." unique_id=1686307168 instance=ExtResource("19_gpi0d")]

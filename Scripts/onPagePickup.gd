@@ -5,7 +5,6 @@ var nearby = false
 #if gaby runs into paper
 @onready var page = get_parent()
 
-@export var diaryData: entries = preload("res://resources/entries.tres")
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	$Label.hide()
@@ -27,7 +26,7 @@ func _process(delta: float) -> void:
 		$Label.hide()
 		
 		#I'm passing in the page number stored as a meta value
-		var specificDiaryEntry : diaryEntry= diaryData.getEntry(page.get_meta("entryNum"))
+		var specificDiaryEntry : diaryEntry = DiaryData.diaryEntry.getEntry(page.get_meta("entryNum"))
 		specificDiaryEntry.found = true
 		page.visible = !visible
 		

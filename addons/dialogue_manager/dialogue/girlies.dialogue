@@ -1,0 +1,82 @@
+~ girlies
+if DialogueVariables.girliesClicked >5:
+	Sunhat: Ugh she's back.
+elif DialogueVariables.girliesClicked >4:
+	Cap: She's still staring..
+	Sunhat: Like girlll do we need to get a new hobby?
+	Cap: Well she has that camera..
+	Sunhat: Ew so photography?
+	Sunhat: Wait if she takes a photo, she needs to get my good side.
+	Cap: All your sides are good sides.
+	Sunhat: OMG you flirt! 
+	Sunhat: If only you were a guy, I'd so get with you.
+	Cap: Aha.. funny!
+elif DialogueVariables.girliesClicked >2:
+	Sunhat: Ugh why is she looking at us.
+	Cap: IDK...I'm kind of creeped out.
+elif DialogueVariables.girliesClicked >1:
+	Cap: Why do we even have classes..
+	Sunhat: I heard from someone, it was to "learn."
+	Sunhat: What is even left to learn anymore?
+	Cap: But like isn't that new girl taking like 5 Calculus classes?
+	Sunhat: EW how does that even work? 
+	Sunhat: Like I heard you need to take them one at a time or something..
+	Cap: IDEK GIRL. 
+	Cap: Maybe the knowledege soaks into their brain faster.
+	Sunhat: You may be onto something.
+	Cap: More like on something. 
+	Sunhat: Girl.. no way..
+	Sunhat: Like share with the class...
+	Cap: Oh so now we like class?
+elif DialogueVariables.girliesClicked >0:
+	Sunhat: I don't know...that nail color doesn't suit her.
+	Cap: OMG stop. That's kind of mean!
+	Sunhat: Oops but I like, speak the truth.
+	Cap: Hehe, don't let her catch you saying that.
+	Sunhat: Or what!
+	Sunhat: She'll send me that nail salon's address?
+	Sunhat: Urgh scary.
+else:
+	Cap: But like he's kind of mid though...
+	Sunhat: Girl, trust me he's wifey.
+	Cap: Whatever you say..but you could do better.
+	Sunhat: Like who?
+	Cap: Babe you're looking at her.
+	Sunhat: O.M.G STOP. You're so funny!
+	Cap: ..Yeah!
+	Gaby: ....Um
+	Sunhat: Oh...hey?
+	Gaby: Do you..know where Taylor is?
+	Surely the sorority girls know?
+	Sunhat: Taylor? Honey, yeah you need a tailor.
+	Gaby: Like. The person. She's in your sorority?
+	Cap: Ohh the new girl. 
+	Cap: Haven't seen her no.
+	Gaby: Are you..sure? I haven't seen her all weekend.
+	Sunhat: LOL that party animal must be at another party.
+	Gaby: Why are you...saying LOL out loud?
+	Sunhat: Huh?? Like what is your issue girl??
+	Cap: Yeah! LOL. LMAO. 
+	Gaby: Those are acryonms...never mind...
+	Gaby turns to go, then remembers the diary.
+	It said "Stephanie."
+	Gaby: Do you know a Stephanie?
+	Cap: Oh Steph! That's my sister from another mister!
+	Sunhat: Sorority head. What is it to you?
+	Gaby: How does she know Taylor?
+	Sunhat: Uhh other than inducting her? 
+	Sunhat: Well they're in the same calculus class.
+	That was a clue!
+	Gaby: Really?!
+	Sunhat: Ew why are you getting excited. All I said was calculus.
+	Gaby: Do you know what time?
+	Sunhat: Ugh no time is for nerds. 
+	Cap: Yeah...what are you like a nerd?
+	Sunhat: Good one babe.
+	Cap: Tehe.
+	Alright. A clue. 
+	Gaby had to find Taylor's schedule.
+	And maybe then try to catch Stephanie after their shared class.
+	But...where does she even start?
+do DialogueVariables.girliesClicked +=1
+=> END

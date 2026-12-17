@@ -1,0 +1,157 @@
+~ janitor
+if DialogueVariables.hasKeys and DialogueVariables.janitorClicked >3
+	Gaby: Thank you Mr Janitor.
+	Janitor: Ergh. Just Janitor. 
+	Janitor: Mr makes me sound old.
+	do DialogueVariables.janitorClickedSinceKeyTalk +=1
+elif DialogueVariables.hasKeys and DialogueVariables.janitorClickedSinceKeyTalk > 2
+	Gaby: Why don't you get another job?
+	Janitor: Why don't you get some other friends than the janitor?
+	Gaby: We're friends?
+	Janitor: I didn't say that.
+	Gaby: I think you did.
+	Janitor: You attach yourselves to people easily.
+	Janitor: Maybe that's why you care too much for this Ta-
+	Gaby: Tay-
+	Janitor: TAYLOR. TAYLOR. I was saying it right!
+	Gaby: Maybe I care too much. 
+	Gaby: But she's my roommate...I owe her.
+	Janitor: Stop. Stop. 
+	Janitor: Don't cry.
+	Gaby: I'm not crying.
+	Janitor: Wipe your bespectacled eyes. I won't look.
+	Gaby: I'm not crying.
+	Janitor: If I find anything...I'll tell you. 
+	Janitor: Geez. 
+	Gaby: I...greatly appreciate that. Sir.
+	Janitor: Sir?? How did you know my name?
+	Sir?: Who told you???!
+	Gaby: Um. No one. I was trying to be respectful.
+	Sir?: Well Gaby. Call me Janitor instead.
+	Janitor: I don't like that name.
+	Gaby: May I ask why?
+	Janitor: No...you don't have time.
+	Janitor: Go find this Taylor.
+	Gaby: Will do..Janitor.
+	do DialogueVariables.friendsWithJanitor = true	
+	do DialogueVariables.janitorClickedSinceKeyTalk +=1
+elif DialogueVariables.hasKeys and DialogueVariables.janitorClickedSinceKeyTalk > 1
+	Janitor: You return.
+	Janitor: What is it this time?
+	Gaby: Do you know a Stephanie?
+	Janitor: Look. I don't know any students in this school.
+	Gaby: You know me.
+	Janitor: What's your name?
+	Gaby: Gaby.
+	Janitor: Ok sure then I know you.
+	Janitor: But I don't know a Stephanie, or a Tailor.
+	Gaby: Taylor.
+	Janitor: How do you know which spelling I'm verbally saying?
+	Gaby: I know.
+	Janitor: Well I don't know these people.
+	Janitor: I just want another job.
+	do DialogueVariables.janitorClickedSinceKeyTalk +=1
+elif DialogueVariables.hasKeys and DialogueVariables.janitorClickedSinceKeyTalk > 0
+	Janitor: What do you want?
+	Janitor: Go on with your mission and leave me alone.
+	Gaby: Do you know a Taylor?
+	Janitor: Like a tai-
+	Gaby: NO NOT A TAILOR. 
+	Gaby: A TAYLOR. T. A. Y. L. O. R
+	Janitor: Jesus lady.
+	Janitor: Why are you yelling at your janitoral staff?
+	Janitor: I don't know a T.A.Y.L.O.R?
+	Gaby: I'm sorry... long day.
+	Janitor: Don't forget who cleans your messes..
+	Gaby: You're right. Please forgive me.
+	Janitor: Eh sure.
+	do DialogueVariables.janitorClickedSinceKeyTalk +=1
+elif DialogueVariables.knowsLabLocked and DialogueVariables.discussedUSBwNerds and DialogueVariables.janitorClicked > 0
+	Janitor: Don't mind me. Just doing janitoral th-
+	Gaby: Can you unlock the computer lab?
+	Janitor: I was speaking.
+	Gaby: You were just doing janitoral duties.
+	Janitor: How did you know that?
+	Gaby: It doesn't matter, can you please just unlock the door?
+	Janitor: I'm busy doing janitoral things.
+	Gaby: Can you do them... to that door?
+	Janitor: Unlocking doors isn't janitoral.
+	Gaby: Then why do you have a key?
+	Janitor: Who said I have any keys?
+	Gaby: My eyes. I see them. On your hip.
+	Janitor: Phaw. You have glasses. You can't trust those eyes.
+	Rude.
+	- Please. I need to find my friend.
+		=> pleaseSir
+	- What if you clean the computer lab?
+	    => clean
+elif DialogueVariables.knowsLabLocked and DialogueVariables.discussedUSBwNerds
+	Janitor: Don't mind me. Just doing janitoral th-
+	Gaby: Can you unlock the computer lab?
+	Janitor: I was speaking.
+	Gaby: What were you going to say?
+	Janitor: Don't mind me. Just doing janitoral things.
+	Gaby: Ok... but can you unlock the door?
+	Janitor: I'm busy doing janitoral things.
+	Gaby: Can you do them... to that door?
+	Janitor: Unlocking doors isn't janitoral.
+	Gaby: Then why do you have a key?
+	Janitor: Who said I have any keys?
+	Gaby: My eyes. I see them. On your hip.
+	Janitor: Phaw. You have glasses. You can't trust those eyes.
+	Rude.
+	- Please. I need to find my friend.
+		=> pleaseSir
+	- What if you clean the computer lab?
+		=> clean
+else:
+	Janitor: Don't mind me. Just doing janitoral things.
+	Gaby: What if I needed to use the bathroom.
+	Janitor: Then find one of the many other bathrooms in this academy.
+	Gaby: But what if I really needed to go?
+	Janitor: Then you would've started running.
+do DialogueVariables.janitorClicked += 1
+=> END
+	
+~ pleaseSir
+Janitor: Well why are they locked in the computer lab?
+Gaby: She isn't, but I need to find her schedule.
+Janitor: Why would it be in the computer lab?
+Janitor: Are you attempting nefarious deeds?
+Janitor: Such as stealing USBs or log ins?
+- No
+	Janitor: Ugh. You're so boring.
+	Gaby: I'm sorry...do you want me to?
+	Janitor: It will be a heck lot more interesting than cleaning these toilets.
+	Gaby: Well then I'm going to be very nefarious, so please.
+	Janitor: Aha! That was a trick. I'm reporting you to the school.
+	Gaby: Wait...I'm joking.
+	Janitor: Aha! Another trick.
+	Janitor: Just take the damn keys.
+	Janitor: You think I get paid enough to care?
+- Yes
+	Janitor: Oh then sure take them.
+	Gaby: Wait but I said yes. 
+	Janitor: And I said take my keys.
+	Gaby: Should I be concerned with the security in this school?
+	Janitor: I don't give a darn about this school.
+	Gaby: Oh.. ok?
+	Janitor: Go on, take the keys.
+do DialogueVariables.hasKeys = true
+do DialogueVariables.janitorClicked += 1
+do DialogueVariables.janitorClickedSinceKeyTalk = 1
+=> END
+	
+~ clean
+Janitor: Ah I see. 
+Janitor: In order to convince me, you offer janitorial duties... in the computer lab.
+Gaby: Yes...your duty doesn't just exist for the bathroom.
+Gaby: There is so much to clean in this school.
+Janitor: Ugh. Just take the keys.
+Janitor: I don't actually care about no janitorial duty. 
+Janitor: Clean it yourself.
+Gaby: Thanks...
+do DialogueVariables.hasKeys = true
+do DialogueVariables.janitorClicked += 1
+do DialogueVariables.janitorClickedSinceKeyTalk = 1
+=> END

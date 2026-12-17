@@ -19,6 +19,12 @@ var nerdsClicksSinceUSBTalk = 0
 
 
 var talkedStephanie = false
-var discussedUSBwNerds = false
+var discussedUSBwNerds = true #CHANGE TO FALSE
 var hasKeys = false
 var hasUSB = false
+var knowsLabLocked = false
+
+#janitor
+var janitorClicked = 0
+var janitorClickedSinceKeyTalk = 0
+var friendsWithJanitor = false

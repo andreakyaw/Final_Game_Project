@@ -1,0 +1,17 @@
+~ lab
+if DialogueVariables.discussedUSBwNerds and not DialogueVariables.hasKeys:
+	Well a computer lab...
+	Hold on. 
+	Computers.
+	Computers are technology.
+	A USB is technology.
+	The schedule USB... could it be in here?
+	But it's locked.
+	
+	do DialogueVariables.knowsLabLocked = true
+else:
+	The computer lab.
+	What's it to Gaby?
+	Oh and it's locked.
+	Oh joy.
+=> END

@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://cykbfv5t4qvn3"]
+
+[ext_resource type="Texture2D" uid="uid://5qihylltw7fo" path="res://Assets/Areas/academic building hallway/HALLWAY/hallway no filter.png" id="1_cmtxx"]
+[ext_resource type="Script" uid="uid://dw6poht6s023s" path="res://Scenes/Main Scenes/school_building.gd" id="1_uodj2"]
+[ext_resource type="PackedScene" uid="uid://bvo2n7s2pi8fq" path="res://Scenes/People/NPC.tscn" id="2_kqtup"]
+[ext_resource type="Texture2D" uid="uid://b54vxdov1bli6" path="res://Sprites/NPCs/janitor/janitor WITHOUT key blue filter.png" id="2_w32j8"]
+[ext_resource type="Texture2D" uid="uid://b72dqn21f5mmr" path="res://Sprites/NPCs/janitor/janitor with key blue filter.png" id="3_amjeu"]
+[ext_resource type="PackedScene" uid="uid://dqq8q0p3rrg6y" path="res://Scenes/Objects/interact.tscn" id="4_amjeu"]
+[ext_resource type="PackedScene" uid="uid://30fo3eubg4j5" path="res://Scenes/UI/UI.tscn" id="4_fb21h"]
+[ext_resource type="Resource" uid="uid://pe51hy5167jj" path="res://addons/dialogue_manager/dialogue/computerLab.dialogue" id="5_fb21h"]
+[ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/People/Gaby.tscn" id="5_uodj2"]
+[ext_resource type="Resource" uid="uid://b1agssg1bckyq" path="res://addons/dialogue_manager/dialogue/janitor.dialogue" id="6_mbhla"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ohcxv"]
+size = Vector2(194.18808, 10.74688)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7xtar"]
+size = Vector2(9.253151, 89.91586)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_55xxg"]
+size = Vector2(12.842213, 88.422104)
+
+[node name="SchoolBuilding" type="Node2D" unique_id=660162613]
+script = ExtResource("1_uodj2")
+janitorNoKeys = ExtResource("2_w32j8")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1668202774]
+position = Vector2(-33.999992, 52)
+scale = Vector2(1.3389081, 1.3389081)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=356985158]
+position = Vector2(25.393826, 4.62656)
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_ohcxv")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=818463834]
+position = Vector2(123.23475, -34.356354)
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_7xtar")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1741397459]
+position = Vector2(-69.15881, -34.356354)
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_55xxg")
+
+[node name="HallwayNoFilter" type="Sprite2D" parent="." unique_id=1607888825]
+position = Vector2(3.0000002, -2.0000005)
+scale = Vector2(0.097, 0.097)
+texture = ExtResource("1_cmtxx")
+
+[node name="Janitor" parent="." unique_id=2110611397 instance=ExtResource("2_kqtup")]
+position = Vector2(66, 26)
+photographabl = true
+id = "Janitor"
+headline = "Local janitor helps out"
+photoTriggeredDialogue = "Watch where you're waving that thing"
+staticSprite = ExtResource("3_amjeu")
+
+[node name="Interact" parent="Janitor" unique_id=1450053687 instance=ExtResource("4_amjeu")]
+dialogue_resource = ExtResource("6_mbhla")
+dialogue_title = "janitor"
+
+[node name="CollisionShape2D" parent="Janitor/Interact" index="0" unique_id=2005489548]
+position = Vector2(-0.9008999, -18.918919)
+scale = Vector2(2.6936927, 2.189189)
+
+[node name="Label" parent="Janitor/Interact" index="1" unique_id=850678688]
+offset_left = -11.71171
+offset_top = -33.333332
+offset_right = 148.28828
+offset_bottom = 11.666668
+theme_override_font_sizes/font_size = 32
+text = "[E] Talk"
+
+[node name="UI" parent="." unique_id=1686307168 instance=ExtResource("4_fb21h")]
+
+[node name="Interact" parent="." unique_id=1956271945 instance=ExtResource("4_amjeu")]
+position = Vector2(66, 26)
+scale = Vector2(1.11, 1.11)
+dialogue_resource = ExtResource("5_fb21h")
+dialogue_title = "lab"
+photographabl = true
+id = "Computer Lab"
+headline = "Now that's a door."
+photoTriggeredDialogue = "A picture of a door!"
+
+[node name="CollisionShape2D" parent="Interact" index="0" unique_id=2005489548]
+position = Vector2(-108.10811, -21.621616)
+scale = Vector2(1.1527513, 2.8939853)
+
+[node name="Label" parent="Interact" index="1" unique_id=850678688]
+offset_left = -120.72072
+offset_top = -33.333332
+offset_right = 39.27928
+offset_bottom = 11.666668
+theme_override_font_sizes/font_size = 32
+
+[node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("5_uodj2")]
+position = Vector2(-121.99999, 50.999996)
+
+[node name="Camera2D" parent="Gaby" index="4" unique_id=1940246728]
+limit_left = -118
+limit_top = -54
+limit_right = 125
+limit_bottom = 80
+
+[editable path="Janitor"]
+[editable path="Janitor/Interact"]
+[editable path="Interact"]
+[editable path="Gaby"]

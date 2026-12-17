@@ -17,10 +17,8 @@
 [ext_resource type="Script" uid="uid://dc3y141jf6ott" path="res://Scenes/diary.gd" id="12_26dq5"]
 [ext_resource type="Texture2D" uid="uid://cogdlbs1eq4h2" path="res://Assets/Areas/GABY'S DORM/diary textures/diary_normal.png" id="12_hapu8"]
 [ext_resource type="Resource" uid="uid://bavato7h3kccp" path="res://addons/dialogue_manager/dialogue/Diary.dialogue" id="13_t0yhn"]
-[ext_resource type="Script" uid="uid://bk7gsbpo0p5mp" path="res://Scripts/DormExit.gd" id="18_5jr2o"]
-[ext_resource type="PackedScene" uid="uid://bk8b56xjm514o" path="res://Scenes/Main Scenes/InterviewRoom.tscn" id="19_7vjnh"]
+[ext_resource type="Script" uid="uid://bgv16rn2ju3uw" path="res://Scenes/seconddormexit.gd" id="19_5jr2o"]
 [ext_resource type="PackedScene" uid="uid://vj1togojdadw" path="res://Scenes/UI/hud.tscn" id="20_7vjnh"]
-[ext_resource type="PackedScene" uid="uid://bqrwwimy8ax3c" path="res://Scenes/Main Scenes/Courtyard.tscn" id="21_n0gsl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7covl"]
 texture = ExtResource("1_qsdfj")
@@ -253,9 +251,7 @@ text = "[E] Read Diary"
 visible = false
 
 [node name="DormExit" type="Area2D" parent="." unique_id=496559832]
-script = ExtResource("18_5jr2o")
-InterviewRoom = ExtResource("19_7vjnh")
-courtyard = ExtResource("21_n0gsl")
+script = ExtResource("19_5jr2o")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DormExit" unique_id=1963622997]
 position = Vector2(169, -78)

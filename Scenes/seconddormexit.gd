@@ -1,7 +1,7 @@
 extends Area2D
 
 var nearby = false
-
+@export var Courtyard: PackedScene
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Label.hide()
@@ -11,9 +11,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if nearby and Input.is_action_just_pressed("inspect"):
-		get_tree().change_scene_to_file(
-			"res://Scenes/Main Scenes/Courtyard.tscn"
-		)
+		get_tree().change_scene_to_packed(Courtyard)
 
 
 func _on_body_entered(body):

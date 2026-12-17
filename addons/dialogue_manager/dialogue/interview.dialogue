@@ -25,5 +25,7 @@ Gaby: Sorry!
 Gaby: Thanks!
 That was enough socializing for Gaby.
 
-do TimeManager.diaryFound = true
+do DialogueVariables.morning = false
+do TimeManager.canReadDiary = true
+do DialogueVariables.interviewed = true
 => END

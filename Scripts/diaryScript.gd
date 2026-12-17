@@ -60,17 +60,23 @@ func entryToText():
 	#to find the right page since left is even, right is odd
 	var rightIndex: int = currentPage + 1
 	
-	var leftPageinfo = diaryData.getEntry(currentPage)
-	var rightPageinfo = diaryData.getEntry(rightIndex)
+	var leftPageinfo = null
+	var rightPageinfo = null
+
+	if currentPage < totalEntries:
+		leftPageinfo = diaryData.getEntry(currentPage)
+
+	if rightIndex < totalEntries:
+		rightPageinfo = diaryData.getEntry(rightIndex)
 	
-	if leftPageinfo.found and currentPage < totalEntries and leftPageinfo != null:
+	if leftPageinfo != null and leftPageinfo.found:
 		leftPage.text = leftPageinfo.getText()
 	else:
 		leftPage.text = "Hasn't been discovered"
 		
 	
 	
-	if rightPageinfo.found and rightIndex < totalEntries and rightPageinfo != null:
+	if rightPageinfo != null and rightIndex < totalEntries and rightPageinfo.found:
 		rightPage.text = rightPageinfo.getText()
 	else:
 		rightPage.text = "Hasn't been discovered"

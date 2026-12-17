@@ -12,6 +12,8 @@ var lonerClicked = 0
 var girliesClicked = 0
 var wolvesClicked = 0
 var RAClicked = 0
+var interviewed = false
+var morning = false
 
 #nerds
 var nerdsClicked = 0

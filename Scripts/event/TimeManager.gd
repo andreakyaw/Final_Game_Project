@@ -7,6 +7,7 @@ var maxDays = 7
 var currentDay = 0
 var objectiveMet = true
 var diaryFound = false
+var canReadDiary = false
 
 
 #default newsArticle

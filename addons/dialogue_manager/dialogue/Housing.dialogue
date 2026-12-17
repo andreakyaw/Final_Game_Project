@@ -22,4 +22,5 @@ Gaby: None of this makes sense...
 
 Gaby: I guess I'm not getting much homework done this week.
 Gaby: I need to start investigating.
+do DialogueVariables.morning = true
 => END

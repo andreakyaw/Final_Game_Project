@@ -12,18 +12,24 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if nearby and Input.is_action_just_pressed("inspect"):
+	if nearby and Input.is_action_just_pressed("inspect") and !TimeManager.currentDay == 0:
+		if (!DialogueVariables.morning and DialogueVariables.interviewed and !TimeManager.diaryFound):
+			return
 		if SceneChange.scene == 0:
 			get_tree().change_scene_to_packed(InterviewRoom)
 		elif SceneChange.scene == 1:
 			get_tree().change_scene_to_packed(Courtyard)
 
 func _on_body_entered(body):
-	if body.name == "Gaby":
+	if body.name == "Gaby" and !TimeManager.currentDay == 0:
+		if (!DialogueVariables.morning and DialogueVariables.interviewed and !TimeManager.diaryFound):
+			return
 		nearby = true
 		$Label.show()
 
 func _on_body_exited(body):
-	if body.name == "Gaby":
+	if body.name == "Gaby" and !TimeManager.currentDay == 0:
+		if (!DialogueVariables.morning and DialogueVariables.interviewed and !TimeManager.diaryFound):
+			return
 		nearby = false
 		$Label.hide()

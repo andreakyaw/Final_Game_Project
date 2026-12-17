@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://cogdlbs1eq4h2" path="res://Assets/Areas/GABY'S DORM/diary textures/diary_normal.png" id="12_hapu8"]
 [ext_resource type="Resource" uid="uid://bavato7h3kccp" path="res://addons/dialogue_manager/dialogue/Diary.dialogue" id="13_t0yhn"]
 [ext_resource type="PackedScene" uid="uid://30fo3eubg4j5" path="res://Scenes/UI/UI.tscn" id="18_5agyg"]
+[ext_resource type="PackedScene" uid="uid://vj1togojdadw" path="res://Scenes/UI/hud.tscn" id="18_7dkjt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n5qnc"]
 texture = ExtResource("1_qsdfj")
@@ -146,6 +147,8 @@ text = "[M] sleep"
 [node name="DoorKnock" type="AudioStreamPlayer2D" parent="Bed/Sleep" unique_id=1454209412]
 stream = ExtResource("7_6weef")
 
+[node name="HUD" parent="Bed/Sleep" unique_id=1897352379 instance=ExtResource("18_7dkjt")]
+
 [node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("2_7covl")]
 position = Vector2(77, -34)
 scale = Vector2(1.5, 1.5)
@@ -174,17 +177,6 @@ theme_override_constants/paragraph_spacing = 0
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 16
 text = "[E] Inspect"
-
-[node name="Start" type="CanvasLayer" parent="." unique_id=105799510]
-
-[node name="ColorRect" type="ColorRect" parent="Start" unique_id=1419258744]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-metadata/_edit_use_anchors_ = true
 
 [node name="BackgroundNoFilter" type="Sprite2D" parent="." unique_id=249563196]
 z_index = -1
@@ -228,5 +220,19 @@ scale = Vector2(0.2, 0.2)
 text = "[E] Read Diary"
 
 [node name="UI" parent="." unique_id=1686307168 instance=ExtResource("18_5agyg")]
+
+[node name="HUD" parent="." unique_id=851267317 instance=ExtResource("18_7dkjt")]
+
+[node name="Start" type="CanvasLayer" parent="." unique_id=105799510]
+
+[node name="ColorRect" type="ColorRect" parent="Start" unique_id=1419258744]
+z_index = 10
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
 [editable path="Bed"]

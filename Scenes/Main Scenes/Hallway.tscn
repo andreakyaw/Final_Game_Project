@@ -16,6 +16,7 @@
 [ext_resource type="Resource" uid="uid://bcrut4jxdj1er" path="res://addons/dialogue_manager/dialogue/RA.dialogue" id="13_ohayn"]
 [ext_resource type="Script" uid="uid://dmwohjmav8hqe" path="res://Scenes/Main Scenes/hallwayToDorm.gd" id="15_jtg1x"]
 [ext_resource type="Script" uid="uid://cshgq5cdcb5ol" path="res://Scenes/Main Scenes/hallwayToCourt.gd" id="16_jpb4e"]
+[ext_resource type="PackedScene" uid="uid://vj1togojdadw" path="res://Scenes/UI/hud.tscn" id="17_jpb4e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
 size = Vector2(194.18808, 10.74688)
@@ -221,6 +222,8 @@ position = Vector2(-37, 40)
 
 [node name="courtyard spawn" type="Marker2D" parent="." unique_id=1976120411]
 position = Vector2(79, 40)
+
+[node name="HUD" parent="." unique_id=1897352379 instance=ExtResource("17_jpb4e")]
 
 [editable path="Steph/Interact"]
 [editable path="RA/Interact"]

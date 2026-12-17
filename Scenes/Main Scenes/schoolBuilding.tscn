@@ -12,6 +12,7 @@
 [ext_resource type="Resource" uid="uid://cumpl86h74g6t" path="res://addons/dialogue_manager/dialogue/janitor.dialogue" id="6_mbhla"]
 [ext_resource type="Texture2D" uid="uid://c8mnai7bu8wg8" path="res://Assets/Areas/academic building hallway/USB AND KEYS/USB stick.png" id="10_ho725"]
 [ext_resource type="Script" uid="uid://blvsstev71h6o" path="res://Scenes/Main Scenes/toCourtfromBuilding.gd" id="12_pmvqn"]
+[ext_resource type="PackedScene" uid="uid://vj1togojdadw" path="res://Scenes/UI/hud.tscn" id="13_5i5sm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ohcxv"]
 size = Vector2(194.18808, 10.74688)
@@ -149,6 +150,8 @@ theme_override_colors/font_outline_color = Color(0.20784314, 0.19215687, 0.17647
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 32
 text = "<< Leave"
+
+[node name="HUD" parent="toCourtyard" unique_id=1897352379 instance=ExtResource("13_5i5sm")]
 
 [editable path="Janitor"]
 [editable path="Janitor/Interact"]

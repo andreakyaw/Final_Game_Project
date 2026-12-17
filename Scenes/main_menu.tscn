@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://ba01canfsimqg"]
 
-[ext_resource type="Texture2D" uid="uid://h545edfy3ca5" path="res://Assets/Areas/COURTYARD/courtyard_no_filter_marked_with_shadow.png" id="1_28flt"]
 [ext_resource type="Script" uid="uid://bhwyugul7jj2q" path="res://Scenes/main_menu.gd" id="1_48xlc"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_28flt"]
+load_path = "res://.godot/imported/courtyard_no_filter_marked_with_shadow.png-4c0c0cbc430cafba8b40d3b244dec296.ctex"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ce3w2"]
 bg_color = Color(0.95686275, 0.8784314, 0.73333335, 1)
@@ -35,7 +37,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("1_28flt")
+texture = SubResource("CompressedTexture2D_28flt")
 expand_mode = 1
 stretch_mode = 6
 

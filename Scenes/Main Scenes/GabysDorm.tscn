@@ -155,8 +155,6 @@ text = "[M] sleep"
 [node name="DoorKnock" type="AudioStreamPlayer2D" parent="Bed/Sleep" unique_id=1454209412]
 stream = ExtResource("7_6weef")
 
-[node name="HUD" parent="Bed/Sleep" unique_id=1897352379 instance=ExtResource("18_7dkjt")]
-
 [node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("2_7covl")]
 position = Vector2(77, -34)
 scale = Vector2(1.5, 1.5)
@@ -275,3 +273,5 @@ theme_override_font_sizes/font_size = 32
 text = "Exit »"
 
 [editable path="Bed"]
+[editable path="Gaby"]
+[editable path="UI"]

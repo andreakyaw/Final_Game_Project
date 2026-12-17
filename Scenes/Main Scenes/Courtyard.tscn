@@ -22,6 +22,7 @@
 [ext_resource type="Resource" uid="uid://scgp8teoiddc" path="res://addons/dialogue_manager/dialogue/girlies.dialogue" id="18_7nb3u"]
 [ext_resource type="Script" uid="uid://b028asbedkr82" path="res://Scenes/Main Scenes/DormExitFromCourtyard.gd" id="21_tuh65"]
 [ext_resource type="Script" uid="uid://1fnhc01d7xgi" path="res://Scenes/Main Scenes/academicExit.gd" id="22_7j503"]
+[ext_resource type="PackedScene" uid="uid://vj1togojdadw" path="res://Scenes/UI/hud.tscn" id="23_tuh65"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x8xq5"]
 size = Vector2(435, 22)
@@ -326,5 +327,7 @@ position = Vector2(394, -38)
 
 [node name="dorm spawn" type="Marker2D" parent="." unique_id=1638113607]
 position = Vector2(23, -39)
+
+[node name="HUD" parent="." unique_id=1897352379 instance=ExtResource("23_tuh65")]
 
 [editable path="Gaby"]

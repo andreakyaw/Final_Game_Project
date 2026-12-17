@@ -159,3 +159,5 @@ func displayPhotoUI(croppedImg,cameraDeets):
 	
 	#display the photo in a mini pop UI to confirm if you want to save it
 	
+func canUseCamera() -> bool:
+	return !uiInWay() and !disableCameraManually

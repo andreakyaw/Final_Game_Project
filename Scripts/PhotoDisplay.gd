@@ -125,3 +125,8 @@ func uiInWay() -> bool:
 			return true
 
 	return dialogueActive
+
+func _on_album_pressed():
+	if uiInWay():
+		return
+	visible = !visible

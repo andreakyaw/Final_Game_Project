@@ -93,5 +93,6 @@ Stephanie: Ok we're done. No more questions.
 Stephanie: See you tomorrow.
 She enters her room and slams her door
 do DialogueVariables.talkedToSteph = true
+do TimeManager.objectiveMet = true
 do DiaryData.diaryData.getEntry(4).found= true
 => END

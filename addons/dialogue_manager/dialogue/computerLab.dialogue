@@ -1,6 +1,6 @@
 ~ lab
 if DialogueVariables.labDoorClickedPostUSB>0:
-	What more do you want from this door.
+	What more do you want from this door?
 elif DialogueVariables.hasKeys:
 	Ok it's time..
 	do DialogueVariables.hasUSB = true

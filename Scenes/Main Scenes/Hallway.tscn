@@ -10,10 +10,12 @@
 [ext_resource type="PackedScene" uid="uid://bvo2n7s2pi8fq" path="res://Scenes/People/NPC.tscn" id="7_fv605"]
 [ext_resource type="Texture2D" uid="uid://mhsrfur2748f" path="res://Sprites/NPCs/Stephanie/stephanie blue filter.png" id="8_3cgak"]
 [ext_resource type="PackedScene" uid="uid://dqq8q0p3rrg6y" path="res://Scenes/Objects/interact.tscn" id="9_3cgak"]
-[ext_resource type="Resource" uid="uid://ch5g3fcw82k6x" path="res://addons/dialogue_manager/dialogue/stephanie.dialogue" id="10_6mt1r"]
+[ext_resource type="Resource" uid="uid://djtew8t47exnj" path="res://addons/dialogue_manager/dialogue/stephanie.dialogue" id="10_6mt1r"]
 [ext_resource type="PackedScene" uid="uid://30fo3eubg4j5" path="res://Scenes/UI/UI.tscn" id="11_x3olg"]
 [ext_resource type="Texture2D" uid="uid://bjqso2r2o4y3d" path="res://Sprites/NPCs/RA/RA blue filter.png" id="12_84h2w"]
-[ext_resource type="Resource" uid="uid://bt6btwxy51n1s" path="res://addons/dialogue_manager/dialogue/RA.dialogue" id="13_ohayn"]
+[ext_resource type="Resource" uid="uid://bcrut4jxdj1er" path="res://addons/dialogue_manager/dialogue/RA.dialogue" id="13_ohayn"]
+[ext_resource type="Script" uid="uid://dmwohjmav8hqe" path="res://Scenes/Main Scenes/hallwayToDorm.gd" id="15_jtg1x"]
+[ext_resource type="Script" uid="uid://cshgq5cdcb5ol" path="res://Scenes/Main Scenes/hallwayToCourt.gd" id="16_jpb4e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
 size = Vector2(194.18808, 10.74688)
@@ -27,8 +29,10 @@ size = Vector2(9.25312, 88.422104)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ketxm"]
 size = Vector2(33, 63.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtg1x"]
+size = Vector2(31, 77)
+
 [node name="Hallway" type="Node2D" unique_id=440420743]
-position = Vector2(59, -88)
 script = ExtResource("1_t1lyh")
 
 [node name="HallwayNormal" type="Sprite2D" parent="." unique_id=790226657]
@@ -162,7 +166,62 @@ theme_override_font_sizes/font_size = 32
 text = "[E] Talk"
 
 [node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("2_sbttv")]
-position = Vector2(-24, 51.999992)
+position = Vector2(-66, 53.999996)
+
+[node name="Camera2D" parent="Gaby" index="4" unique_id=1940246728]
+limit_left = -121
+limit_top = -32
+limit_right = 130
+limit_bottom = 49
+
+[node name="door" type="Area2D" parent="." unique_id=13765911]
+position = Vector2(-205, 78)
+script = ExtResource("15_jtg1x")
+
+[node name="Label" type="Label" parent="door" unique_id=856643907]
+offset_left = 152.0
+offset_top = -94.0
+offset_right = 297.0
+offset_bottom = -49.0
+scale = Vector2(0.35, 0.35)
+offset_transform_scale = Vector2(0.1, 0.1)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1764706, 0.16078432, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "[F] Enter "
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="door" unique_id=1011608213]
+position = Vector2(168.5, -74)
+shape = SubResource("RectangleShape2D_jtg1x")
+
+[node name="Courtyard" type="Area2D" parent="." unique_id=1656508931]
+position = Vector2(-41, 87)
+script = ExtResource("16_jpb4e")
+
+[node name="Label" type="Label" parent="Courtyard" unique_id=5351709]
+offset_left = 145.0
+offset_top = -94.0
+offset_right = 290.0
+offset_bottom = -49.0
+scale = Vector2(0.35, 0.35)
+offset_transform_scale = Vector2(0.1, 0.1)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1764706, 0.16078432, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "[F] Exit"
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard" unique_id=1355267825]
+position = Vector2(168.5, -74)
+shape = SubResource("RectangleShape2D_jtg1x")
+
+[node name="room spawn" type="Marker2D" parent="." unique_id=1237179107]
+position = Vector2(-37, 40)
+
+[node name="courtyard spawn" type="Marker2D" parent="." unique_id=1976120411]
+position = Vector2(79, 40)
 
 [editable path="Steph/Interact"]
 [editable path="RA/Interact"]
+[editable path="Gaby"]

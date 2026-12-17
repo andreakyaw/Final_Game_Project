@@ -1,9 +1,9 @@
 ~ nerds
 
-if DialogueVariables.nerdsClicksSinceUSBTalk > 1:
+if DialogueVariables.nerdsClicksSinceUSBTalk > 0:
 	Nerd 1: Let us discuss the political state of the world.
-	Nerd 2: Oh boy.
-elif DialogueVariables.hasUSB:
+	Nerd 2: Not again...
+elif DialogueVariables.hasUSB and !DialogueVariables.hasSchedule:
 	Gaby: I brought the USB.
 	Anthony: URETHRA!
 	Nerd 2: Anthony...the phrase is "Eureka."
@@ -48,42 +48,11 @@ elif DialogueVariables.hasUSB:
 	If Gaby just waits by her door, she has to appear.
 	Not creepily.
 	Just..observing her surroundings.
- 	do DialogueVariables.nerdsClicksSinceUSBTalk == 1
+	do DialogueVariables.nerdsClicksSinceUSBTalk = 1
 	do DialogueVariables.hasSchedule = true
 	do DiaryData.diaryData.getEntry(3).found= true
 	
-	
-elif DialogueVariables.nerdsClicksSinceScheduleTalk > 2 and DialogueVariables.nerdsClicked > 2:
-	Nerd 1: Array lists...
-	Nerd 2: Hating linked lists is typical for someone simply beginning Data Structures class...
-	Nerd 1: What a nerd...
-	do DialogueVariables.nerdsClicksSinceScheduleTalk +=1
-elif DialogueVariables.nerdsClicksSinceScheduleTalk > 1 or DialogueVariables.nerdsClicked > 1:
-	Nerd 2: DON'T SAY THAT ABOUT LINKED LISTS!
-	Nerd 1: ONLY YOU LIKE THOSE THINGS!
-	Nerd 2: ANTHONY LIKES THEM. Right Anthony?
-	Anthony: ...
-	Nerd 1: Why would you say that...Don't you remember?
-	Nerd 1: Lists killed his grandma.
-	Nerd 2: I'm so sorry...It was never my intention..
-	Anthony: My grandma once told me something.
-	Nerd 2: ?
-	Anthony: To always forgive your friends.
-	Nerd 2: Anthony...
-	Anthony: And that linked lists were better than array lists. 
-	Nerd 1: WHAT!
-	do DialogueVariables.nerdsClicksSinceScheduleTalk +=1
-#already discussed the USB, immediately after
-elif DialogueVariables.nerdsClicked > 0:
-	Nerd 1: Litcher 4 is planning to add Sir Googoo to their game?
-	Nerd 1: Blasphemy! I do not want pop juveniles to Larp my game.
-	Nerd 2: Ah! Cybergoth already had Keanu Leaves. What is so scary about Sir Googoo?
-	Nerd 1: Gah... I loathe when you're correct.
-	Anthony: Mm I want to play Cybergoth.
-	Nerd 2: During winter break Anthony... during winter break.
-	do DialogueVariables.nerdsClicksSinceScheduleTalk +=1
-#NOT the first time talking to them but you already know about the schedules
-elif DialogueVariables.nerdsClicked > 0 and DialogueVariables.talkedStephanie:
+elif DialogueVariables.nerdsClicked > 0 and DialogueVariables.girliesClicked>0 and not DialogueVariables.discussedUSBwNerds:
 	Gaby: Um hello? Do you know how to see someone's schedule?
 	Nerd 2: M'lady returns. Have thee asked about retrieving schedules?
 	Nerd 2: We may know a thing or two.
@@ -102,7 +71,7 @@ elif DialogueVariables.nerdsClicked > 0 and DialogueVariables.talkedStephanie:
 	do DialogueVariables.discussedUSBwNerds = true
 	do DialogueVariables.nerdsClicksSinceScheduleTalk = 1
 #first time talking to them but you already know about the schedules
-elif DialogueVariables.nerdsClicked == 0 and DialogueVariables.girliesClicked >0:
+elif DialogueVariables.nerdsClicked == 0 and DialogueVariables.girliesClicked >0 and not DialogueVariables.discussedUSBwNerds:
 	Nerd 1: And I'd love to take to take it from here.
 	Nerd 1: Gobot is a personal passion of mine. 
 	Nerd 2: Why not Unyty? VeryReal?
@@ -126,7 +95,37 @@ elif DialogueVariables.nerdsClicked == 0 and DialogueVariables.girliesClicked >0
 	Nerd 1: M'lady it would be an honor.
 	do DialogueVariables.discussedUSBwNerds = true
 	do DialogueVariables.nerdsClicksSinceScheduleTalk = 1
-else:
+elif DialogueVariables.nerdsClicksSinceScheduleTalk > 2:
+	Nerd 1: Array lists...
+	Nerd 2: Hating linked lists is typical for someone simply beginning Data Structures class...
+	Nerd 1: What a nerd...
+	do DialogueVariables.nerdsClicksSinceScheduleTalk +=1
+elif DialogueVariables.nerdsClicksSinceScheduleTalk > 1:
+	Nerd 2: DON'T SAY THAT ABOUT LINKED LISTS!
+	Nerd 1: ONLY YOU LIKE THOSE THINGS!
+	Nerd 2: ANTHONY LIKES THEM. Right Anthony?
+	Anthony: ...
+	Nerd 1: Why would you say that...Don't you remember?
+	Nerd 1: Lists killed his grandma.
+	Nerd 2: I'm so sorry...It was never my intention..
+	Anthony: My grandma once told me something.
+	Nerd 2: ?
+	Anthony: To always forgive your friends.
+	Nerd 2: Anthony...
+	Anthony: And that linked lists were better than array lists. 
+	Nerd 1: WHAT!
+	do DialogueVariables.nerdsClicksSinceScheduleTalk +=1
+#already discussed the USB, immediately after
+elif DialogueVariables.nerdsClicksSinceScheduleTalk > 0:
+	Nerd 1: Litcher 4 is planning to add Sir Googoo to their game?
+	Nerd 1: Blasphemy! I do not want pop juveniles to Larp my game.
+	Nerd 2: Ah! Cybergoth already had Keanu Leaves. What is so scary about Sir Googoo?
+	Nerd 1: Gah... I loathe when you're correct.
+	Anthony: Mm I want to play Cybergoth.
+	Nerd 2: During winter break Anthony... during winter break.
+	do DialogueVariables.nerdsClicksSinceScheduleTalk +=1
+#NOT the first time talking to them but you already know about the schedules
+elif DialogueVariables.nerdsClicked == 0:
 	Nerd 1: And I'd love to take to take it from here.
 	Nerd 1: Gobot is a personal passion of mine. 
 	Nerd 2: Why not Unyty? VeryReal?
@@ -152,5 +151,8 @@ else:
 	Gaby: Uh huh. Are you sure you don't know anything?
 	Anthony: Mmm LeoAI
 	...This was going nowhere.
+else:
+	Nerd 1: Let us discuss the political state of the world.
+	Nerd 2: Oh boy.
 do DialogueVariables.nerdsClicked += 1
 => END

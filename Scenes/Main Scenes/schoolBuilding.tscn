@@ -7,10 +7,11 @@
 [ext_resource type="Texture2D" uid="uid://b72dqn21f5mmr" path="res://Sprites/NPCs/janitor/janitor with key blue filter.png" id="3_amjeu"]
 [ext_resource type="PackedScene" uid="uid://dqq8q0p3rrg6y" path="res://Scenes/Objects/interact.tscn" id="4_amjeu"]
 [ext_resource type="PackedScene" uid="uid://30fo3eubg4j5" path="res://Scenes/UI/UI.tscn" id="4_fb21h"]
-[ext_resource type="Resource" uid="uid://pe51hy5167jj" path="res://addons/dialogue_manager/dialogue/computerLab.dialogue" id="5_fb21h"]
+[ext_resource type="Resource" uid="uid://cpdge1st67wgx" path="res://addons/dialogue_manager/dialogue/computerLab.dialogue" id="5_fb21h"]
 [ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/People/Gaby.tscn" id="5_uodj2"]
-[ext_resource type="Resource" uid="uid://b1agssg1bckyq" path="res://addons/dialogue_manager/dialogue/janitor.dialogue" id="6_mbhla"]
+[ext_resource type="Resource" uid="uid://cumpl86h74g6t" path="res://addons/dialogue_manager/dialogue/janitor.dialogue" id="6_mbhla"]
 [ext_resource type="Texture2D" uid="uid://c8mnai7bu8wg8" path="res://Assets/Areas/academic building hallway/USB AND KEYS/USB stick.png" id="10_ho725"]
+[ext_resource type="Script" uid="uid://blvsstev71h6o" path="res://Scenes/Main Scenes/toCourtfromBuilding.gd" id="12_pmvqn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ohcxv"]
 size = Vector2(194.18808, 10.74688)
@@ -20,6 +21,9 @@ size = Vector2(9.253151, 89.91586)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_55xxg"]
 size = Vector2(12.842213, 88.422104)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5i5sm"]
+size = Vector2(31, 77)
 
 [node name="SchoolBuilding" type="Node2D" unique_id=660162613]
 script = ExtResource("1_uodj2")
@@ -113,6 +117,38 @@ limit_left = -118
 limit_top = -54
 limit_right = 125
 limit_bottom = 80
+
+[node name="toCourtyard" type="Area2D" parent="." unique_id=62376951]
+position = Vector2(-271, 87)
+script = ExtResource("12_pmvqn")
+
+[node name="Label" type="Label" parent="toCourtyard" unique_id=1797657932]
+offset_left = 153.0
+offset_top = -72.0
+offset_right = 298.0
+offset_bottom = -27.0
+scale = Vector2(0.35, 0.35)
+offset_transform_scale = Vector2(0.1, 0.1)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1764706, 0.16078432, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "[F] Leave "
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="toCourtyard" unique_id=578652023]
+position = Vector2(168.5, -74)
+shape = SubResource("RectangleShape2D_5i5sm")
+
+[node name="Exit" type="Label" parent="toCourtyard" unique_id=544572089]
+offset_left = 153.0
+offset_top = -84.0
+offset_right = 331.0
+offset_bottom = -39.0
+scale = Vector2(0.25, 0.25)
+theme_override_colors/font_color = Color(0.20784314, 0.19215687, 0.1764706, 1)
+theme_override_colors/font_outline_color = Color(0.20784314, 0.19215687, 0.1764706, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "<< Leave"
 
 [editable path="Janitor"]
 [editable path="Janitor/Interact"]

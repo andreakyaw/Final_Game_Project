@@ -258,7 +258,7 @@ offset_transform_scale = Vector2(0.1, 0.1)
 theme_override_colors/font_outline_color = Color(0.1882353, 0.1764706, 0.16078432, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 22
-text = "[E] Leave "
+text = "[F] Leave "
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=1398074875]
 position = Vector2(168.5, -74)

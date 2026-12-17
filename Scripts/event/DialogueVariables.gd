@@ -19,6 +19,8 @@ var morning = false
 var nerdsClicked = 0
 var nerdsClicksSinceScheduleTalk = 0
 var nerdsClicksSinceUSBTalk = 0
+var litcher = false
+var linkedLists = false
 
 
 #lab door

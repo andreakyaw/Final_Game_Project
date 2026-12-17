@@ -40,8 +40,16 @@ elif DialogueVariables.hasUSB:
 	Does Gaby need to wait for each one? 
 	Even the one at 8 pm?
 	She checked her phone. It was 11 am.
-	Waiting it is...
+	The name Stephanie seemed familar actually...
+	Urgh where did she see that name.
+	Taylor was really excited about something once.
+	Being a door..away from Stephanie.
+	Oh my god! Stephanie lived next to them.
+	If Gaby just waits by her door, she has to appear.
+	Not creepily.
+	Just..observing her surroundings.
  	do DialogueVariables.nerdsClicksSinceUSBTalk == 1
+	do DialogueVariables.hasSchedule = true
 	do DiaryData.diaryData.getEntry(3).found= true
 	
 	
@@ -143,6 +151,6 @@ else:
 	Nerd 1: Because we're too intellectual. Naturally.
 	Gaby: Uh huh. Are you sure you don't know anything?
 	Anthony: Mmm LeoAI
-	...This was going no where.
+	...This was going nowhere.
 do DialogueVariables.nerdsClicked += 1
 => END

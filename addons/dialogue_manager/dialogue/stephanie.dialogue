@@ -1,0 +1,97 @@
+~ stephanie
+Gaby: You're...Stephanie right?
+Stephanie: Huh. Yeah?
+Stephanie: Who are you supposed to be?
+Gaby: I'm Gaby..your next door neighbor?
+Stephanie: Uh huh that's Taylor's room.
+Gaby: Yeah and I'm her roommate.
+Gaby: Which is why I'm here.
+Gaby: Do you know where she is?
+Stephanie: Shouldn't YOU, little miss roommate?
+Gaby: Gaby, my name is Gaby.
+Stephanie: As I was saying: Roommate.
+Gaby: I don't know where she is. The RA said they'll be collecting her things in a week.
+Gaby: But I don't think she was going to leave yet.
+Stephanie: And what if she did just leave BCSS.
+Stephanie: It's not exactly the best school.
+Gaby: No. That's wrong!
+Gaby: She was going to study for calculus on Sunday!
+Gaby: After YOUR party.
+Stephanie: 1) Not MY party. It was Delta Alpha Phi.
+Stephanie: 2) Which Calculus class?
+Gaby: Not important whatsoever. 
+Gaby: But what is important, is she mentioned you in her diary.
+Stephanie: Who reads other's diaries, freak?
+Gaby: Roommates concerned when the other suddenly disapears. 
+Gaby: People don't just disapear.
+Stephanie: I'm telling you. She probably was sick of YOU. 
+Stephanie: I know I'M sick of you.
+Gaby: Why don't you care? She's in YOUR sorority.
+Stephanie: ...What does the diary say?
+Gaby: It was ripped up. Just says your name.
+Stephanie: Ripped..huh I saw a ripped paper today.
+She takes a paper out of her backpack.
+Stephanie: Is this hers?
+Gaby grabs the paper. 
+There it was, Taylor's flowery handwriting and the subtle smell of jasmine.
+October 30, 2025 AGAIN:
+Ok I know I know. I shouldn’t be writing multiple entries in one day buttttt
+Jack invited me to study after our Calculus class. 
+He seems nice! 
+But other than studying, he asked for help with something else… 
+I’ll update you [hehe I’m talking to the diary] when I find out what. 
+...
+He has a crush! A crush on -
+The entry stops there
+Stephanie: Happy?
+Gaby: Yes thank you so much!
+Stephanie: Can I go to my room now?
+Gaby: Do you know who Jack is?
+Stephanie: He's Delta Alpha Phi. 
+Gaby: Where did you find this paper?
+Stephanie: Ok little miss detective. 
+Stephanie: What are you? Working for the paper?
+Gaby: Yes. Just got hired today actually.
+Gaby: WHICH is besides the point.
+Stephanie: Found it in a bush outside Calc class.
+Gaby: Which. Calc class?
+Stephanie: All the calc classes are in the same room.
+Stephanie: Now what I want to know is who Jack has a crush on.
+Gaby pieces this page with the ripped one in the diary.
+Jack has a crush on Stephanie.
+Gaby: Yeah I think it's you.
+Stephanie: Shut up... no way.
+Stephanie takes the diary and takes a pic.
+Gaby: Hey!
+Stephanie: I need proof. This is too good.
+Gaby: What's the big deal???
+Stephanie: Jack is like the Delta Alpha Phi leader.
+Gaby: Oh so do you like him?
+Stephanie: Ew no. I hate his ass!
+Stephanie: This is good leverage though.
+Stephanie: Way to go Gaby!
+Gaby: ...Great. I'm glad you got something out of this...
+Gaby: Which isn't finding your latest sorority member.
+Stephanie: URGH you're so annoying. Look now we both want to see Jack right?
+Stephanie: Meet me tomorrow after his calculus class.
+Gaby: WHICH. Calculus. Class?
+Stephanie: They take Calc 5 together. End of day.
+Stephanie: Oh if that boy actually has a crush on me...
+Stephanie: I'll be rich.
+Gaby: Huh?
+Stephanie: Got a bet going. I bet he had a crush. Everyone else doubted me.
+Stephanie: Ok NOW are we don-
+Gaby: Was Taylor at the party?
+Stephanie: GIRL. Stop asking me so many questions!
+Stephanie: ...But fine. Yeah she was there.
+Stephanie: Obviously. She's part of Kappa Kappa Delta Alpha Omegas now.
+Gaby: Can you...change your name?
+Gaby: It's weird.
+Stephanie: It's. tradition. 
+Stephanie: Tradition doesn't care what you think.
+Stephanie: Ok we're done. No more questions. 
+Stephanie: See you tomorrow.
+She enters her room and slams her door
+do DialogueVariables.talkedToSteph = true
+do DiaryData.diaryData.getEntry(4).found= true
+=> END

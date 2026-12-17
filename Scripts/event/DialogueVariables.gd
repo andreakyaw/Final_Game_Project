@@ -11,6 +11,7 @@ var sierraClickedMonday = 0
 var lonerClicked = 0
 var girliesClicked = 0
 var wolvesClicked = 0
+var RAClicked = 0
 
 #nerds
 var nerdsClicked = 0
@@ -22,6 +23,7 @@ var nerdsClicksSinceUSBTalk = 0
 var discussedUSBwNerds = false 
 var hasKeys = false
 var hasUSB = false
+var hasSchedule = false
 var knowsLabLocked = false
 var labDoorClickedPostUSB = 0
 
@@ -29,3 +31,8 @@ var labDoorClickedPostUSB = 0
 var janitorClicked = 0
 var janitorClickedSinceKeyTalk = 0
 var friendsWithJanitor = false
+
+var talkedToSteph = false
+
+#taylor
+var closeWithTaylor = false

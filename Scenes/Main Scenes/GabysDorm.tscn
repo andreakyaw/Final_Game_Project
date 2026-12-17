@@ -7,8 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://c8oo8uihq6anp" path="res://Scenes/Objects/bed.tscn" id="5_e7pa0"]
 [ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/Objects/bulletin_board_clue.gd" id="5_u81lm"]
 [ext_resource type="Resource" uid="uid://dh8hw38tvvlo3" path="res://addons/dialogue_manager/dialogue/Clue.dialogue" id="6_665mu"]
+[ext_resource type="Resource" uid="uid://di6xysto6clw" path="res://addons/dialogue_manager/dialogue/demoEnd.dialogue" id="7_2jssb"]
 [ext_resource type="AudioStream" uid="uid://clw6ytvbk18e1" path="res://443598-HHB-DOOR-KNOCKS-BANGS-Barn-WOOD-25.wav" id="7_6weef"]
 [ext_resource type="Resource" uid="uid://bwyec474sh3j1" path="res://addons/dialogue_manager/dialogue/Housing.dialogue" id="7_ibfnm"]
+[ext_resource type="Resource" uid="uid://bblicjwk26jbj" path="res://addons/dialogue_manager/dialogue/thanks.dialogue" id="8_qiunx"]
 [ext_resource type="Texture2D" uid="uid://bmao6wc5mvxyb" path="res://Assets/Areas/GABY'S DORM/dorm room textures/blank_dorm_no_filter.png" id="8_tl71a"]
 [ext_resource type="Texture2D" uid="uid://vsvsrpur5uen" path="res://Assets/Areas/GABY'S DORM/dorm room textures/dorm_daytime.png" id="9_e7pa0"]
 [ext_resource type="Texture2D" uid="uid://c3qkpovtx2dik" path="res://Assets/Areas/GABY'S DORM/dorm room textures/dorm_dark.png" id="9_oduek"]
@@ -130,6 +132,8 @@ position = Vector2(219.99998, -140)
 scale = Vector2(9.999999, 9.999999)
 script = ExtResource("9_vb83h")
 housing_dialogue = ExtResource("7_ibfnm")
+demoEnd = ExtResource("7_2jssb")
+thanks = ExtResource("8_qiunx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bed/Sleep" unique_id=1373448863]
 position = Vector2(-4.4999976, 14)

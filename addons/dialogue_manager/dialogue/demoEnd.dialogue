@@ -1,0 +1,35 @@
+~ start
+Gaby got ready for bed.
+Where was she?
+Was she safe?
+Gaby didn’t know she got into the sorority.
+Taylor has been dreaming of it ever since they got in.
+Was the party fun?
+She never told her she had 5 Calculus classes.
+Was that normal?
+
+if DialogueVariables.closeWithTaylor:
+	They were friends, right?
+	Taylor wouldn’t just drop out without telling Gaby?
+	Without even sending a text?
+	They were closer than that…
+	They were closer than just roommates.
+	Right?
+else: 
+	Why is that only now, Gaby began to care for her?
+	Gaby wishes she spent more time with her.
+	If she went to the party with her, would she be ok?
+	If they were just closer…would they be laughing side by side.
+	About their stupid exams.
+	How they got their dream positions.
+	Was this a girl Gaby will get to know only through her diary?
+
+What Gaby had to do was clear.
+She had to find Taylor.
+Tomorrow. Meet with Stephnie. Question Jack.
+Make this school see the truth.
+
+But for now.
+Time to submit a photo to the news.
+
+=> END

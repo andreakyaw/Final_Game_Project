@@ -1,0 +1,4 @@
+~ start
+That’s it for the demo. Thank you for playing!
+do DialogueVariables.endGame = true
+=> END

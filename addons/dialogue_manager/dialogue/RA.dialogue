@@ -1,0 +1,18 @@
+~ RA
+if DialogueVariables.RAClicked > 0:
+	If the school won't do anything about it...
+	...Gaby will.
+else:
+	RA: Hello Gaby. I'm sorry about your circumstances.
+	Gaby: Are you sure she went to the registrar?
+	RA: Yes. Housing says she dropped out this morning.
+	Gaby: That's not possible.
+	Gaby: Taylor wouldn't do that.
+	RA: Look Gaby. I'm sorry but there's nothing I can do.
+	RA: Can't bring back someone that dropped out.
+	Gaby: She would have told me.
+	RA: Would you like Counseling?
+	Gaby: No. Goodbye.
+	If no one else will find her, Gaby will.
+do DialogueVariables.RAClicked+=1
+=> END

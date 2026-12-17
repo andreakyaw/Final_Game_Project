@@ -11,6 +11,7 @@ var sierraClickedMonday = 0
 var lonerClicked = 0
 var girliesClicked = 0
 var wolvesClicked = 0
+var RAClicked = 0
 
 #nerds
 var nerdsClicked = 0
@@ -32,3 +33,6 @@ var janitorClickedSinceKeyTalk = 0
 var friendsWithJanitor = false
 
 var talkedToSteph = false
+
+#taylor
+var closeWithTaylor = false

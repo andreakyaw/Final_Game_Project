@@ -6,6 +6,7 @@ RA: And how well do you know each other?
 	Gaby: That's it?
 	RA: Sorry this is beyond me. Someone will be coming next week to pick up her things. If you want I can arrange a counseling meeting.
 	Gaby: What? Counseling No. Just let me know when you need me I guess.
+	do DialogueVariables.closeWithTaylor = true
 - We spend some time together as roommates.
     Gaby: I mean I know her, but we're not close. We have been roommates since August.
 	RA: Okay that's all we need. We'll send you a message if we need anything else.

@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://dqq8q0p3rrg6y" path="res://Scenes/Objects/interact.tscn" id="9_3cgak"]
 [ext_resource type="Resource" uid="uid://ch5g3fcw82k6x" path="res://addons/dialogue_manager/dialogue/stephanie.dialogue" id="10_6mt1r"]
 [ext_resource type="PackedScene" uid="uid://30fo3eubg4j5" path="res://Scenes/UI/UI.tscn" id="11_x3olg"]
+[ext_resource type="Texture2D" uid="uid://bjqso2r2o4y3d" path="res://Sprites/NPCs/RA/RA blue filter.png" id="12_84h2w"]
+[ext_resource type="Resource" uid="uid://bt6btwxy51n1s" path="res://addons/dialogue_manager/dialogue/RA.dialogue" id="13_ohayn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ostoq"]
 size = Vector2(194.18808, 10.74688)
@@ -130,7 +132,37 @@ text = "[E] Talk"
 
 [node name="UI" parent="." unique_id=1686307168 instance=ExtResource("11_x3olg")]
 
+[node name="RA" parent="." unique_id=1410999420 instance=ExtResource("7_fv605")]
+position = Vector2(94, 27)
+rotation = 3.1415927
+scale = Vector2(1.1100026, -1.11)
+photographabl = true
+id = "RA"
+headline = "Resident Service!"
+photoTriggeredDialogue = "Don't you have classes to attend?"
+staticSprite = ExtResource("12_84h2w")
+
+[node name="Interact" parent="RA" unique_id=1398208969 instance=ExtResource("9_3cgak")]
+position = Vector2(-9.909882, 0)
+rotation = -3.1415925
+scale = Vector2(0.9999976, -0.99999994)
+dialogue_resource = ExtResource("13_ohayn")
+dialogue_title = "RA"
+
+[node name="CollisionShape2D" parent="RA/Interact" index="0" unique_id=2005489548]
+position = Vector2(-4.5045023, -11.71171)
+scale = Vector2(0.680289, -2.0341773)
+
+[node name="Label" parent="RA/Interact" index="1" unique_id=850678688]
+offset_left = -11.711709
+offset_top = -9.909911
+offset_right = 99.28829
+offset_bottom = 35.090088
+theme_override_font_sizes/font_size = 32
+text = "[E] Talk"
+
 [node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("2_sbttv")]
 position = Vector2(-24, 51.999992)
 
 [editable path="Steph/Interact"]
+[editable path="RA/Interact"]

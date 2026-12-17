@@ -21,10 +21,8 @@ func _process(delta: float) -> void:
 			get_tree().change_scene_to_packed(InterviewRoom)
 		#when she gets to the interview
 		elif SceneChange.scene == 1:
-			if courtyard != null:
-				get_tree().change_scene_to_packed(courtyard)
-			else:
-				print("filler")
+			#if courtyard != null:
+				get_tree().change_scene_to_file("res://Scenes/Main Scenes/Courtyard.tscn")
 				
 func _on_body_entered(body):
 	if body.name == "Gaby":

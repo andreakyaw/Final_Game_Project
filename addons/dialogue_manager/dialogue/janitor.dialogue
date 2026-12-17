@@ -3,6 +3,7 @@ if DialogueVariables.hasKeys and DialogueVariables.janitorClicked >3
 	Gaby: Thank you Mr Janitor.
 	Janitor: Ergh. Just Janitor. 
 	Janitor: Mr makes me sound old.
+	do DialogueVariables.janitorClickedSinceKeyTalk +=1
 elif DialogueVariables.hasKeys and DialogueVariables.janitorClickedSinceKeyTalk > 2
 	Gaby: Why don't you get another job?
 	Janitor: Why don't you get some other friends than the janitor?
@@ -32,7 +33,8 @@ elif DialogueVariables.hasKeys and DialogueVariables.janitorClickedSinceKeyTalk 
 	Janitor: No...you don't have time.
 	Janitor: Go find this Taylor.
 	Gaby: Will do..Janitor.
-	DialogueVariables.friendsWithJanitor = true	
+	do DialogueVariables.friendsWithJanitor = true	
+	do DialogueVariables.janitorClickedSinceKeyTalk +=1
 elif DialogueVariables.hasKeys and DialogueVariables.janitorClickedSinceKeyTalk > 1
 	Janitor: You return.
 	Janitor: What is it this time?
@@ -48,6 +50,7 @@ elif DialogueVariables.hasKeys and DialogueVariables.janitorClickedSinceKeyTalk 
 	Gaby: I know.
 	Janitor: Well I don't know these people.
 	Janitor: I just want another job.
+	do DialogueVariables.janitorClickedSinceKeyTalk +=1
 elif DialogueVariables.hasKeys and DialogueVariables.janitorClickedSinceKeyTalk > 0
 	Janitor: What do you want?
 	Janitor: Go on with your mission and leave me alone.
@@ -62,6 +65,7 @@ elif DialogueVariables.hasKeys and DialogueVariables.janitorClickedSinceKeyTalk 
 	Janitor: Don't forget who cleans your messes..
 	Gaby: You're right. Please forgive me.
 	Janitor: Eh sure.
+	do DialogueVariables.janitorClickedSinceKeyTalk +=1
 elif DialogueVariables.knowsLabLocked and DialogueVariables.discussedUSBwNerds and DialogueVariables.janitorClicked > 0
 	Janitor: Don't mind me. Just doing janitoral th-
 	Gaby: Can you unlock the computer lab?

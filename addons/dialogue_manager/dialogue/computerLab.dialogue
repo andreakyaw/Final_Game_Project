@@ -1,5 +1,12 @@
 ~ lab
-if DialogueVariables.discussedUSBwNerds and not DialogueVariables.hasKeys:
+if DialogueVariables.labDoorClickedPostUSB>0:
+	What more do you want from this door.
+elif DialogueVariables.hasKeys:
+	Ok it's time..
+	do DialogueVariables.hasUSB = true
+	Now just have to bring this back to the nerds.
+	do DialogueVariables.labDoorClickedPostUSB = 1
+elif DialogueVariables.discussedUSBwNerds and not DialogueVariables.hasKeys:
 	Well a computer lab...
 	Hold on. 
 	Computers.

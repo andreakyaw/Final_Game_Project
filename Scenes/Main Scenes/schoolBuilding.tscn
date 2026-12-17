@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://pe51hy5167jj" path="res://addons/dialogue_manager/dialogue/computerLab.dialogue" id="5_fb21h"]
 [ext_resource type="PackedScene" uid="uid://63cr5ex48yt" path="res://Scenes/People/Gaby.tscn" id="5_uodj2"]
 [ext_resource type="Resource" uid="uid://b1agssg1bckyq" path="res://addons/dialogue_manager/dialogue/janitor.dialogue" id="6_mbhla"]
+[ext_resource type="Texture2D" uid="uid://c8mnai7bu8wg8" path="res://Assets/Areas/academic building hallway/USB AND KEYS/USB stick.png" id="10_ho725"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ohcxv"]
 size = Vector2(194.18808, 10.74688)
@@ -53,7 +54,7 @@ position = Vector2(66, 26)
 photographabl = true
 id = "Janitor"
 headline = "Local janitor helps out"
-photoTriggeredDialogue = "Watch where you're waving that thing"
+photoTriggeredDialogue = "Watch where you're waving that thing."
 staticSprite = ExtResource("3_amjeu")
 
 [node name="Interact" parent="Janitor" unique_id=1450053687 instance=ExtResource("4_amjeu")]
@@ -94,6 +95,15 @@ offset_top = -33.333332
 offset_right = 39.27928
 offset_bottom = 11.666668
 theme_override_font_sizes/font_size = 32
+
+[node name="USB" type="TextureRect" parent="Interact" unique_id=1953251693]
+visible = false
+offset_left = -122.522514
+offset_top = -39.639637
+offset_right = 957.4775
+offset_bottom = 1040.3604
+scale = Vector2(0.02702856, 0.02702856)
+texture = ExtResource("10_ho725")
 
 [node name="Gaby" parent="." unique_id=1464351694 instance=ExtResource("5_uodj2")]
 position = Vector2(-121.99999, 50.999996)

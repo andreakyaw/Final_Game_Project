@@ -18,11 +18,12 @@ var nerdsClicksSinceScheduleTalk = 0
 var nerdsClicksSinceUSBTalk = 0
 
 
-var talkedStephanie = false
-var discussedUSBwNerds = true #CHANGE TO FALSE
+#lab door
+var discussedUSBwNerds = false 
 var hasKeys = false
 var hasUSB = false
 var knowsLabLocked = false
+var labDoorClickedPostUSB = 0
 
 #janitor
 var janitorClicked = 0

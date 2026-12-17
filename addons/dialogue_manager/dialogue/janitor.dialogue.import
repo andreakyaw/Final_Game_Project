@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cumpl86h74g6t"
+path="res://.godot/imported/janitor.dialogue-3652c1b13d4d92ec31840c377caaf62b.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/dialogue/janitor.dialogue"
+dest_files=["res://.godot/imported/janitor.dialogue-3652c1b13d4d92ec31840c377caaf62b.tres"]
+
+[params]
+
+defaults=true

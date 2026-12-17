@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cpdge1st67wgx"
+path="res://.godot/imported/computerLab.dialogue-ec49c04fa3d03fdbd1cc050c6e6dbfa0.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/dialogue/computerLab.dialogue"
+dest_files=["res://.godot/imported/computerLab.dialogue-ec49c04fa3d03fdbd1cc050c6e6dbfa0.tres"]
+
+[params]
+
+defaults=true

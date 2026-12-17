@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://pgl88ftxx21j"
+path="res://.godot/imported/wolves.dialogue-22e4e0966014af94a5ff4bb544864d13.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/dialogue/wolves.dialogue"
+dest_files=["res://.godot/imported/wolves.dialogue-22e4e0966014af94a5ff4bb544864d13.tres"]
+
+[params]
+
+defaults=true

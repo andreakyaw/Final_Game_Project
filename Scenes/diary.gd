@@ -29,3 +29,14 @@ func _process(delta: float) -> void:
 			
 			await DialogueManager.dialogue_ended
 			reading = false
+
+func _on_diary_pressed():
+	if TimeManager.canReadDiary:
+		self.reading = true
+		DialogueManager.show_dialogue_balloon_scene(
+			"res://balloon.tscn",
+			self.dialogue_resource,
+			"start"
+		)
+		await DialogueManager.dialogue_ended
+		self.reading = false

@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://mght64wrn08q" path="res://Scenes/Objects/bulletin_board_clue.gd" id="9_0r5j6"]
 [ext_resource type="Texture2D" uid="uid://bcpncfdfe4lu8" path="res://Sprites/NPCs/Loner/loner normal.png" id="9_gmqmn"]
 [ext_resource type="Resource" uid="uid://d4e024e1tmnel" path="res://addons/dialogue_manager/dialogue/Loner.dialogue" id="10_0r5j6"]
-[ext_resource type="Resource" uid="uid://bycsha60jg3r2" path="res://addons/dialogue_manager/dialogue/wolves.dialogue" id="10_aik17"]
+[ext_resource type="Resource" uid="uid://pgl88ftxx21j" path="res://addons/dialogue_manager/dialogue/wolves.dialogue" id="10_aik17"]
 [ext_resource type="Texture2D" uid="uid://3mcn1s8lbr46" path="res://Sprites/NPCs/Nerds/nerd 1 (yellow jacket)/nerd 1 blue filter.png" id="10_u8sgd"]
 [ext_resource type="Texture2D" uid="uid://bdoiq775ohucy" path="res://Sprites/NPCs/Nerds/nerd 2 (blue hoodie)/nerd 2 no filter.png" id="11_u8sgd"]
 [ext_resource type="Texture2D" uid="uid://uadt7pjlhvoc" path="res://Sprites/NPCs/Sorority girls/sorority girl 1 (sunhat girl)/sorority girl1 blue filter.png" id="12_jogij"]
@@ -20,6 +20,9 @@
 [ext_resource type="Texture2D" uid="uid://o3psnjmrxth1" path="res://Sprites/NPCs/Sorority girls/sorority girl 2 (cap girl)/sorority girl 2 blue filter.png" id="13_06ttt"]
 [ext_resource type="Resource" uid="uid://cgmhfyxagryxt" path="res://addons/dialogue_manager/dialogue/nerds.dialogue" id="15_7nb3u"]
 [ext_resource type="Resource" uid="uid://scgp8teoiddc" path="res://addons/dialogue_manager/dialogue/girlies.dialogue" id="18_7nb3u"]
+[ext_resource type="Script" uid="uid://b028asbedkr82" path="res://Scenes/Main Scenes/DormExitFromCourtyard.gd" id="21_tuh65"]
+[ext_resource type="Script" uid="uid://1fnhc01d7xgi" path="res://Scenes/Main Scenes/academicExit.gd" id="22_7j503"]
+[ext_resource type="PackedScene" uid="uid://vj1togojdadw" path="res://Scenes/UI/hud.tscn" id="23_tuh65"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x8xq5"]
 size = Vector2(435, 22)
@@ -38,6 +41,9 @@ size = Vector2(24.32432, 80.180176)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v43nu"]
 size = Vector2(57.342346, 73.70946)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vpmd4"]
+size = Vector2(31, 77)
 
 [node name="Courtyard" type="Node2D" unique_id=1689430349]
 script = ExtResource("1_sjxw8")
@@ -274,5 +280,54 @@ limit_left = -3
 limit_top = -189
 limit_right = 425
 limit_bottom = -15
+
+[node name="DormExit" type="Area2D" parent="." unique_id=1800344606]
+position = Vector2(-157, 5)
+script = ExtResource("21_tuh65")
+
+[node name="Label" type="Label" parent="DormExit" unique_id=445182352]
+offset_left = 153.0
+offset_top = -72.0
+offset_right = 298.0
+offset_bottom = -27.0
+scale = Vector2(0.35, 0.35)
+offset_transform_scale = Vector2(0.1, 0.1)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1764706, 0.16078432, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "[F] Leave "
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DormExit" unique_id=682095396]
+position = Vector2(168.5, -74)
+shape = SubResource("RectangleShape2D_vpmd4")
+
+[node name="Academic" type="Area2D" parent="." unique_id=1500878849]
+position = Vector2(239, 5)
+script = ExtResource("22_7j503")
+
+[node name="Label" type="Label" parent="Academic" unique_id=1726023846]
+offset_left = 151.0
+offset_top = -72.00001
+offset_right = 296.0
+offset_bottom = -27.000008
+scale = Vector2(0.35, 0.35)
+offset_transform_scale = Vector2(0.1, 0.1)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1764706, 0.16078432, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "[F] Leave "
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Academic" unique_id=239941752]
+position = Vector2(168.5, -74)
+shape = SubResource("RectangleShape2D_vpmd4")
+
+[node name="academy spawn" type="Marker2D" parent="." unique_id=172592064]
+position = Vector2(394, -38)
+
+[node name="dorm spawn" type="Marker2D" parent="." unique_id=1638113607]
+position = Vector2(23, -39)
+
+[node name="HUD" parent="." unique_id=1897352379 instance=ExtResource("23_tuh65")]
 
 [editable path="Gaby"]

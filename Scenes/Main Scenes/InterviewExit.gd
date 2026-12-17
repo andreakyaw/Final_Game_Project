@@ -9,7 +9,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if nearby and Input.is_action_just_pressed("inspect") and TimeManager.canReadDiary:
+	if nearby and Input.is_action_just_pressed("Door") and TimeManager.canReadDiary:
 		SceneChange.scene = 1
 		get_tree().change_scene_to_file("res://Scenes/Main Scenes/GabysDorm.tscn")
 

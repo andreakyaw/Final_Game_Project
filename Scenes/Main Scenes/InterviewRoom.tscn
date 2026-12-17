@@ -249,25 +249,25 @@ text = "[E] Talk"
 script = ExtResource("16_sumh0")
 
 [node name="Label" type="Label" parent="Door" unique_id=930508943]
-offset_left = 142.0
-offset_top = -71.00001
-offset_right = 287.0
-offset_bottom = -26.000008
+offset_left = 134.0
+offset_top = -71.0
+offset_right = 279.0
+offset_bottom = -26.0
 scale = Vector2(0.35, 0.35)
 offset_transform_scale = Vector2(0.1, 0.1)
 theme_override_colors/font_outline_color = Color(0.1882353, 0.1764706, 0.16078432, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 22
-text = "[E] Leave "
+text = "[F] Leave "
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=1398074875]
 position = Vector2(168.5, -74)
 shape = SubResource("RectangleShape2D_i4vtk")
 
 [node name="Exit" type="Label" parent="Door" unique_id=408837510]
-offset_left = 152.0
+offset_left = 145.0
 offset_top = -84.0
-offset_right = 320.0
+offset_right = 313.0
 offset_bottom = -39.0
 scale = Vector2(0.25, 0.25)
 theme_override_colors/font_color = Color(0.20784314, 0.19215687, 0.1764706, 1)

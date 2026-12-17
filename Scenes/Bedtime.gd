@@ -42,10 +42,13 @@ func _process(delta: float) -> void:
 		if Input.is_physical_key_pressed(KEY_M):
 			Gaby.canMove = false
 			#on first day, don't do submit photo nor newspaper
-			if TimeManager.currentDay == 0:
+			if DialogueVariables.talkedToSteph:
+				sleep()
+			elif TimeManager.currentDay == 0:
 				sleep()
 			elif not photoSubmit.visible:
 				photoSubmit.show()
+			
 	else:
 		$Label.hide()
 		
@@ -57,7 +60,7 @@ func sleep():
 	
 	TimeManager.incrementDay() #she cants sleep again
 	$Label.hide()
-	if DialogueVariables.talkedToSteph:
+	if DialogueVariables.talkedToSteph:	
 		end()
 		return
 	#hide Gaby from screen
@@ -77,6 +80,8 @@ func sleep():
 	Gaby.show()
 	Gaby.canMove = true
 	Gaby.set_physics_process(true)
+	
+	slept = false
 	
 	if TimeManager.currentDay > 1:
 		photoSubmit.newspaper.show()

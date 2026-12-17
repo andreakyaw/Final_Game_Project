@@ -20,7 +20,9 @@
 [ext_resource type="Resource" uid="uid://bavato7h3kccp" path="res://addons/dialogue_manager/dialogue/Diary.dialogue" id="13_t0yhn"]
 [ext_resource type="PackedScene" uid="uid://30fo3eubg4j5" path="res://Scenes/UI/UI.tscn" id="18_5agyg"]
 [ext_resource type="PackedScene" uid="uid://vj1togojdadw" path="res://Scenes/UI/hud.tscn" id="18_7dkjt"]
-[ext_resource type="Script" uid="uid://dm6f7j05ewsl2" path="res://Scenes/Main Scenes/InterviewExit.gd" id="19_7dkjt"]
+[ext_resource type="Script" uid="uid://bk7gsbpo0p5mp" path="res://Scripts/DormExit.gd" id="19_2jssb"]
+[ext_resource type="PackedScene" uid="uid://bk8b56xjm514o" path="res://Scenes/Main Scenes/InterviewRoom.tscn" id="20_qiunx"]
+[ext_resource type="PackedScene" uid="uid://bqrwwimy8ax3c" path="res://Scenes/Main Scenes/Courtyard.tscn" id="21_iwbao"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n5qnc"]
 texture = ExtResource("1_qsdfj")
@@ -244,8 +246,9 @@ color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Door" type="Area2D" parent="." unique_id=1782788399]
-script = ExtResource("19_7dkjt")
-Gabysdorm = "uid://bqrwwimy8ax3c"
+script = ExtResource("19_2jssb")
+InterviewRoom = ExtResource("20_qiunx")
+Courtyard = ExtResource("21_iwbao")
 
 [node name="Label" type="Label" parent="Door" unique_id=884420943]
 offset_left = 142.0

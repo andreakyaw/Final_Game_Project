@@ -18,6 +18,7 @@
 [ext_resource type="Resource" uid="uid://bavato7h3kccp" path="res://addons/dialogue_manager/dialogue/Diary.dialogue" id="13_t0yhn"]
 [ext_resource type="PackedScene" uid="uid://30fo3eubg4j5" path="res://Scenes/UI/UI.tscn" id="18_5agyg"]
 [ext_resource type="PackedScene" uid="uid://vj1togojdadw" path="res://Scenes/UI/hud.tscn" id="18_7dkjt"]
+[ext_resource type="Script" uid="uid://dm6f7j05ewsl2" path="res://Scenes/Main Scenes/InterviewExit.gd" id="19_7dkjt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n5qnc"]
 texture = ExtResource("1_qsdfj")
@@ -92,6 +93,9 @@ size = Vector2(30, 28.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2tml3"]
 size = Vector2(11, 24)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yrsa7"]
+size = Vector2(31, 77)
+
 [node name="Dorm" type="Node2D" unique_id=1144374691]
 script = ExtResource("1_717ix")
 dialogue = ExtResource("2_lj1r6")
@@ -113,7 +117,7 @@ scale = Vector2(2.5, 2.5)
 shape = SubResource("RectangleShape2D_loq3h")
 
 [node name="Left Wall" type="CollisionShape2D" parent="StaticBody2D" unique_id=318670919]
-position = Vector2(-74.75, -114)
+position = Vector2(-64, -112.00001)
 scale = Vector2(2.5, 5.854989)
 shape = SubResource("RectangleShape2D_vb83h")
 
@@ -234,5 +238,37 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
+
+[node name="Door" type="Area2D" parent="." unique_id=1782788399]
+script = ExtResource("19_7dkjt")
+Gabysdorm = "uid://bk8b56xjm514o"
+
+[node name="Label" type="Label" parent="Door" unique_id=884420943]
+offset_left = 142.0
+offset_top = -71.00001
+offset_right = 287.0
+offset_bottom = -26.000008
+scale = Vector2(0.35, 0.35)
+offset_transform_scale = Vector2(0.1, 0.1)
+theme_override_colors/font_outline_color = Color(0.1882353, 0.1764706, 0.16078432, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "[E] Leave "
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=2001140264]
+position = Vector2(168.5, -74)
+shape = SubResource("RectangleShape2D_yrsa7")
+
+[node name="Exit" type="Label" parent="Door" unique_id=804328983]
+offset_left = 152.0
+offset_top = -84.0
+offset_right = 320.0
+offset_bottom = -39.0
+scale = Vector2(0.25, 0.25)
+theme_override_colors/font_color = Color(0.20784314, 0.19215687, 0.1764706, 1)
+theme_override_colors/font_outline_color = Color(0.20784314, 0.19215687, 0.1764706, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "Exit »"
 
 [editable path="Bed"]

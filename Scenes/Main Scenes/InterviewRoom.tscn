@@ -126,6 +126,12 @@ staticSprite = ExtResource("9_sumh0")
 position = Vector2(77, -34)
 scale = Vector2(1.5, 1.5)
 
+[node name="Camera2D" parent="Gaby" index="4" unique_id=1940246728]
+limit_left = -54
+limit_top = -143
+limit_right = 168
+limit_bottom = -11
+
 [node name="SierraNoBlueFilter" type="Sprite2D" parent="." unique_id=1467420120]
 visible = false
 position = Vector2(-29, -71)
@@ -274,3 +280,5 @@ text = "Exit »"
 [node name="UI" parent="." unique_id=1686307168 instance=ExtResource("19_gpi0d")]
 
 [node name="HUD2" parent="." unique_id=1897352379 instance=ExtResource("18_tflb1")]
+
+[editable path="Gaby"]

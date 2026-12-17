@@ -24,10 +24,6 @@ func _ready():
 	if photographabl:
 		add_to_group("photographable")
 	
-
-	#we input what text we want to see and put it into the dialogueResource
-	dialogueResource = DialogueManager.create_resource_from_text("~ start\n" + photoTriggeredDialogue)
-	
 	$Label.hide()
 	$Label.add_to_group("photographable")
 	
@@ -35,6 +31,11 @@ func _ready():
 	body_exited.connect(on_body_exited)
 	DialogueManager.dialogue_started.connect(_on_dialogue_started)
 	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
+	
+		#we input what text we want to see and put it into the dialogueResource
+	dialogueResource = DialogueManager.create_resource_from_text("~ start\n" + photoTriggeredDialogue)
+	
+	
 		
 func on_body_entered(body):
 	if body.name == "Gaby":
@@ -46,6 +47,7 @@ func on_body_exited(body):
 	if body.name == "Gaby":
 		nearby = false
 		$Label.hide()
+		
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -54,8 +56,8 @@ func _process(delta: float) -> void:
 		return
 		
 		#check for if gaby is already interacting with objects
-	if nearby and not DialogueVariables.sceneStart:
-		$Label.show()
+	#if nearby and not DialogueVariables.sceneStart:
+	#	$Label.show()
 		#AHHHHHHHHHH in summary if an active inspection is on, DONT play dialogue
 	if nearby and Input.is_action_just_pressed("inspect") and not inspecting and not DialogueVariables.dialogueLocked and not DialogueVariables.sceneStart:
 		if dialogue_resource == null:

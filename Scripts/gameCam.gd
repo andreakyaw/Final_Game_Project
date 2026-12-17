@@ -39,14 +39,15 @@ func screenshot():
 
 
 	for node in get_tree().get_nodes_in_group("photographable"):
+		
 		if node is Label:
-			print("Hiding: ", node.get_path(), " | ", node.visible)
+			
 			hidden_labels.append({
 				"label": node,
 				"visible": node.visible
 			})
 			node.hide()
-			
+	
 	await RenderingServer.frame_post_draw
 	
 	var viewport = get_viewport()

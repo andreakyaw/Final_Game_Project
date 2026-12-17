@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bblicjwk26jbj"
+path="res://.godot/imported/thanks.dialogue-8ea7522aa3d2ffa5efbcff3c56d58bb7.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/dialogue/thanks.dialogue"
+dest_files=["res://.godot/imported/thanks.dialogue-8ea7522aa3d2ffa5efbcff3c56d58bb7.tres"]
+
+[params]
+
+defaults=true

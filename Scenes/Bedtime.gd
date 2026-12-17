@@ -1,6 +1,8 @@
 extends Area2D
 var slept = false
 @export var housing_dialogue: DialogueResource
+@export var demoEnd: DialogueResource
+@export var thanks: DialogueResource
 
 @onready var photoSubmit = $"../../UI/CanvasLayer/PhotoSubmit"
 
@@ -52,8 +54,12 @@ func sleep():
 		return
 	slept = true
 	
+	
 	TimeManager.incrementDay() #she cants sleep again
 	$Label.hide()
+	if DialogueVariables.talkedToSteph:
+		end()
+		return
 	#hide Gaby from screen
 	Gaby.set_physics_process(false)
 	Gaby.hide()
@@ -84,3 +90,26 @@ func doorInteraction():
 		"res://balloon.tscn",
 		housing_dialogue,
 		"housing")
+		
+func end():
+	Gaby.canMove = false
+	DialogueManager.show_dialogue_balloon_scene(
+		"res://balloon.tscn",
+		demoEnd,
+		"start")
+		
+	await DialogueManager.dialogue_ended
+
+	photoSubmit.show()
+
+	await photoSubmit.photoSubmitted
+	photoSubmit.newspaper.show()
+	
+	DialogueManager.show_dialogue_balloon_scene(
+		"res://balloon.tscn",
+		thanks, 
+		"start")
+	
+	await DialogueManager.dialogue_ended
+	get_tree().quit()
+		

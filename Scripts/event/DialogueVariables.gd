@@ -36,3 +36,5 @@ var talkedToSteph = false
 
 #taylor
 var closeWithTaylor = false
+
+var endGame = false

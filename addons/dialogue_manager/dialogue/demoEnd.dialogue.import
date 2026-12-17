@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://di6xysto6clw"
+path="res://.godot/imported/demoEnd.dialogue-d6bc323dd831bcffab00fb6950ec0547.tres"
+
+[deps]
+
+source_file="res://addons/dialogue_manager/dialogue/demoEnd.dialogue"
+dest_files=["res://.godot/imported/demoEnd.dialogue-d6bc323dd831bcffab00fb6950ec0547.tres"]
+
+[params]
+
+defaults=true
